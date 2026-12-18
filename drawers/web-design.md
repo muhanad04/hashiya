@@ -22,6 +22,7 @@
 | [DESIGN.md](https://github.com/google-labs-code/design.md) | Exploring a format for design decisions that people and agents can read. |
 | [Unslop](https://github.com/heydamir/unslop) | Critiquing generic AI-looking UI; study the skill as a reference before adopting it. |
 | [Impeccable](https://impeccable.style/) | Reviewing AI-assisted UI for craft across type, layout, color, and interaction. |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Studying reference-led art direction and browser review for agent-built interfaces; inspect the skills before adopting them. |
 | [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Reviewing concrete user-interface conventions; reconcile with the target project's rules. |
 | [Refero Styles](https://styles.refero.design/) | Comparing visual systems and DESIGN.md examples; borrow the principle, not the brand. |
 | [OpenDesign](https://open-design.ai/) | Evaluating an agent-assisted prototyping workspace; review local setup and data handling before connecting models. |

@@ -72,11 +72,13 @@ def render_drawer(drawer, source):
             domain = urlsplit(item['url']).hostname.removeprefix('www.')
             rows.append(f'<li class="resource"><div><a href="{e(item["url"])}">{e(item["title"])}</a>'
                         f'<small>{e(domain)}</small></div><p>{e(item["note"])}</p></li>')
-        shelves.append(f'<section class="shelf" id="{e(shelf["id"])}"><h3>{e(shelf["title"])}</h3>'
+        shelves.append(f'<section class="shelf" id="{e(shelf["id"])}" tabindex="-1"><h3>{e(shelf["title"])}</h3>'
                        f'<ul class="resources">{"".join(rows)}</ul></section>')
-    return (f'<article class="drawer" id="{key}"><header class="drawer-head"><h2>{e(drawer["title"])}</h2>'
+    shelf_links = ''.join(f'<a href="#{e(s["id"])}">{e(s["title"])}</a>' for s in drawer['shelves'])
+    return (f'<article class="drawer" id="{key}" tabindex="-1"><header class="drawer-head"><h2>{e(drawer["title"])}</h2>'
             f'<div class="source"><a href="{e(source)}drawers/{key}.md">Markdown</a>'
             f'<a href="catalog/{key}.json">JSON</a></div><p>{e(drawer["scope"])}</p></header>'
+            f'<nav class="shelf-nav" aria-label="{e(drawer["title"])} shelves">{shelf_links}</nav>'
             f'<details class="concepts"><summary>Concepts &amp; agent notes</summary><p>{e(drawer["agent"])}</p>'
             f'<ul>{concepts}</ul></details>{"".join(shelves)}</article>')
 
@@ -98,11 +100,19 @@ def build(output, ref):
                 urls.add(key)
                 counts[drawer['id']] += 1
     source = f'{REPO}/blob/{quote(ref, safe="")}/'
-    nav = ''.join(f'<li><a href="#{escape(d["id"])}">{escape(d["title"])} <span>{counts[d["id"]]}</span></a></li>' for d in drawers)
+    gallery = sorted(drawers, key=lambda d: (d['id'] != 'web-design', d['title']))
+    cards = ''.join(
+        f'<li><a class="drawer-card" href="#{escape(d["id"])}">'
+        f'<span class="card-top"><span class="card-number">No. {i:02d}</span><span>{counts[d["id"]]} resources</span></span>'
+        f'<strong class="card-title">{escape(d["title"])}</strong>'
+        f'<span class="card-scope">{escape(d["scope"])}</span>'
+        f'<span class="card-action" aria-hidden="true">Open drawer <span>↗</span></span></a></li>'
+        for i, d in enumerate(gallery, 1)
+    )
     options = ''.join(f'<option value="{escape(d["id"])}">{escape(d["title"])}</option>' for d in drawers)
     template = Template((ROOT / 'site/index.html').read_text(encoding='utf-8'))
     page = template.substitute(version=escape(version), resource_count=len(urls), drawer_count=len(drawers),
-                               nav=nav, options=options, drawers=''.join(render_drawer(d, source) for d in drawers))
+                               cards=cards, options=options, drawers=''.join(render_drawer(d, source) for d in drawers))
     output.mkdir(parents=True, exist_ok=True)
     (output / 'index.html').write_text(page, encoding='utf-8')
     metadata = {'version': version, 'source': source}
@@ -112,7 +122,7 @@ def build(output, ref):
     for drawer in drawers:
         write_json(scoped / f'{drawer["id"]}.json', {**metadata, 'drawer': drawer})
     (output / '.nojekyll').touch()
-    for asset in ('library.css', 'library.js'):
+    for asset in ('library.css', 'library.js', 'cabinet-plate.svg'):
         copyfile(ROOT / 'site' / asset, output / asset)
     print(f'Built v{version}: {len(drawers)} drawers, {len(urls)} resources at {output}')
 

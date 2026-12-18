@@ -16,6 +16,7 @@
 | [GOV.UK Writing guidelines](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/) | Editing for scanning and plain language. |
 | [Write the Docs Guide](https://www.writethedocs.org/guide/) | Setting up a practical documentation workflow and ownership. |
 | [W3C Tips for Writing](https://www.w3.org/WAI/tips/writing/) | Making headings, links, and text alternatives useful in web content. |
+| [Taste Copywriting](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-copywriting/SKILL.md) | Editing headlines, controls, and errors for plain language and a clear next action; read the examples in context and verify factual claims. |
 | [GitHub Flavored Markdown](https://github.github.com/gfm/) | Checking GitHub table, link, and markup behavior. |
 | [W3C Internationalization quick tips](https://www.w3.org/International/quicktips/) | Checking encoding, localization-friendly strings, and direction early. |
 
