@@ -28,4 +28,6 @@
 | [Promptfoo](https://www.promptfoo.dev/docs/intro/) | Comparing prompt and model behavior over a repeatable dataset. |
 | [Inspect AI](https://inspect.aisi.org.uk/) | Running structured evaluations with tasks, solvers, and scorers. |
 | [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) | Studying public skill examples; inspect triggers and scripts before reuse. |
+| [Jane Street Agent Skills](https://github.com/janestreet/agent_skills) | Inspecting how a public team packages task-specific agent guidance; check host compatibility. |
+| [Beautiful UI](https://www.beautifului.dev/) | Studying chat, agent progress, and approval primitives; wire trust decisions to real authorization, not UI state. |
 | [MCP Registry](https://registry.modelcontextprotocol.io/) | Discovering candidate MCP servers; review publisher, permissions, and data flow. |

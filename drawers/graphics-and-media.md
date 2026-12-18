@@ -26,6 +26,7 @@
 | [Vega-Lite](https://vega.github.io/vega-lite/) | Describing interactive data graphics as a declarative specification. |
 | [D3](https://d3js.org/) | Building a custom data visualization after checking if a higher-level library fits. |
 | [Three.js](https://threejs.org/docs/) | Rendering interactive browser 3D with an existing engine. |
+| [ThreeUI](https://threeui.com/) | Browsing Three.js components and shader examples; check asset terms and measure runtime cost. |
 | [Khronos glTF](https://www.khronos.org/gltf/) | Choosing an interchange format for 3D scenes and models. |
 
 ## Motion graphics and video

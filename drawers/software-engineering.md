@@ -17,6 +17,16 @@
 | [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) | Users need an account of meaningful changes, not a git log dump. |
 | [Choose a License](https://choosealicense.com/) | You need to understand common open-source licensing choices before publishing. |
 
+## System design and architecture
+
+| Open | Reach for it when |
+| --- | --- |
+| [Learn System Design](https://learnsystem.design/) | Practicing caching, sharding, replication, and queues with interactive simulators; verify production choices against real workloads and guarantees. |
+| [Azure Architecture Patterns](https://learn.microsoft.com/en-us/azure/architecture/patterns/) | Comparing patterns and trade-offs before introducing another service, queue, or cache. |
+| [The System Design Primer](https://github.com/donnemartin/system-design-primer) | Getting a first map of common system design concepts; supplement interview material with primary docs. |
+| [The Twelve-Factor App](https://12factor.net/) | Reviewing process, config, and deployment boundaries for a service. |
+| [AWS Builders' Library](https://builder.aws.com/learn/topics/builders-library) | Studying timeouts, retries, and operations trade-offs in real distributed systems. |
+
 ## Use before building
 
 | Open | Reach for it when |
@@ -30,3 +40,5 @@
 | [EditorConfig](https://editorconfig.org/) | Sharing basic whitespace conventions across editors. |
 | [Prettier](https://prettier.io/docs/) | Formatting supported files consistently without inventing style rules. |
 | [ripgrep guide](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md) | Finding code, with explicit control of ignores and search scope. |
+| [Open Source Alternatives](https://www.opensourcealternatives.to/) | Discovering candidate self-hosted tools; check project health and license upstream. |
+| [Awesome Courses](https://github.com/prakhar1989/awesome-courses) | Finding public computer science courses; verify current course and assignment links. |

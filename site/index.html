@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A searchable reference cabinet of concepts, tools, and standards for building software and interfaces.">
+  <title>momoReferences — The Reference Cabinet</title>
+  <link rel="stylesheet" href="library.css">
+  <script src="library.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to catalog</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="mark" href="./"><span aria-hidden="true">▤</span> momoReferences</a>
+      <a href="https://github.com/muhanad04/momoReference">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap" id="catalog" tabindex="-1">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">For people &amp; AI agents</p>
+        <h1>The reference cabinet.</h1>
+        <p class="lede">Find the tools, standards, and concepts worth checking before you build something yourself.</p>
+      </div>
+      <dl class="totals">
+        <div><dt>Resources</dt><dd>$resource_count</dd></div>
+        <div><dt>Drawers</dt><dd>$drawer_count</dd></div>
+      </dl>
+    </header>
+    <form class="filters" id="filters" role="search" aria-label="Catalog" hidden>
+      <label class="query" for="query">Search resources <input id="query" name="q" type="search" placeholder="Try focus, retries, or motion" autocomplete="off"></label>
+      <label for="drawer">Drawer <select id="drawer" name="drawer"><option value="">All drawers</option>$options</select></label>
+      <button type="reset">Clear filters</button>
+    </form>
+    <div class="cabinet">
+      <nav aria-label="Jump to drawer" class="index">
+        <h2 class="eyebrow">Drawer index</h2>
+        <ul>$nav</ul>
+      </nav>
+      <div class="entries" id="entries">
+        <p id="status" class="status" role="status" aria-atomic="true">$resource_count resources · $drawer_count drawers</p>
+        <p id="empty" hidden>No resources match. Try a shorter search, choose all drawers, or clear the filters.</p>
+        $drawers
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <span>Library v$version</span>
+    <a href="catalog.json">Catalog JSON</a>
+    <a href="https://github.com/muhanad04/momoReference#add-a-resource">Suggest a resource</a>
+  </footer>
+</body>
+</html>

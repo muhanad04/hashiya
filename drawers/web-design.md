@@ -23,6 +23,8 @@
 | [Unslop](https://github.com/heydamir/unslop) | Critiquing generic AI-looking UI; study the skill as a reference before adopting it. |
 | [Impeccable](https://impeccable.style/) | Reviewing AI-assisted UI for craft across type, layout, color, and interaction. |
 | [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Reviewing concrete user-interface conventions; reconcile with the target project's rules. |
+| [Refero Styles](https://styles.refero.design/) | Comparing visual systems and DESIGN.md examples; borrow the principle, not the brand. |
+| [OpenDesign](https://open-design.ai/) | Evaluating an agent-assisted prototyping workspace; review local setup and data handling before connecting models. |
 
 ## CSS, layout, and tokens
 
@@ -57,6 +59,8 @@
 | [Web Awesome](https://webawesome.com/) | Evaluating framework-neutral web components; check rendering and theme integration. |
 | [21st.dev](https://21st.dev/) | Browsing React and Tailwind component examples; check each contributor's terms. |
 | [React Bits](https://reactbits.dev/) | Browsing animated React components and backgrounds; inspect runtime cost. |
+| [Kibo UI](https://www.kibo-ui.com/) | Looking for composable shadcn-style registry extensions; review selected dependencies. |
+| [Aceternity UI](https://ui.aceternity.com/) | Browsing React and Tailwind landing-page components; check the specific example's terms and reduced-motion behavior. |
 | [Magic UI](https://magicui.design/) | Browsing motion-heavy landing-page components; verify nonanimated behavior. |
 | [Lucide](https://lucide.dev/) | Using a consistent icon set; supply accessible names when icons carry meaning. |
 | [Storybook](https://storybook.js.org/docs) | Exercising a component's states in isolation; still verify it in the real flow. |
