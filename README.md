@@ -30,10 +30,11 @@ A **drawer** is one field. A **shelf** is one kind of decision. Each resource sa
 
 | Drawer | Start here |
 | --- | --- |
-| [Software engineering](drawers/software-engineering.md) | [Conventions](drawers/software-engineering.md#conventions-and-decisions) · [System design](drawers/software-engineering.md#system-design-and-architecture) · [Reuse](drawers/software-engineering.md#use-before-building) |
+| [Software engineering](drawers/software-engineering.md) | [Conventions](drawers/software-engineering.md#language-and-repository-conventions) · [NASA and high assurance](drawers/software-engineering.md#safety-critical-and-high-assurance-engineering) · [System design](drawers/software-engineering.md#system-design-and-architecture) · [Reuse](drawers/software-engineering.md#use-before-building) |
+| [Languages and framework watchlist](drawers/languages-and-frameworks.md) | [Rattle and verification](drawers/languages-and-frameworks.md#experimental-languages-and-verification) · [Systems and runtimes](drawers/languages-and-frameworks.md#systems-configuration-and-runtimes) · [Solid 2 and web frameworks](drawers/languages-and-frameworks.md#web-frameworks-and-reactive-models) |
 | [Mobile and desktop](drawers/mobile-and-desktop.md) | [Platform conventions](drawers/mobile-and-desktop.md#platform-conventions) · [Cross-platform stacks](drawers/mobile-and-desktop.md#cross-platform-and-packaging) |
 | [Data and APIs](drawers/data-and-apis.md) | [Standards](drawers/data-and-apis.md#standards-and-conventions) · [Storage, parsers, and validation](drawers/data-and-apis.md#use-before-building) |
-| [Testing and performance](drawers/testing-and-performance.md) | [Test tools](drawers/testing-and-performance.md#test-design-and-tooling) · [Profiling and debugging](drawers/testing-and-performance.md#measure-and-debug) |
+| [Testing and performance](drawers/testing-and-performance.md) | [Test tools](drawers/testing-and-performance.md#test-design-and-tooling) · [Profiling and debugging](drawers/testing-and-performance.md#measure-and-debug) · [Efficiency budgets](drawers/testing-and-performance.md#efficiency-and-regression-budgets) |
 
 ### Operate and automate
 
@@ -47,7 +48,7 @@ A **drawer** is one field. A **shelf** is one kind of decision. Each resource sa
 
 > Open the [UI kits shelf](drawers/web-design.md#component-kits-and-primitives) before building a combobox. Check what we already use, recommend the smallest fit, and say how you'll verify keyboard behavior.
 
-**Open one drawer → scan one shelf → verify upstream.** Prefer the target project's existing solution, then native capabilities, then a maintained dependency. A catalog entry is not approval to install a skill or copy an asset. For local search, try `rg -in 'motion|reduced' drawers/`. For automation, use the [catalog JSON](https://muhanad04.github.io/momoReference/catalog.json).
+**Open one drawer → scan one shelf → verify upstream.** Prefer the target project's existing solution, then native capabilities, then a maintained dependency. A catalog entry is not approval to install a skill or copy an asset. For local search, try `rg -in 'motion|reduced' drawers/`. For automation, use the **JSON** link on a Pages drawer to fetch just that field, or the [full catalog](https://muhanad04.github.io/momoReference/catalog.json).
 
 ## Add a resource
 
@@ -60,4 +61,4 @@ A **drawer** is one field. A **shelf** is one kind of decision. Each resource sa
 
 [GitHub Actions](.github/workflows/pages.yml) validates the drawers on pull requests and rebuilds the [Pages library](https://muhanad04.github.io/momoReference/) on pushes to `main`. Search runs in the browser; the site has no backend or separate database.
 
-[`VERSION`](VERSION) is the content revision. Advance the minor number once per repository update (`1.4` → `1.5`, `1.9` → `1.10`); publish a matching Git tag for a snapshot. See [AGENTS.md](AGENTS.md) for agent instructions.
+[`VERSION`](VERSION) is the content revision. Advance the minor number once per repository update (`1.5` → `1.6`, `1.9` → `1.10`); publish a matching Git tag for a snapshot. See [AGENTS.md](AGENTS.md) for agent instructions.

@@ -25,3 +25,11 @@ A baseline is a measurement under stated conditions. Comparing one fast local ru
 **Agent:** Record the workload, environment, metric, and baseline before optimizing. Repeat the same workload after the change and compare the relevant distribution when tail latency matters. Verify the bottleneck with evidence before adding caching or concurrency.
 
 - **Guide** — [Google SRE: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/): user-facing signals and latency distributions; use local or field measurements appropriate to the system.
+
+## Budgets and bottlenecks
+
+A budget makes the acceptable cost explicit: for example, transferred bytes, peak memory, or p95 latency on a representative workload. A profile shows where the cost lands. A microbenchmark can validate a hypothesis, but it cannot prove the user-visible path got faster.
+
+**Agent:** Choose the workload, budget, and metric before changing code. Profile the normal path, change the dominant cost, and rerun both the workload and correctness checks. Report the baseline and result together; note whether the improvement trades time for memory, smaller bundles for slower builds, or lower steady-state cost for a worse cold start.
+
+- **Guide** — [Google SRE: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): choose indicators tied to what users experience; a service objective and a local benchmark answer different questions.

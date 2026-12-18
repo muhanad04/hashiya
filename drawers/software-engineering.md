@@ -2,7 +2,7 @@
 
 **Open for:** scoping a change, finding the actual entry point, picking tooling, or deciding whether to build a utility.
 
-**Know first:** [Acceptance criteria](../topics/working-in-a-project.md#acceptance-criteria) · [Entry points and contracts](../topics/working-in-a-project.md#entry-points-and-contracts) · [Small changes](../topics/working-in-a-project.md#small-reversible-changes) · [Dependency fit](../topics/working-in-a-project.md#dependency-fit).
+**Know first:** [Acceptance criteria](../topics/working-in-a-project.md#acceptance-criteria) · [Entry points and contracts](../topics/working-in-a-project.md#entry-points-and-contracts) · [Small changes](../topics/working-in-a-project.md#small-reversible-changes) · [Dependency fit](../topics/working-in-a-project.md#dependency-fit) · [Traceability](../topics/high-assurance-engineering.md#traceability) · [Bounded behavior](../topics/high-assurance-engineering.md#bounded-behavior).
 
 **Agent:** Find the real entry point and a nearby working example. Check for a host equivalent and a standard library option before adding a package. Preserve existing contracts and user changes; verify through a real caller.
 
@@ -16,6 +16,30 @@
 | [Semantic Versioning](https://semver.org/) | A published contract needs release signals; define the public API first. |
 | [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) | Users need an account of meaningful changes, not a git log dump. |
 | [Choose a License](https://choosealicense.com/) | You need to understand common open-source licensing choices before publishing. |
+
+## Safety-critical and high-assurance engineering
+
+| Open | Reach for it when |
+| --- | --- |
+| [NASA Software Engineering Handbook](https://swehb.nasa.gov/) | Finding NASA software lifecycle guidance, requirements rationale, and evidence expectations; verify the applicable project classification and revision. |
+| [NASA Software Engineering Requirements (NPR 7150.2)](https://nodis3.gsfc.nasa.gov/displayDir.cfm?t=NPR&c=7150&s=2D) | Tracing agency requirements and tailoring by software class; check the controlling revision for the project. |
+| [NASA Software Assurance and Software Safety (NASA-STD-8739.8)](https://standards.nasa.gov/standard/NASA/NASA-STD-87398) | Reviewing assurance and safety activities; a checklist or informal review does not establish compliance. |
+| [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) | Planning requirements traceability, verification, validation, and technical reviews across a system. |
+| [JPL: The Power of Ten](https://spinroot.com/gerard/pdf/P10.pdf) | Studying Gerard Holzmann's rules for analyzable safety-critical C, including bounded loops and checking return values. Not a universal style guide or a substitute for applicable standards. |
+
+## Language and repository conventions
+
+| Open | Reach for it when |
+| --- | --- |
+| [Effective Go](https://go.dev/doc/effective_go) | Checking idiomatic Go fundamentals; verify recent features in current docs. |
+| [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/) | Reviewing Rust API naming, predictability, documentation, and interoperability. |
+| [PEP 8](https://peps.python.org/pep-0008/) | Looking up Python style conventions; preserve established local patterns. |
+| [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) | Looking up narrowing, generics, modules, and compiler-aware typing conventions. |
+| [Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html) | Choosing shell-script conventions and recognizing when to move complexity out of shell. |
+| [ShellCheck](https://www.shellcheck.net/) | Finding quoting, portability, and common shell-script mistakes before shipping. |
+| [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) | Reviewing ownership, lifetimes, interfaces, and resource management in C++. |
+| [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) | Choosing a structured commit-message convention when release tooling benefits. |
+| [OpenSSF Scorecard](https://scorecard.dev/) | Spotting dependency maintenance and supply-chain signals; review individual checks instead of trusting an aggregate score. |
 
 ## System design and architecture
 

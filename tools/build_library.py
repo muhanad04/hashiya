@@ -75,7 +75,8 @@ def render_drawer(drawer, source):
         shelves.append(f'<section class="shelf" id="{e(shelf["id"])}"><h3>{e(shelf["title"])}</h3>'
                        f'<ul class="resources">{"".join(rows)}</ul></section>')
     return (f'<article class="drawer" id="{key}"><header class="drawer-head"><h2>{e(drawer["title"])}</h2>'
-            f'<a class="source" href="{e(source)}drawers/{key}.md">Markdown</a><p>{e(drawer["scope"])}</p></header>'
+            f'<div class="source"><a href="{e(source)}drawers/{key}.md">Markdown</a>'
+            f'<a href="catalog/{key}.json">JSON</a></div><p>{e(drawer["scope"])}</p></header>'
             f'<details class="concepts"><summary>Concepts &amp; agent notes</summary><p>{e(drawer["agent"])}</p>'
             f'<ul>{concepts}</ul></details>{"".join(shelves)}</article>')
 
@@ -104,11 +105,20 @@ def build(output, ref):
                                nav=nav, options=options, drawers=''.join(render_drawer(d, source) for d in drawers))
     output.mkdir(parents=True, exist_ok=True)
     (output / 'index.html').write_text(page, encoding='utf-8')
-    (output / 'catalog.json').write_text(json.dumps({'version': version, 'source': source, 'drawers': drawers}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    metadata = {'version': version, 'source': source}
+    write_json(output / 'catalog.json', {**metadata, 'drawers': drawers})
+    scoped = output / 'catalog'
+    scoped.mkdir(exist_ok=True)
+    for drawer in drawers:
+        write_json(scoped / f'{drawer["id"]}.json', {**metadata, 'drawer': drawer})
     (output / '.nojekyll').touch()
     for asset in ('library.css', 'library.js'):
         copyfile(ROOT / 'site' / asset, output / asset)
     print(f'Built v{version}: {len(drawers)} drawers, {len(urls)} resources at {output}')
+
+
+def write_json(path, payload):
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':
