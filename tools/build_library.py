@@ -106,13 +106,15 @@ def build(output, ref):
         f'<span class="card-top"><span class="card-number">No. {i:02d}</span><span>{counts[d["id"]]} resources</span></span>'
         f'<strong class="card-title">{escape(d["title"])}</strong>'
         f'<span class="card-scope">{escape(d["scope"])}</span>'
-        f'<span class="card-action" aria-hidden="true">Open drawer <span>↗</span></span></a></li>'
+        '<span class="card-action" aria-hidden="true">Open drawer '
+        '<span class="card-handle"><svg class="icon"><use href="#icon-forward"/></svg></span></span></a></li>'
         for i, d in enumerate(gallery, 1)
     )
     options = ''.join(f'<option value="{escape(d["id"])}">{escape(d["title"])}</option>' for d in drawers)
     template = Template((ROOT / 'site/index.html').read_text(encoding='utf-8'))
+    plate = (ROOT / 'site/cabinet-plate.svg').read_text(encoding='utf-8')
     page = template.substitute(version=escape(version), resource_count=len(urls), drawer_count=len(drawers),
-                               cards=cards, options=options, drawers=''.join(render_drawer(d, source) for d in drawers))
+                               plate=plate, cards=cards, options=options, drawers=''.join(render_drawer(d, source) for d in drawers))
     output.mkdir(parents=True, exist_ok=True)
     (output / 'index.html').write_text(page, encoding='utf-8')
     metadata = {'version': version, 'source': source}

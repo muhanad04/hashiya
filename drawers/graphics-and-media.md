@@ -4,7 +4,7 @@
 
 **Know first:** [Visual hierarchy](../topics/design-and-writing.md#visual-hierarchy) · [Using visual references](../topics/css-and-ui-craft.md#visual-references-without-cloning) · [Performance baselines](../topics/testing-and-debugging.md#performance-baselines).
 
-**Agent:** Choose the lightest output that does the job: static image → SVG → interactive renderer only if needed. Record asset provenance and rights, check export quality and file weight, and provide the equivalent information without motion or graphics when necessary.
+**Agent:** Choose the lightest output that does the job: a static image, then SVG, then an interactive renderer only if needed. Record asset provenance and rights, check export quality and file weight, and provide the equivalent information without motion or graphics when necessary.
 
 ## Assets and export
 

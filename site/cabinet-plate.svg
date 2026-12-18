@@ -1,39 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 540" fill="none">
+<svg class="cabinet-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" aria-label="Illustrated cabinet with three shelf shortcuts">
   <defs>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#ab9be8" opacity=".17"/></pattern>
-    <linearGradient id="front" x1="110" y1="170" x2="427" y2="425" gradientUnits="userSpaceOnUse"><stop stop-color="#55508b"/><stop offset="1" stop-color="#211c43"/></linearGradient>
-    <linearGradient id="top" x1="118" y1="115" x2="395" y2="198" gradientUnits="userSpaceOnUse"><stop stop-color="#8c7fd1"/><stop offset="1" stop-color="#4a407e"/></linearGradient>
-    <linearGradient id="drawer" x1="89" y1="211" x2="381" y2="383" gradientUnits="userSpaceOnUse"><stop stop-color="#554b99"/><stop offset="1" stop-color="#372b70"/></linearGradient>
-    <radialGradient id="halo"><stop stop-color="#7153d5" stop-opacity=".36"/><stop offset="1" stop-color="#7153d5" stop-opacity="0"/></radialGradient>
+    <pattern id="plate-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#aeb6f7" opacity=".13"/></pattern>
+    <linearGradient id="plate-top" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9e9af8"/><stop offset="1" stop-color="#534db5"/></linearGradient>
+    <linearGradient id="plate-face" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6466cd"/><stop offset="1" stop-color="#2a2c66"/></linearGradient>
+    <linearGradient id="plate-drawer" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#5a5dbc"/><stop offset="1" stop-color="#383878"/></linearGradient>
   </defs>
-  <rect x="20" y="18" width="540" height="504" rx="3" fill="url(#grid)"/>
-  <ellipse cx="306" cy="260" rx="257" ry="244" fill="url(#halo)"/>
-  <g stroke="#a49bc2" stroke-opacity=".54">
-    <path d="M20 53V18h36m468 0h36v35m0 433v36h-36M56 522H20v-36"/>
-    <path d="M40 173h500m-500 245h500M111 45v434m373-434v434" stroke-dasharray="3 7"/>
+  <g class="plate-blueprint" aria-hidden="true" fill="none">
+    <rect x="24" y="24" width="552" height="452" fill="url(#plate-grid)"/>
+    <path d="M24 53V24h29m494 0h29v29m0 394v29h-29m-494 0H24v-29" stroke="#a5acee" stroke-opacity=".65"/>
+    <ellipse cx="307" cy="250" rx="214" ry="184" transform="rotate(-12 307 250)" stroke="#a5acee" stroke-opacity=".36" stroke-dasharray="2 7"/>
+    <path d="M47 250h506M307 45v410m-251-72h81m365-267h52" stroke="#aeb6f7" stroke-opacity=".26" stroke-dasharray="4 6"/>
+    <g fill="#bcc2ee" font-family="monospace" font-size="10" letter-spacing="1.6"><text x="39" y="52">CABINET / 001</text><text x="423" y="451">SHELF SHORTCUTS</text></g>
+    <g class="plate-marks" stroke="#e5fb95"><path d="M68 129h14m-7-7v14m464 85h14m-7-7v14m-464 190h14m-7-7v14"/><path d="m476 390 42-24h25M67 217h24l20-19" stroke-opacity=".75"/><circle cx="543" cy="366" r="3" fill="#e5fb95"/><circle cx="67" cy="217" r="3" fill="#e5fb95"/></g>
   </g>
-  <path d="M92 411h324l91-65v27l-89 64H91z" fill="#080716" opacity=".6"/>
-  <path d="m111 170 74-60h299l-74 60z" fill="url(#top)" stroke="#b6a9ef"/>
-  <path d="m410 170 74-60v244l-74 60z" fill="#30265c" stroke="#a298d8"/>
-  <path d="m426 188 42-35v190l-42 35z" fill="#201b42" stroke="#675991"/>
-  <path d="m437 317 20-17m-20 29 20-17m-20 29 20-17" stroke="#8378aa"/>
-  <path d="M111 170h299v244H111z" fill="url(#front)" stroke="#b6a9ef"/>
-  <path d="M127 190h267v66H127zm0 76h267v68H127zm0 78h267v53H127z" fill="#201b43" stroke="#8478b6"/>
-  <path d="M134 198h253v49H134zm0 153h253v39H134z" fill="url(#drawer)" stroke="#8273b8"/>
-  <path d="M142 207h174m-174 153h174" stroke="#9b8ecf" stroke-opacity=".6"/>
-  <path d="M338 219h32v11h-32zm0 147h32v10h-32z" fill="#1a1737" stroke="#bcace8"/>
-  <path d="m98 284 37-25h252l-36 25z" fill="#a691f2" stroke="#d4c4ff"/>
-  <path d="m351 284 36-25v52l-36 34z" fill="#5e4ba9" stroke="#cbb9fd"/>
-  <path d="M98 284h253v61H98z" fill="url(#drawer)" stroke="#d3c4ff"/>
-  <path d="M296 306h36v13h-36z" fill="#231a4d" stroke="#e4d9ff"/>
-  <path d="M111 297h154v35H111z" fill="#dcf888"/>
-  <path d="m161 154 33-26h135l-33 26z" fill="#e0f78e"/>
-  <path d="m177 149 18-14h112m-115 12h104" stroke="#464c34" stroke-opacity=".55"/>
-  <g fill="#efebff" font-family="monospace" font-size="11" letter-spacing="1.4">
-    <text x="146" y="229">01 / CONCEPTS</text><text x="146" y="379">03 / CONVENTIONS</text>
-    <text x="36" y="67">LIBRARY SYSTEM</text><text x="413" y="482">FIGURE / 01</text>
+  <g class="plate-cabinet">
+    <g aria-hidden="true" stroke-linejoin="round">
+      <path d="M121 407h317l83-68v22l-80 72H121z" fill="#090b1a" opacity=".7"/>
+      <path d="m118 158 81-61h307l-81 61z" fill="url(#plate-top)" stroke="#c8caff"/>
+      <path d="m425 158 81-61v241l-81 61z" fill="#383b8c" stroke="#a2a6eb"/>
+      <path d="m440 173 51-39v195l-51 40z" fill="#22244f" stroke="#767bc9"/>
+      <path d="m453 317 26-21m-26 32 26-21m-26 32 26-21" stroke="#969cdd"/>
+      <path d="M118 158h307v241H118z" fill="url(#plate-face)" stroke="#c8caff"/>
+      <path d="M129 169h284v69H129zm0 74h284v69H129zm0 74h284v69H129z" fill="#191c43" stroke="#8a8fdf"/>
+      <path d="m179 139 29-23h133l-30 23z" fill="#e5fb95"/>
+      <path d="m196 134 14-12h104m-109 14h72" fill="none" stroke="#454e31" stroke-opacity=".6"/>
+    </g>
+    <a class="plate-link plate-one" href="#web-design-component-kits-and-primitives" aria-label="Browse UI kits">
+      <rect x="112" y="173" width="311" height="72" fill="transparent" aria-hidden="true"/>
+      <g class="plate-slide" aria-hidden="true" stroke-linejoin="round">
+        <path d="m139 179 23-15h263l-23 15z" fill="#9699f5" stroke="#c1c3fb"/>
+        <path d="m402 179 23-15v54l-23 18z" fill="#494caf" stroke="#8c91e8"/>
+        <path class="plate-panel" d="M139 179h263v57H139z" fill="url(#plate-drawer)" stroke="#b0b4f5"/>
+        <rect x="153" y="192" width="152" height="32" rx="2" fill="#e0e0ff"/>
+        <text x="165" y="214" fill="#21234d" font-family="monospace" font-size="17" font-weight="700">01 / UI KITS</text>
+        <path d="M349 199h34v17h-34z" fill="#202347" stroke="#bbbef1"/><path d="M357 207h17" fill="none" stroke="#e0e0ff" stroke-width="2"/>
+      </g>
+    </a>
+    <a class="plate-link plate-two" href="#web-design-motion-and-interaction" aria-label="Browse motion tools">
+      <rect x="112" y="247" width="311" height="72" fill="transparent" aria-hidden="true"/>
+      <g class="plate-slide" aria-hidden="true" stroke-linejoin="round">
+        <path d="m139 253 23-15h263l-23 15z" fill="#ac9bff" stroke="#d0c4ff"/>
+        <path d="m402 253 23-15v54l-23 18z" fill="#614cb2" stroke="#aa9bec"/>
+        <path class="plate-panel" d="M139 253h263v57H139z" fill="url(#plate-drawer)" stroke="#cbc4ff"/>
+        <rect x="153" y="266" width="176" height="32" rx="2" fill="#e5fb95"/>
+        <text x="165" y="288" fill="#20263b" font-family="monospace" font-size="17" font-weight="700">02 / MOTION</text>
+        <path d="M349 273h34v17h-34z" fill="#202347" stroke="#bbbef1"/><path d="M357 281h17" fill="none" stroke="#e5fb95" stroke-width="2"/>
+      </g>
+    </a>
+    <a class="plate-link plate-three" href="#software-engineering-safety-critical-and-high-assurance-engineering" aria-label="Browse NASA and high-assurance guidance">
+      <rect x="112" y="321" width="311" height="72" fill="transparent" aria-hidden="true"/>
+      <g class="plate-slide" aria-hidden="true" stroke-linejoin="round">
+        <path d="m139 327 23-15h263l-23 15z" fill="#9699f5" stroke="#c1c3fb"/>
+        <path d="m402 327 23-15v54l-23 18z" fill="#494caf" stroke="#8c91e8"/>
+        <path class="plate-panel" d="M139 327h263v57H139z" fill="url(#plate-drawer)" stroke="#b0b4f5"/>
+        <rect x="153" y="340" width="152" height="32" rx="2" fill="#ffe0bc"/>
+        <text x="165" y="362" fill="#31233b" font-family="monospace" font-size="17" font-weight="700">03 / NASA</text>
+        <path d="M349 347h34v17h-34z" fill="#202347" stroke="#bbbef1"/><path d="M357 355h17" fill="none" stroke="#ffe0bc" stroke-width="2"/>
+      </g>
+    </a>
   </g>
-  <text x="121" y="318" fill="#222244" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.1">02 / RESOURCES</text>
-  <g stroke="#dcf888" stroke-width="1.4"><path d="M43 287h18m-9-9v18m467-89h18m-9-9v18m-452 276h18m-9-9v18"/><path d="m491 266 31-16h23m-483-83h20l21-21" opacity=".7"/></g>
-  <circle cx="528" cy="250" r="3" fill="#dcf888"/><circle cx="61" cy="167" r="3" fill="#dcf888"/>
 </svg>

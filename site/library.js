@@ -11,6 +11,9 @@ const resultTitle = document.querySelector('#result-title');
 const back = document.querySelector('#back');
 const clear = document.querySelector('#clear');
 const catalog = document.querySelector('#catalog');
+const stage = document.querySelector('#plate-stage');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const spotlight = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 const routes = new Map();
 const drawers = [...document.querySelectorAll('.drawer')].map(node => {
   routes.set(node.id, { drawer: node.id, target: node });
@@ -52,7 +55,7 @@ function render() {
     node.hidden = !hasResults;
     if (hasResults) shown++;
   }
-  status.textContent = `${count} ${count === 1 ? 'resource' : 'resources'} · ${shown} ${shown === 1 ? 'drawer' : 'drawers'}`;
+  status.textContent = `${count} ${count === 1 ? 'resource' : 'resources'} in ${shown} ${shown === 1 ? 'drawer' : 'drawers'}`;
   empty.hidden = count > 0;
 }
 
@@ -71,7 +74,16 @@ function restore() {
     const target = route.target.id === route.drawer ? catalog : route.target;
     const href = location.href;
     // Native fragment navigation can scroll after the history event.
-    requestAnimationFrame(() => { if (location.href === href) target.scrollIntoView(); });
+    requestAnimationFrame(() => {
+      if (location.href !== href) return;
+      target.scrollIntoView();
+      if (motion.matches) {
+        route.target.querySelector('h2, h3').animate(
+          [{ opacity: .35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 250, easing: 'cubic-bezier(.22,.73,.24,1)' },
+        );
+      }
+    });
   }
 }
 
@@ -97,6 +109,29 @@ form.addEventListener('reset', event => {
   filter();
   query.focus();
 });
+let lightFrame;
+let pointer;
+function resetLight() {
+  cancelAnimationFrame(lightFrame);
+  lightFrame = undefined;
+  stage.style.removeProperty('--spot-x');
+  stage.style.removeProperty('--spot-y');
+}
+stage.addEventListener('pointermove', event => {
+  if (!spotlight.matches || event.pointerType !== 'mouse') return;
+  pointer = { x: event.clientX, y: event.clientY };
+  if (lightFrame !== undefined) return;
+  lightFrame = requestAnimationFrame(() => {
+    lightFrame = undefined;
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    stage.style.setProperty('--spot-x', `${pointer.x - rect.left}px`);
+    stage.style.setProperty('--spot-y', `${pointer.y - rect.top}px`);
+  });
+});
+stage.addEventListener('pointerleave', resetLight);
+spotlight.addEventListener('change', resetLight);
+
 window.addEventListener('hashchange', restore);
 window.addEventListener('popstate', restore);
 form.hidden = false;

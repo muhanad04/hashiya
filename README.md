@@ -7,7 +7,7 @@
 <p align="center"><strong>A field library for people and AI agents who would rather reuse the right thing than rebuild it.</strong></p>
 
 <p align="center">
-  <a href="https://muhanad04.github.io/momoReference/"><strong>Open the live library ↗</strong></a> ·
+  <a href="https://muhanad04.github.io/momoReference/"><strong>Open the live library</strong></a> ·
   <a href="#find-a-concept">Browse drawers</a> ·
   <a href="#use-with-an-agent">Agent quick start</a> ·
   <a href="#add-a-resource">Contribute</a>
@@ -48,7 +48,7 @@ A **drawer** is one field. A **shelf** is one kind of decision. Each resource sa
 
 > Open the [UI kits shelf](drawers/web-design.md#component-kits-and-primitives) before building a combobox. Check what we already use, recommend the smallest fit, and say how you'll verify keyboard behavior.
 
-**Open one drawer → scan one shelf → verify upstream.** Prefer the target project's existing solution, then native capabilities, then a maintained dependency. A catalog entry is not approval to install a skill or copy an asset. For local search, try `rg -in 'motion|reduced' drawers/`. For automation, use the **JSON** link on a Pages drawer to fetch just that field, or the [full catalog](https://muhanad04.github.io/momoReference/catalog.json).
+**Open one drawer, scan one shelf, and verify upstream.** Prefer the target project's existing solution, then native capabilities, then a maintained dependency. A catalog entry is not approval to install a skill or copy an asset. For local search, try `rg -in 'motion|reduced' drawers/`. For automation, use the **JSON** link on a Pages drawer to fetch just that field, or the [full catalog](https://muhanad04.github.io/momoReference/catalog.json).
 
 ## Add a resource
 
@@ -61,4 +61,4 @@ A **drawer** is one field. A **shelf** is one kind of decision. Each resource sa
 
 [GitHub Actions](.github/workflows/pages.yml) validates the drawers on pull requests and rebuilds the [Pages library](https://muhanad04.github.io/momoReference/) on pushes to `main`. Search runs in the browser; the site has no backend or separate database.
 
-[`VERSION`](VERSION) is the content revision. Advance the minor number once per repository update (`1.5` → `1.6`, `1.9` → `1.10`); publish a matching Git tag for a snapshot. See [AGENTS.md](AGENTS.md) for agent instructions.
+[`VERSION`](VERSION) is the content revision. Advance the minor number once per repository update (from `1.7` to `1.8`, or `1.9` to `1.10`); publish a matching Git tag for a snapshot. See [AGENTS.md](AGENTS.md) for agent instructions.
