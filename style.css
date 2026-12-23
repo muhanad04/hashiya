@@ -319,8 +319,7 @@ article .part p, article .part li { max-inline-size: 68ch; }
   .copy { transition: background-color 110ms, border-color 110ms, translate 70ms; }
   .notes li { transition: rotate 240ms cubic-bezier(.2, 0, .38, .9); }
 
-  .drawer { animation: shut 900ms ease-in-out both paused; }
-  .drawer.moved { animation-play-state: running; }
+  .drawer.moved { animation: shut 900ms ease-in-out both; }
   .drawer.open { animation-name: open; }
   .pair figure + figure .drawer { animation: none; transition: translate 900ms ease-in-out; }
   .pair figure + figure .drawer.open { translate: 150% 0; }
