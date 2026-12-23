@@ -320,6 +320,7 @@ article .part p, article .part li { max-inline-size: 68ch; }
 .plot .without { inset-inline-start: var(--from); }
 .plot .with { inset-inline-start: var(--to); }
 .plot .gain { inset: calc(50% - 1.5px) auto auto min(var(--from), var(--to)); inline-size: max(var(--to) - var(--from), var(--from) - var(--to)); block-size: 3px; background: var(--rubric); transform-origin: 0 50%; }
+@media (max-width: 24rem) { .plot-head, .results td:has(.plot) { display: none; } } /* too narrow to read; the numbers stay */
 @media (min-width: 62rem) { .results { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } }
 
 /* Home: the rest */
