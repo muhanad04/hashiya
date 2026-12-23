@@ -47,12 +47,12 @@ In December 2026, one strong model did four tasks twice, once with Hashiya and o
 
 | Task | With | Without |
 |---|---|---|
-| An orders page in Arabic and English | 20 of 20 | 18 of 20 |
+| An orders page in Arabic and English | 20 of 20 | 19 of 20 |
 | An ordering service with payments | 17 of 19 | 16 of 19 |
 | A race in a search box, plus keyboard use | 17 of 19 | 15 of 19 |
-| A review of code with 39 planted problems | 39 | 38 |
+| A review of code with 39 planted problems | 39 of 39 | 38 of 39 |
 
-So a strong model already knows most of this, and the gain is small: the empty state, the count read aloud, Escape, random waits between retries. It cost about a quarter more tokens. One run per task, with a checklist by the author of the rules, is a hint and not proof. The gaps those runs found are now in the files.
+So a strong model already knows most of this, and the gain is small: a column that aligns in Arabic too, a "no match" message, Escape, the result count read aloud, random waits between retries. It cost about a quarter more tokens. One run per task, with a checklist by the author of the rules, is a hint and not proof. The gaps those runs found are now in the files.
 
 ## The name
 
