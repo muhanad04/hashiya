@@ -139,7 +139,7 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 .joints { stroke: var(--page); stroke-width: .8; }
 .nib { fill: var(--wet, var(--ink)); }
 .controls { position: absolute; inset-inline: 13.5rem 0; inset-block-end: 3.2rem; inline-size: 27.5rem; display: flex; align-items: center; gap: var(--s4); }
-.controls[hidden] { display: none; }
+.controls[hidden], .controls > [hidden] { display: none; }
 .controls input { flex: 1; min-inline-size: 4rem; block-size: 2.75rem; margin: 0; accent-color: var(--rubric); cursor: pointer; }
 .controls .play { min-inline-size: 7.2rem; }
 .controls .apply { min-inline-size: 9rem; }

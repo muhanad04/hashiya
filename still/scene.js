@@ -197,6 +197,8 @@ async function startSheet() {
     if (running && head.time < scene.written && !event.target.closest('.controls')) { show(scene.written); halt() }
   })
 
+  const choose = () => { play.hidden = moment.hidden = still.matches }
+  choose()
   let wide = sheet.clientWidth
   new ResizeObserver(() => {
     if (sheet.clientWidth === wide) return
@@ -211,7 +213,7 @@ async function startSheet() {
   const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
   if (still.matches || back) { show(scene.written); halt() }
   else whenSeen(sheet, .3, () => { if (!running && head.time === 0) run(scene.written) })
-  still.addEventListener('change', () => { show(scene.written); halt() })
+  still.addEventListener('change', () => { choose(); show(scene.written); halt() })
   sheet.show = share => { halt(); show(share * scene.whole); halt() } // for looking at one moment: sheet.show(.4)
 }
 
