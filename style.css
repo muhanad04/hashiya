@@ -89,7 +89,8 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 
 .sheet { position: relative; background: var(--page); min-block-size: 42rem; box-shadow: -.75rem .75rem 0 var(--field-deep); clip-path: inset(0 0 0 -1rem); }
 .matn { position: absolute; inset-block-start: 11.5rem; inset-inline-start: 13.5rem; inline-size: 27.5rem; border: 2.5px solid var(--rubric); outline: 1px solid var(--ink); outline-offset: 5px; }
-.matn pre { padding: var(--s3) var(--s4); font-size: 1.12rem; line-height: 2.06rem; background: repeating-linear-gradient(transparent 0 calc(2.06rem - 1px), var(--rule) calc(2.06rem - 1px) 2.06rem) content-box; }
+.matn code { font-size: 1em; }
+.matn pre { padding: var(--s3) var(--s4); font-size: 1.03rem; line-height: 2.06rem; background: repeating-linear-gradient(transparent 0 calc(2.06rem - 1px), var(--rule) calc(2.06rem - 1px) 2.06rem) content-box; }
 .line { display: inline-block; min-inline-size: 100%; block-size: 2.06rem; vertical-align: top; }
 .line sup, .notes li::before { font: 700 1.1rem/1 var(--display); color: var(--rubric); }
 .line sup { margin-inline-start: .3em; vertical-align: .5em; line-height: 0; }
@@ -116,7 +117,7 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 @media (max-width: 47rem) {
   .sheet { min-block-size: 0; box-shadow: none; padding: var(--s6) var(--s5); display: grid; gap: var(--s5); }
   .matn, .notes li, .sheet figcaption { position: static; inline-size: auto; }
-  .matn pre { font-size: clamp(.8rem, 3.6vw, 1.1rem); overflow-x: auto; }
+  .matn pre { font-size: clamp(.74rem, 3.3vw, 1.01rem); overflow-x: auto; }
   .notes { display: grid; gap: var(--s3); padding-inline-start: 1.4rem; }
   .notes li { position: relative; rotate: none; inset: auto !important; inline-size: auto !important; font-size: 1.45rem; line-height: 1.15; }
   .notes a { padding-block: var(--s1); }
