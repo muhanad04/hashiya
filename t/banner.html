@@ -1,0 +1,6 @@
+<!doctype html><title>banner</title><style>body{margin:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}iframe{border:0;width:100%;aspect-ratio:2/1}</style>
+<script type=module>
+for(const [n,t] of [['light',700],['light',1600],['dark',2600],['dark',3990]]){const f=document.createElement('iframe');document.body.append(f)
+const s=await(await fetch(`readme-${n}.svg`)).text();f.srcdoc=`<style>body{margin:0;background:${n=='dark'?'#0d1117':'#fff'}}svg{width:100%;height:auto}</style>`+s
+await new Promise(r=>f.onload=r);for(const a of f.contentDocument.getAnimations()){a.pause();a.currentTime=t}}
+</script>
