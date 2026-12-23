@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<title>طلبات الحلوى</title>
+<script>
+  // Runs before the first paint, so the page never appears in the wrong direction.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem('orders.lang'); } catch { /* storage is blocked: use the browser's language */ }
+    const wanted = [new URLSearchParams(location.search).get('lang'), saved, navigator.language?.slice(0, 2)];
+    const lang = wanted.find((l) => l === 'ar' || l === 'en') ?? 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  })();
+</script>
+<style>
+/*
+  Direction
+  Who:      shop staff, on a phone at the counter and on the office computer.
+  Borrowed: the halwa dish. It fills up as an order moves from new to ready.
+  Type:     the device's own font. It has real Arabic everywhere and needs no download.
+  Colour:   date brown leads, saffron is the accent and only ever means "halwa".
+  Layout:   a ledger. Ruled lines, no cards inside cards.
+  Not here: gradients, decoration, icons without a word.
+*/
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f5f5, #161211);
+  --surface: light-dark(#ffffff, #211b19);
+  --text: light-dark(#26150f, #f4ece8);
+  --text-muted: light-dark(#66534b, #bdaca4);
+  --line: light-dark(#ded9d6, #3b312d);
+  --control-line: light-dark(#8c7a72, #8a7970);
+  --bar: light-dark(#4a1d10, #2f1710);
+  --on-bar: #ffffff;
+  --action: light-dark(#7d2c14, #f2b08a);
+  --on-action: light-dark(#ffffff, #2b1008);
+  --danger: light-dark(#a51d1d, #ff9f96);
+  --on-danger: light-dark(#ffffff, #330505);
+  --danger-surface: light-dark(#fdeeee, #3a1a18);
+  --halwa: light-dark(#c97a06, #f0a92e);
+  --focus: light-dark(#0b57c2, #9cc4ff);
+  --status-new: light-dark(#1d5590, #9cc8f5);
+  --status-preparing: light-dark(#7d4e00, #f3c062);
+  --status-ready: light-dark(#1b6538, #86d6a2);
+  --status-delivered: var(--text-muted);
+  --status-cancelled: var(--danger);
+
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s6: 1.5rem; --s8: 2rem; --s16: 4rem;
+  --small: .875rem; --body: 1rem; --large: 1.125rem; --title: 1.5rem;
+  --radius: .5rem;
+  --z-sticky: 10; --z-toast: 40;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scrollbar-gutter: stable;
+  background: var(--page);
+  color: var(--text);
+  font: 400 var(--body)/1.5 system-ui, "Segoe UI", "SF Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html:has(dialog:modal) { overflow: hidden; }
+:lang(ar) { line-height: 1.75; letter-spacing: 0; }
+body { margin: 0; }
+h1, h2, p, ul, fieldset, legend { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-inline-size: 0; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute; inline-size: 1px; block-size: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.wrap { max-inline-size: 80rem; margin-inline: auto; padding-inline: var(--s4); }
+
+/* Controls */
+.btn {
+  min-block-size: 2.75rem;
+  padding: var(--s1) var(--s4);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:hover { background: var(--page); }
+.btn:active { translate: 0 1px; }
+.btn[aria-disabled="true"] { cursor: progress; }
+.btn-primary { background: var(--action); border-color: var(--action); color: var(--on-action); }
+.btn-primary:hover { background: color-mix(in srgb, var(--action) 88%, var(--text)); }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+.btn-danger:hover { background: color-mix(in srgb, var(--danger) 88%, var(--text)); }
+.btn-quiet-danger { border-color: transparent; background: transparent; color: var(--danger); }
+.btn-quiet-danger:hover { background: var(--danger-surface); }
+/* Both labels share one cell, so the button keeps its width while busy. */
+.btn-swap { display: inline-grid; place-items: center; }
+.btn-swap > * { grid-area: 1 / 1; }
+.btn-swap > :last-child, .btn-swap[aria-disabled="true"] > :first-child { visibility: hidden; }
+.btn-swap[aria-disabled="true"] > :last-child { visibility: visible; }
+
+.field { display: grid; gap: var(--s1); }
+.field label, legend { font-weight: 700; }
+.input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--s1) var(--s3);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.input[readonly] { color: var(--text-muted); }
+.input-phone { max-inline-size: 16rem; }
+[dir="rtl"] .input-phone { text-align: end; } /* the value is left to right, the page is not */
+.error-text { color: var(--danger); font-weight: 700; }
+
+/* The dish */
+.dish { inline-size: 1.5rem; block-size: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* A variable, because selectors outside <use> cannot reach inside it. */
+.dish-fill { fill: var(--dish-fill, var(--halwa)); stroke: none; }
+
+/* Header */
+.bar { background: var(--bar); color: var(--on-bar); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); }
+.bar h1 { font-size: var(--title); line-height: 1.4; }
+.bar .btn { background: transparent; border-color: currentColor; }
+.bar .btn:hover { background: rgb(255 255 255 / .12); }
+.bar :focus-visible { outline-color: #ffffff; }
+
+/* Filters */
+.filters { display: grid; gap: var(--s4); padding-block: var(--s6) var(--s4); }
+.search { max-inline-size: 32rem; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin-block-start: var(--s1); }
+.tile {
+  position: relative;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 var(--s2);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tile:hover { border-color: var(--text); }
+.tile input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tile:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tile-count { font-size: var(--large); font-weight: 700; font-variant-numeric: tabular-nums; min-block-size: 1lh; }
+.tile-name { grid-column: 1 / -1; font-size: var(--small); overflow-wrap: anywhere; }
+.tile:has(:checked) { background: var(--action); border-color: var(--action); color: var(--on-action); --dish-fill: currentColor; }
+
+/* Results */
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); padding-block-end: var(--s3); }
+.results-line { font-weight: 700; min-block-size: 1lh; }
+.updated { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); color: var(--text-muted); font-size: var(--small); }
+.updated .btn { color: var(--text); font-size: var(--body); }
+.updated .error-text { font-size: var(--body); }
+.results { min-block-size: 60vh; padding-block-end: 6rem; }
+
+table { inline-size: 100%; border-collapse: collapse; transition: opacity 150ms ease-out 300ms; }
+table[aria-busy="true"] { opacity: .6; }
+.cell-number { font-variant-numeric: tabular-nums; }
+.cell-customer { font-weight: 700; overflow-wrap: anywhere; }
+.cell-items { overflow-wrap: anywhere; }
+.cell-phone a { display: inline-block; color: inherit; text-underline-offset: .2em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cell-total { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.status { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 700; color: var(--status-colour); }
+.actions { display: flex; gap: var(--s4); }
+
+/* Phones and tablets: each order is one ruled entry. The markup is still a table. */
+@media (max-width: 63.99rem) {
+  table, tbody, tr { display: block; }
+  thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--s3); }
+  tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; align-content: start;
+    grid-template-areas: "number status" "customer total" "phone phone" "items items" "actions actions";
+    gap: var(--s1) var(--s3);
+    padding: var(--s3) var(--s4);
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+  tbody :is(th, td) { padding: 0; text-align: start; font-weight: inherit; }
+  tbody .cell-customer, tbody .cell-total { font-weight: 700; font-size: var(--large); }
+  .cell-number { grid-area: number; color: var(--text-muted); }
+  .cell-status { grid-area: status; }
+  .cell-customer { grid-area: customer; }
+  .cell-total { grid-area: total; }
+  .cell-phone { grid-area: phone; }
+  .cell-phone a { padding-block: var(--s2); }
+  .cell-items { grid-area: items; }
+  .cell-actions { grid-area: actions; margin-block-start: var(--s2); }
+  .actions { justify-content: space-between; }
+}
+
+@media (min-width: 40rem) {
+  .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  html { scroll-padding-block: 4rem 6rem; } /* keeps a focused row clear of the header and the message */
+  .unit { display: none; } /* the column heading carries it */
+  thead th {
+    position: sticky; inset-block-start: 0; z-index: var(--z-sticky);
+    background: var(--page); box-shadow: inset 0 -2px var(--text);
+    font-size: var(--small);
+  }
+  th, td { padding: var(--s3); text-align: start; vertical-align: baseline; }
+  tbody th { font-weight: 400; }
+  tbody tr { background: var(--surface); border-block-end: 1px solid var(--line); }
+  tbody tr:hover { background: color-mix(in srgb, var(--surface) 96%, var(--text)); }
+  .cell-total { text-align: end; }
+  .cell-status, .cell-actions { white-space: nowrap; }
+  .actions { gap: var(--s2); }
+  .status .dish { align-self: center; }
+}
+
+/* Loading, empty, failed */
+.panel { display: grid; justify-items: start; gap: var(--s3); max-inline-size: 36rem; padding-block: var(--s8); }
+.panel-title { font-size: var(--large); font-weight: 700; overflow-wrap: anywhere; }
+.skeleton { display: grid; gap: var(--s3); opacity: 0; animation: appear 200ms ease-out 600ms forwards; }
+.skeleton div { block-size: 4rem; background: var(--line); border-radius: var(--radius); }
+@keyframes appear { to { opacity: 1; } }
+
+/* Dialogs */
+dialog {
+  inline-size: min(32rem, calc(100vw - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  padding: 0; border: 0; border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+  overflow: hidden;
+}
+dialog[open] { display: flex; }
+dialog::backdrop { background: rgb(20 8 4 / .55); }
+.dialog-box { display: flex; flex-direction: column; flex: 1; min-inline-size: 0; min-block-size: 0; }
+.dialog-title { padding: var(--s4) var(--s4) var(--s2); font-size: var(--large); line-height: 1.4; overflow-wrap: anywhere; }
+.dialog-body { display: grid; gap: var(--s4); padding: var(--s2) var(--s4) var(--s4); overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.dialog-foot { display: grid; gap: var(--s3); padding: var(--s3) var(--s4); border-block-start: 1px solid var(--line); }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--s2); margin-block-start: var(--s1); }
+.choice { display: flex; align-items: center; gap: var(--s2); min-block-size: 2.75rem; padding: var(--s1) var(--s3); border: 1px solid var(--control-line); border-radius: var(--radius); cursor: pointer; }
+.choice:has(:checked) { border-color: var(--action); box-shadow: 0 0 0 1px var(--action); font-weight: 700; }
+.choice input { inline-size: 1.125rem; block-size: 1.125rem; margin: 0; flex: none; accent-color: var(--action); }
+
+/* Message after a change */
+.toast {
+  position: fixed; inset-block-end: max(var(--s4), env(safe-area-inset-bottom)); inset-inline: var(--s4); z-index: var(--z-toast);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  max-inline-size: 32rem; margin-inline: auto;
+  pointer-events: none;
+}
+.toast[data-open] {
+  padding: var(--s2) var(--s4); border-radius: var(--radius);
+  background: var(--text); color: var(--surface);
+  pointer-events: auto;
+}
+.toast p { overflow-wrap: anywhere; min-inline-size: 0; }
+.toast .btn { background: transparent; border-color: currentColor; }
+.toast :focus-visible { outline-color: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { transition: opacity 180ms ease-out, translate 180ms ease-out; }
+  @starting-style { dialog[open] { opacity: 0; translate: 0 .5rem; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation-duration: 1ms; }
+  table { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="dish-new" viewBox="0 0 24 24"><path d="M3 10h18a9 9 0 0 1-18 0zM8.5 22h7"/></symbol>
+  <symbol id="dish-preparing" viewBox="0 0 24 24"><path class="dish-fill" d="M4.2 14.5h15.6a9 9 0 0 1-15.6 0z"/><path d="M3 10h18a9 9 0 0 1-18 0zM8.5 22h7M9.5 3v3.5M14.5 3v3.5"/></symbol>
+  <symbol id="dish-ready" viewBox="0 0 24 24"><path class="dish-fill" d="M3 10c2-4.5 5.5-6 9-6s7 1.5 9 6a9 9 0 0 1-18 0z"/><path d="M3 10h18a9 9 0 0 1-18 0zM8.5 22h7M4 9.5c2-4 5-5.5 8-5.5s6 1.5 8 5.5"/></symbol>
+  <symbol id="dish-delivered" viewBox="0 0 24 24"><path d="M3 10h18a9 9 0 0 1-18 0zM8.5 22h7M8.5 4.5l2.5 2.5 5-5"/></symbol>
+  <symbol id="dish-cancelled" viewBox="0 0 24 24"><path d="M3 10h18a9 9 0 0 1-18 0zM8.5 22h7M4 3l16 18"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <h1 data-t="title"></h1>
+    <button type="button" class="btn" id="lang-switch"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript>هذه الصفحة تحتاج إلى JavaScript. <span lang="en" dir="ltr">This page needs JavaScript.</span></noscript>
+
+  <form class="filters" id="filters" role="search">
+    <div class="field search">
+      <label for="q" data-t="search"></label>
+      <input class="input" id="q" type="search" dir="auto" enterkeyhint="search" autocomplete="off" spellcheck="false">
+    </div>
+    <fieldset>
+      <legend data-t="status"></legend>
+      <div class="tiles" id="tiles"></div>
+    </fieldset>
+  </form>
+
+  <section class="results" aria-labelledby="results-title">
+    <h2 class="visually-hidden" id="results-title" data-t="results"></h2>
+    <div class="results-bar">
+      <p class="results-line" id="results-line" role="status" tabindex="-1"></p>
+      <div class="updated">
+        <span id="updated"></span>
+        <button type="button" class="btn btn-swap" id="refresh"><span data-t="refresh"></span><span data-t="refreshing"></span></button>
+        <p class="error-text" id="refresh-error" role="alert"></p>
+      </div>
+    </div>
+    <div id="panel" role="status"></div>
+    <!-- The roles look redundant. They keep this a table for screen readers when CSS lays the rows out as a grid on phones. -->
+    <table role="table" id="table" hidden>
+      <caption class="visually-hidden" data-t="results"></caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col" data-t="col.number"></th>
+          <th role="columnheader" scope="col" data-t="col.customer"></th>
+          <th role="columnheader" scope="col" data-t="col.phone"></th>
+          <th role="columnheader" scope="col" data-t="col.items"></th>
+          <th role="columnheader" scope="col" class="cell-total" data-t="col.total"></th>
+          <th role="columnheader" scope="col" data-t="col.status"></th>
+          <th role="columnheader" scope="col" data-t="col.actions"></th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup" id="rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+  <form class="dialog-box" id="edit-form" novalidate autocomplete="off">
+    <h2 class="dialog-title" id="edit-title"></h2>
+    <div class="dialog-body">
+      <!-- Status comes first: it is the most frequent edit, and focusing it does not open the phone's keyboard. -->
+      <fieldset id="edit-status">
+        <legend data-t="col.status"></legend>
+        <div class="choices" id="edit-choices"></div>
+      </fieldset>
+      <div class="field">
+        <label for="edit-customer" data-t="col.customer"></label>
+        <input class="input" id="edit-customer" name="customer" type="text" dir="auto" autocomplete="off" aria-describedby="edit-customer-error">
+        <p class="error-text" id="edit-customer-error"></p>
+      </div>
+      <div class="field">
+        <label for="edit-phone" data-t="col.phone"></label>
+        <input class="input input-phone" id="edit-phone" name="phone" type="tel" dir="ltr" autocomplete="off" aria-describedby="edit-phone-error">
+        <p class="error-text" id="edit-phone-error"></p>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <p class="error-text" id="edit-message" role="alert"></p>
+      <div class="dialog-actions" id="edit-actions">
+        <button type="submit" class="btn btn-primary btn-swap" id="edit-save"><span data-t="edit.save"></span><span data-t="edit.saving"></span></button>
+        <button type="button" class="btn" id="edit-cancel" data-t="edit.cancel"></button>
+      </div>
+      <div class="dialog-actions" id="edit-discard-actions" hidden>
+        <button type="button" class="btn btn-primary" id="edit-keep" data-t="edit.keep"></button>
+        <button type="button" class="btn btn-quiet-danger" id="edit-discard" data-t="edit.discard"></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+  <div class="dialog-box">
+    <h2 class="dialog-title" id="delete-title"></h2>
+    <div class="dialog-body" id="delete-text">
+      <p id="delete-summary"></p>
+      <p data-t="delete.warning"></p>
+    </div>
+    <div class="dialog-foot">
+      <p class="error-text" id="delete-message" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="delete-cancel" data-t="delete.cancel" autofocus></button>
+        <button type="button" class="btn btn-danger btn-swap" id="delete-confirm"><span data-t="delete.confirm"></span><span data-t="delete.busy"></span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast">
+  <p id="toast-text" role="status"></p>
+  <button type="button" class="btn" id="toast-close" data-t="close" hidden></button>
+</div>
+
+<!-- ======================================================================
+  THE API. Replace this whole script to use the real one. The page needs only
+  an object called ordersApi with these three functions:
+
+    listOrders({ signal })              -> Promise<Order[]>, newest first
+    updateOrder(id, changes, { signal }) -> Promise<Order>, the saved order
+    deleteOrder(id, { signal })          -> Promise<void>
+
+    Order    { id, number, customer, phone, items, totalBaisa, status }
+    phone    "+96890000001", or null
+    items    [{ name: { ar, en }, quantity }]
+    total    whole baisa (1 rial = 1000 baisa), so money is never a fraction
+    status   new | preparing | ready | delivered | cancelled
+    changes  only the fields that changed: customer, phone, status
+
+  A failure rejects with an Error that has a `code`:
+    network | server | forbidden | not_found | invalid
+  `invalid` also has `fields`, for example { phone: true }.
+  The real server must check who is signed in and check every value again.
+
+  To see each state, add to the address:
+    ?fail=1 always fails   ?fail=0 never fails   ?delay=3000 slow   ?empty=1 no orders
+======================================================================= -->
+<script>
+'use strict';
+const ordersApi = (() => {
+  const params = new URLSearchParams(location.search);
+  const DELAY_MS = Number(params.get('delay') ?? 500);
+  const FAILURE_RATE = Number(params.get('fail') ?? 0.15);
+  const STATUSES = ['new', 'preparing', 'ready', 'delivered', 'cancelled'];
+
+  // name and price in baisa
+  const PRODUCTS = {
+    saffron1: [{ ar: 'حلوى بالزعفران، 1 كجم', en: 'Saffron halwa, 1 kg' }, 6000],
+    saffron5: [{ ar: 'حلوى بالزعفران، 500 جم', en: 'Saffron halwa, 500 g' }, 3200],
+    black1: [{ ar: 'حلوى سوداء، 1 كجم', en: 'Black halwa, 1 kg' }, 4500],
+    black5: [{ ar: 'حلوى سوداء، 500 جم', en: 'Black halwa, 500 g' }, 2400],
+    nuts1: [{ ar: 'حلوى بالمكسرات، 1 كجم', en: 'Halwa with nuts, 1 kg' }, 7500],
+    dates5: [{ ar: 'حلوى بالتمر، 500 جم', en: 'Date halwa, 500 g' }, 2750],
+    figs5: [{ ar: 'حلوى بالتين، 500 جم', en: 'Fig halwa, 500 g' }, 3850],
+    coffee: [{ ar: 'قهوة عمانية، 250 جم', en: 'Omani coffee, 250 g' }, 1900],
+  };
+
+  // Invented customers. customer, last digits of the phone, status, items
+  const SAMPLE = [
+    ['أحمد البلوشي', 25, 'new', { saffron1: 2, coffee: 1 }],
+    ['Priya Nair', 24, 'new', { nuts1: 1 }],
+    ['مريم الحارثي', 23, 'new', { black5: 3, figs5: 1 }],
+    ['سالم الهنائي', null, 'new', { black1: 1 }],
+    ['James Carter', 21, 'preparing', { saffron5: 4, coffee: 2 }],
+    ['فاطمة الرواحي', 20, 'preparing', { nuts1: 2, saffron1: 1 }],
+    ['شركة الواحة الخضراء للضيافة وتنظيم المناسبات والمؤتمرات', 19, 'preparing', { saffron1: 40, nuts1: 25, coffee: 30 }],
+    ['خالد المعمري', 18, 'preparing', { dates5: 2 }],
+    ['إيمان الشكيلي', 17, 'preparing', { figs5: 2, black5: 1 }],
+    ['Aisha Khan', 16, 'ready', { saffron5: 1 }],
+    ['ناصر الغافري', 15, 'ready', { black1: 3 }],
+    ['هدى السيابي', 14, 'ready', { nuts1: 1, coffee: 1 }],
+    ['يوسف الكندي', 13, 'ready', { saffron1: 5 }],
+    ['زينب اللواتي', 12, 'delivered', { dates5: 4, coffee: 2 }],
+    ['Maria Santos', 11, 'delivered', { black5: 2 }],
+    ['سعيد الوهيبي', 10, 'delivered', { saffron1: 1, black1: 1 }],
+    ['ليلى الزدجالي', 9, 'delivered', { figs5: 3 }],
+    ['حمد الريامي', 8, 'cancelled', { nuts1: 4 }],
+    ['آمنة العبري', 7, 'delivered', { saffron5: 2, dates5: 2 }],
+    ['David Müller', 6, 'delivered', { coffee: 6 }],
+    ['ماجد الشحي', 5, 'delivered', { black1: 2, saffron5: 1 }],
+    ['نورة الفارسي', 4, 'cancelled', { black5: 1 }],
+    ['عبدالله الجابري', 3, 'delivered', { saffron1: 3, nuts1: 1 }],
+    ['Fatma Al Said', 2, 'delivered', { figs5: 1, coffee: 1 }],
+    ['راشد المقبالي', 1, 'delivered', { black1: 10 }],
+  ];
+
+  let orders = params.has('empty') ? [] : SAMPLE.map(([customer, phone, status, basket], i) => ({
+    id: `order-${1048 - i}`,
+    number: String(1048 - i),
+    customer,
+    phone: phone === null ? null : `+968900000${String(phone).padStart(2, '0')}`,
+    items: Object.entries(basket).map(([key, quantity]) => ({ name: PRODUCTS[key][0], quantity })),
+    totalBaisa: Object.entries(basket).reduce((sum, [key, quantity]) => sum + PRODUCTS[key][1] * quantity, 0),
+    status,
+  }));
+
+  const failure = (code, extra) => Object.assign(new Error(`Orders API: ${code}`), { code, ...extra });
+
+  function respond(signal, work) {
+    return new Promise((resolve, reject) => {
+      if (signal?.aborted) { reject(signal.reason); return; }
+      const onAbort = () => { clearTimeout(timer); reject(signal.reason); };
+      const timer = setTimeout(() => {
+        signal?.removeEventListener('abort', onAbort);
+        if (Math.random() < FAILURE_RATE) { reject(failure(Math.random() < 0.5 ? 'network' : 'server')); return; }
+        try { resolve(structuredClone(work())); } catch (error) { reject(error); }
+      }, DELAY_MS);
+      signal?.addEventListener('abort', onAbort, { once: true });
+    });
+  }
+
+  function validate(changes) {
+    const fields = {};
+    if ('customer' in changes && !(changes.customer?.trim() && changes.customer.length <= 80)) fields.customer = true;
+    if ('phone' in changes && !/^\+[1-9]\d{7,14}$/.test(changes.phone)) fields.phone = true;
+    if ('status' in changes && !STATUSES.includes(changes.status)) fields.status = true;
+    if (Object.keys(fields).length) throw failure('invalid', { fields });
+  }
+
+  return {
+    listOrders: ({ signal } = {}) => respond(signal, () => orders),
+    updateOrder: (id, changes, { signal } = {}) => respond(signal, () => {
+      const order = orders.find((o) => o.id === id);
+      if (!order) throw failure('not_found');
+      validate(changes);
+      for (const key of ['customer', 'phone', 'status']) if (key in changes) order[key] = changes[key];
+      return order;
+    }),
+    deleteOrder: (id, { signal } = {}) => respond(signal, () => {
+      if (!orders.some((o) => o.id === id)) throw failure('not_found');
+      orders = orders.filter((o) => o.id !== id);
+    }),
+  };
+})();
+</script>
+
+<script type="module">
+const STATUSES = ['new', 'preparing', 'ready', 'delivered', 'cancelled'];
+const TIMEOUT_MS = 10_000;
+const TOAST_MS = 6_000;
+const NAME_MAX = 80;
+
+/* ---------- Words ---------- */
+
+const MESSAGES = {
+  en: {
+    'title': 'Halwa orders',
+    'search': 'Search by number, customer, phone or item',
+    'status': 'Status',
+    'results': 'Orders',
+    'refresh': 'Refresh',
+    'refreshing': 'Refreshing…',
+    'updated': 'Updated {time}',
+    'close': 'Close',
+    'loading': 'Loading orders…',
+    'count.all': { one: '{n} order', other: '{n} orders' },
+    'count.some': 'Showing {n} of {total}',
+
+    'col.number': 'Order', 'col.customer': 'Customer', 'col.phone': 'Phone', 'col.items': 'Items',
+    'col.total': 'Total (OMR)', 'col.status': 'Status', 'col.actions': 'Actions',
+    'unit': 'OMR', 'phone.none': 'No phone', 'item': '{n} × {name}',
+
+    'status.all': 'All', 'status.new': 'New', 'status.preparing': 'Preparing', 'status.ready': 'Ready',
+    'status.delivered': 'Delivered', 'status.cancelled': 'Cancelled',
+
+    'row.edit': 'Edit', 'row.edit.name': 'Edit order {number}',
+    'row.delete': 'Delete', 'row.delete.name': 'Delete order {number}',
+
+    'edit.title': 'Edit order {number}',
+    'edit.save': 'Save changes', 'edit.saving': 'Saving…', 'edit.cancel': 'Cancel',
+    'edit.unsaved': 'You have changes that are not saved.',
+    'edit.keep': 'Keep editing', 'edit.discard': 'Discard changes',
+    'edit.wait': 'Still saving. This closes when it is done.',
+    'edit.failed': 'The order was not saved. Your changes are still here.',
+    'edit.timeout': 'No answer yet, so the change may or may not be saved. Your changes are still here. Save again to be sure.',
+    'edit.saved': 'Order {number} saved.',
+    'edit.savedHidden': 'Order {number} saved. It no longer matches the filter, so it left this list.',
+    'edit.customer.required': 'Enter the customer’s name.',
+    'edit.customer.long': 'Shorten the name to {max} characters. It has {n} now.',
+    'edit.phone.invalid': 'Enter an Omani number with 8 digits, like {local}, or a full number with its country code, like {abroad}.',
+
+    'delete.title': 'Delete order {number}?',
+    'delete.summary': '{customer}, {total} OMR',
+    'delete.warning': 'This cannot be undone. To keep a record of the order, edit it and set its status to Cancelled.',
+    'delete.confirm': 'Delete order', 'delete.busy': 'Deleting…', 'delete.cancel': 'Keep order',
+    'delete.wait': 'Still deleting. This closes when it is done.',
+    'delete.failed': 'The order was not deleted.',
+    'delete.timeout': 'No answer yet, so the order may or may not be deleted. Delete again to be sure.',
+    'delete.done': 'Order {number} deleted.',
+
+    'empty.title': 'No orders yet',
+    'empty.text': 'New orders appear here. Refresh to check for them.',
+    'none.text': 'No orders match “{q}”.',
+    'none.status': 'No orders have the status “{status}”.',
+    'none.both': 'No orders with the status “{status}” match “{q}”.',
+    'none.clear': 'Clear search and status',
+    'load.failed': 'The orders did not load',
+    'load.stale': 'Refresh failed. This list is from {time}.',
+    'retry': 'Try again',
+
+    'reason.offline': 'This device is offline. Connect to the internet and try again.',
+    'reason.network': 'The connection dropped. Try again.',
+    'reason.timeout': 'The server took too long to answer. Try again.',
+    'reason.server': 'The server had a problem. Try again in a moment.',
+    'reason.forbidden': 'Your account is not allowed to do this. Ask the shop manager for access.',
+    'reason.not_found': 'This order no longer exists. Someone may have deleted it.',
+    'reason.invalid': 'Check the marked fields.',
+  },
+  ar: {
+    'title': 'طلبات الحلوى',
+    'search': 'ابحث برقم الطلب أو الزبون أو الهاتف أو الصنف',
+    'status': 'الحالة',
+    'results': 'الطلبات',
+    'refresh': 'تحديث',
+    'refreshing': 'جارٍ التحديث…',
+    'updated': 'آخر تحديث {time}',
+    'close': 'إغلاق',
+    'loading': 'جارٍ تحميل الطلبات…',
+    'count.all': { zero: 'لا توجد طلبات', one: 'طلب واحد', two: 'طلبان', few: '{n} طلبات', many: '{n} طلبًا', other: '{n} طلب' },
+    'count.some': 'المعروض {n} من {total}',
+
+    'col.number': 'الطلب', 'col.customer': 'الزبون', 'col.phone': 'الهاتف', 'col.items': 'الأصناف',
+    'col.total': 'الإجمالي (ر.ع.)', 'col.status': 'الحالة', 'col.actions': 'الإجراءات',
+    'unit': 'ر.ع.', 'phone.none': 'لا يوجد هاتف', 'item': '{n} × {name}',
+
+    'status.all': 'الكل', 'status.new': 'جديد', 'status.preparing': 'قيد التحضير', 'status.ready': 'جاهز',
+    'status.delivered': 'تم التسليم', 'status.cancelled': 'ملغي',
+
+    'row.edit': 'تعديل', 'row.edit.name': 'تعديل الطلب {number}',
+    'row.delete': 'حذف', 'row.delete.name': 'حذف الطلب {number}',
+
+    'edit.title': 'تعديل الطلب {number}',
+    'edit.save': 'حفظ التعديلات', 'edit.saving': 'جارٍ الحفظ…', 'edit.cancel': 'إلغاء',
+    'edit.unsaved': 'لديك تعديلات لم تُحفظ.',
+    'edit.keep': 'متابعة التعديل', 'edit.discard': 'تجاهل التعديلات',
+    'edit.wait': 'ما زال الحفظ جاريًا. ستُغلق هذه النافذة عند الانتهاء.',
+    'edit.failed': 'لم يُحفظ الطلب. تعديلاتك ما زالت هنا.',
+    'edit.timeout': 'لم يصل رد بعد، وقد يكون التعديل حُفظ أو لم يُحفظ. تعديلاتك ما زالت هنا. احفظ مرة أخرى للتأكد.',
+    'edit.saved': 'تم حفظ الطلب {number}.',
+    'edit.savedHidden': 'تم حفظ الطلب {number}. لم يعد مطابقًا للتصفية، لذلك خرج من هذه القائمة.',
+    'edit.customer.required': 'اكتب اسم الزبون.',
+    'edit.customer.long': 'اختصر الاسم. الحد الأقصى لعدد الأحرف {max}، والعدد الآن {n}.',
+    'edit.phone.invalid': 'اكتب رقمًا عمانيًا من 8 أرقام مثل {local}، أو رقمًا كاملًا مع رمز الدولة مثل {abroad}.',
+
+    'delete.title': 'حذف الطلب {number}؟',
+    'delete.summary': '{customer}، {total} ر.ع.',
+    'delete.warning': 'لا يمكن التراجع عن الحذف. للاحتفاظ بسجل الطلب، عدّله واجعل حالته «ملغي».',
+    'delete.confirm': 'حذف الطلب', 'delete.busy': 'جارٍ الحذف…', 'delete.cancel': 'الاحتفاظ بالطلب',
+    'delete.wait': 'ما زال الحذف جاريًا. ستُغلق هذه النافذة عند الانتهاء.',
+    'delete.failed': 'لم يُحذف الطلب.',
+    'delete.timeout': 'لم يصل رد بعد، وقد يكون الطلب حُذف أو لم يُحذف. احذف مرة أخرى للتأكد.',
+    'delete.done': 'تم حذف الطلب {number}.',
+
+    'empty.title': 'لا توجد طلبات بعد',
+    'empty.text': 'تظهر الطلبات الجديدة هنا. اضغط «تحديث» للتحقق منها.',
+    'none.text': 'لا توجد طلبات تطابق «{q}».',
+    'none.status': 'لا توجد طلبات حالتها «{status}».',
+    'none.both': 'لا توجد طلبات حالتها «{status}» وتطابق «{q}».',
+    'none.clear': 'مسح البحث والحالة',
+    'load.failed': 'لم يتم تحميل الطلبات',
+    'load.stale': 'تعذّر التحديث. هذه القائمة من الساعة {time}.',
+    'retry': 'حاول مرة أخرى',
+
+    'reason.offline': 'هذا الجهاز غير متصل بالإنترنت. اتصل بالإنترنت ثم حاول مرة أخرى.',
+    'reason.network': 'انقطع الاتصال. حاول مرة أخرى.',
+    'reason.timeout': 'تأخر الخادم في الرد. حاول مرة أخرى.',
+    'reason.server': 'حدثت مشكلة في الخادم. حاول مرة أخرى بعد قليل.',
+    'reason.forbidden': 'لا يملك حسابك صلاحية لهذا الإجراء. اطلبها من مدير المحل.',
+    'reason.not_found': 'لم يعد هذا الطلب موجودًا، وربما حذفه شخص آخر.',
+    'reason.invalid': 'راجع الحقول المحددة.',
+  },
+};
+
+// Latin digits in both languages, so order numbers and phones read the same everywhere.
+const LOCALES = { ar: 'ar-OM-u-nu-latn', en: 'en-OM' };
+
+let lang = document.documentElement.lang;
+let numberFormat, moneyFormat, timeFormat, pluralRules;
+
+function useLanguage(next) {
+  lang = next;
+  document.documentElement.lang = next;
+  document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+  numberFormat = new Intl.NumberFormat(LOCALES[next]);
+  moneyFormat = new Intl.NumberFormat(LOCALES[next], { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  timeFormat = new Intl.DateTimeFormat(LOCALES[next], { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Muscat' });
+  pluralRules = new Intl.PluralRules(LOCALES[next]);
+}
+
+// Every inserted value sits in U+2068 … U+2069, so a Latin name or a number cannot reorder an Arabic sentence.
+function t(key, values = {}) {
+  let message = MESSAGES[lang][key];
+  if (typeof message === 'object') message = message[pluralRules.select(values.n)] ?? message.other;
+  return message.replace(/\{(\w+)\}/g, (_, name) => {
+    const value = values[name];
+    return `\u2068${typeof value === 'number' ? numberFormat.format(value) : value}\u2069`;
+  });
+}
+
+const formatMoney = (baisa) => moneyFormat.format(baisa / 1000);
+
+/* ---------- Text rules ---------- */
+
+const latinDigits = (text) => text
+  .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
+  .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0);
+
+// Invisible direction marks often come along when a number is copied from a chat.
+const stripMarks = (text) => text.replace(/[\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]/g, '');
+
+const cleanName = (text) => stripMarks(text).replace(/\s+/g, ' ').trim();
+
+// Returns "+96891234567", or null when it is not a phone number.
+function parsePhone(text) {
+  const compact = stripMarks(latinDigits(text)).replace(/[\s().\u2010-\u2015-]/g, '').replace(/^00/, '+');
+  const omani = /^(?:\+?968)?([279]\d{7})$/.exec(compact);
+  if (omani) return `+968${omani[1]}`;
+  return /^\+(?!968)[1-9]\d{7,14}$/.test(compact) ? compact : null;
+}
+
+const formatPhone = (phone) => phone?.replace(/^\+968(\d{4})(\d{4})$/, '+968 $1 $2') ?? '';
+
+// For comparing only. What people typed is stored and shown unchanged.
+const fold = (text) => latinDigits(stripMarks(text))
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  .normalize('NFKD').replace(/[\u0300-\u036F\u064B-\u0655\u0670\u0640]/g, '')
+  .toLowerCase();
+
+const searchKey = (order) => fold([
+  order.number, order.customer, order.phone ?? '',
+  ...order.items.flatMap((item) => [item.name.ar, item.name.en]),
+].join(' '));
+
+function matchesText(order, query) {
+  const wanted = fold(query).trim();
+  const key = searchKey(order);
+  const digits = wanted.replace(/[\s()+-]/g, '').replace(/^00/, '');
+  if (/^\d+$/.test(digits) && key.includes(digits)) return true;
+  return wanted.split(/\s+/).every((word) => key.includes(word));
+}
+
+/* ---------- State ---------- */
+
+const params = new URLSearchParams(location.search);
+const state = {
+  orders: null,       // null until the first answer
+  load: 'busy',       // busy | idle | failed
+  loadError: null,
+  loadedAt: null,
+  q: params.get('q') ?? '',
+  status: STATUSES.includes(params.get('status')) ? params.get('status') : 'all',
+};
+let loadController = null;
+let editing = null;   // { order, initial, busy }
+let deleting = null;  // { order, busy }
+
+const matchingText = () => state.orders.filter((order) => matchesText(order, state.q));
+const visibleOrders = () => matchingText().filter((order) => state.status === 'all' || order.status === state.status);
+
+/* ---------- Drawing ---------- */
+
+const $ = (id) => document.getElementById(id);
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(props)) {
+    if (name in node) node[name] = value; else node.setAttribute(name, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+function dish(status) {
+  const SVG = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'dish');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(SVG, 'use');
+  use.setAttribute('href', `#dish-${status}`);
+  svg.append(use);
+  return svg;
+}
+
+function drawWords() {
+  document.title = t('title');
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(node.dataset.t);
+  const other = lang === 'ar' ? 'en' : 'ar';
+  Object.assign($('lang-switch'), { textContent: other === 'ar' ? 'العربية' : 'English', lang: other });
+}
+
+function drawTiles() {
+  const orders = state.orders && matchingText();
+  for (const status of ['all', ...STATUSES]) {
+    const tile = $(`tile-${status}`);
+    tile.querySelector('input').checked = state.status === status;
+    tile.querySelector('.tile-count').textContent = orders
+      ? numberFormat.format(status === 'all' ? orders.length : orders.filter((o) => o.status === status).length)
+      : '';
+  }
+}
+
+function statusLabel(status) {
+  const label = el('span', { className: 'status' }, dish(status), t(`status.${status}`));
+  label.style.setProperty('--status-colour', `var(--status-${status})`);
+  return label;
+}
+
+function row(order) {
+  const cell = (name, ...children) => el('td', { role: 'cell', className: `cell-${name}` }, ...children);
+  const tagged = (node, action) => { Object.assign(node.dataset, { action, id: order.id }); return node; };
+  const action = (name, className) => tagged(el('button', {
+    type: 'button', className, 'aria-label': t(`row.${name}.name`, { number: order.number }),
+  }, t(`row.${name}`)), name);
+  return el('tr', { role: 'row' },
+    el('th', { role: 'rowheader', scope: 'row', className: 'cell-number' }, el('bdi', { dir: 'ltr' }, order.number)),
+    cell('customer', el('bdi', {}, order.customer)),
+    cell('phone', order.phone
+      ? tagged(el('a', { href: `tel:${order.phone}`, dir: 'ltr' }, formatPhone(order.phone)), 'call')
+      : t('phone.none')),
+    cell('items', el('ul', { role: 'list' }, ...order.items.map((item) =>
+      el('li', {}, t('item', { n: item.quantity, name: item.name[lang] }))))),
+    cell('total', el('bdi', {}, formatMoney(order.totalBaisa)), el('span', { className: 'unit' }, '\u00A0', el('bdi', {}, t('unit')))),
+    cell('status', statusLabel(order.status)),
+    cell('actions', el('div', { className: 'actions' }, action('edit', 'btn'), action('delete', 'btn btn-quiet-danger'))),
+  );
+}
+
+const rowControl = (id, action) => $('rows').querySelector(`[data-id="${CSS.escape(id)}"][data-action="${action}"]`);
+
+function drawRows(orders) {
+  // Rows are rebuilt, so put the keyboard back on the button it was on.
+  const { id, action } = $('rows').contains(document.activeElement) ? document.activeElement.dataset : {};
+  $('rows').replaceChildren(...orders.map(row));
+  if (id) (rowControl(id, action) ?? $('results-line')).focus();
+}
+
+function drawPanel(kind) {
+  const panel = (title, text, label, onclick) => el('div', { className: 'panel' },
+    el('p', { className: 'panel-title' }, title),
+    ...(text ? [el('p', {}, text)] : []),
+    el('button', { type: 'button', className: 'btn', onclick }, label));
+  const reload = () => { $('results-line').focus(); load(); };
+
+  const views = {
+    rows: () => [],
+    loading: () => [el('div', { className: 'skeleton', 'aria-hidden': 'true' }, ...Array.from({ length: 6 }, () => el('div')))],
+    failed: () => [panel(t('load.failed'), t(`reason.${state.loadError}`), t('retry'), reload)],
+    empty: () => [panel(t('empty.title'), t('empty.text'), t('refresh'), reload)],
+    none: () => {
+      const which = !state.q.trim() ? 'status' : state.status === 'all' ? 'text' : 'both';
+      const status = t(`status.${state.status}`);
+      return [panel(t(`none.${which}`, { q: state.q.trim(), status }), '', t('none.clear'), clearFilters)];
+    },
+  };
+  $('panel').replaceChildren(...views[kind]());
+}
+
+// One name for what the page shows, so two states can never be drawn at once.
+function currentView(visible) {
+  if (!state.orders) return state.load === 'failed' ? 'failed' : 'loading';
+  if (!state.orders.length) return 'empty';
+  return visible.length ? 'rows' : 'none';
+}
+
+function draw() {
+  const visible = state.orders ? visibleOrders() : [];
+  const view = currentView(visible);
+  const busy = state.load === 'busy';
+  const time = state.loadedAt && timeFormat.format(state.loadedAt);
+
+  drawTiles();
+  drawPanel(view);
+  $('table').hidden = view !== 'rows';
+  $('table').setAttribute('aria-busy', busy);
+  drawRows(visible);
+
+  let line = '';
+  if (view === 'loading') line = t('loading');
+  if (view === 'rows') {
+    line = visible.length === state.orders.length
+      ? t('count.all', { n: visible.length })
+      : t('count.some', { n: visible.length, total: state.orders.length });
+  }
+  if ($('results-line').textContent !== line) $('results-line').textContent = line;
+
+  const stale = state.orders && state.load === 'failed';
+  $('updated').textContent = time && !stale ? t('updated', { time }) : '';
+  $('refresh-error').textContent = stale ? t('load.stale', { time }) : '';
+  $('refresh').setAttribute('aria-disabled', busy);
+}
+
+/* ---------- Talking to the API ---------- */
+
+function errorCode(error) {
+  if (error.name === 'TimeoutError') return 'timeout';
+  if (error.code === 'network' && !navigator.onLine) return 'offline';
+  if (MESSAGES.en[`reason.${error.code}`]) return error.code;
+  console.error(error); // not one of the agreed codes, so it is a fault to look into
+  return 'server';
+}
+
+async function load() {
+  loadController?.abort();
+  const mine = loadController = new AbortController();
+  state.load = 'busy';
+  draw();
+  try {
+    const orders = await ordersApi.listOrders({ signal: AbortSignal.any([mine.signal, AbortSignal.timeout(TIMEOUT_MS)]) });
+    if (mine !== loadController) return; // a newer request has taken over
+    Object.assign(state, { orders, load: 'idle', loadedAt: new Date() });
+  } catch (error) {
+    if (mine !== loadController) return;
+    Object.assign(state, { load: 'failed', loadError: errorCode(error) });
+  }
+  draw();
+}
+
+// A list requested before a change was saved may not include it. Ask again.
+function changed(orders) {
+  state.orders = orders;
+  if (state.load === 'busy') load(); else draw();
+}
+
+/* ---------- Filters ---------- */
+
+let urlTimer;
+function saveFilters() {
+  // Browsers limit how often the address may change, so wait for a pause in typing.
+  clearTimeout(urlTimer);
+  urlTimer = setTimeout(() => {
+    const url = new URL(location.href);
+    const set = (name, value) => (value ? url.searchParams.set(name, value) : url.searchParams.delete(name));
+    set('q', state.q.trim());
+    set('status', state.status === 'all' ? '' : state.status);
+    try { history.replaceState(null, '', url); } catch { /* some browsers refuse this for a file opened from disk; filters still work */ }
+  }, 300);
+}
+
+function clearFilters() {
+  Object.assign(state, { q: '', status: 'all' });
+  $('q').value = '';
+  draw();
+  saveFilters();
+  $('q').focus();
+}
+
+$('q').addEventListener('input', () => { state.q = $('q').value; draw(); saveFilters(); });
+$('tiles').addEventListener('change', (event) => { state.status = event.target.value; draw(); saveFilters(); });
+$('filters').addEventListener('submit', (event) => {
+  event.preventDefault(); // results are already showing
+  if (matchMedia('(pointer: coarse)').matches) $('q').blur(); // put the phone's keyboard away
+});
+$('refresh').addEventListener('click', () => { if (state.load !== 'busy') load(); });
+
+$('lang-switch').addEventListener('click', () => {
+  useLanguage(lang === 'ar' ? 'en' : 'ar');
+  try { localStorage.setItem('orders.lang', lang); } catch { /* storage is blocked: the choice lasts until reload */ }
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) { // otherwise the old address would win on reload
+    url.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', url); } catch { /* as in saveFilters */ }
+  }
+  hideToast();
+  drawWords();
+  draw();
+});
+
+$('rows').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const order = state.orders.find((o) => o.id === button.dataset.id);
+  if (button.dataset.action === 'edit') openEdit(order); else openDelete(order);
+});
+
+/* ---------- Dialogs ---------- */
+
+// Escape, the phone's Back and a click outside all ask the same question.
+function closeRequests(dialog, isOpen, requestClose) {
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    event.preventDefault();
+    requestClose();
+  });
+  dialog.addEventListener('cancel', (event) => { event.preventDefault(); requestClose(); });
+  // A browser may close a dialog without asking when Back is pressed twice. Reopen it if the question is still open.
+  dialog.addEventListener('close', () => { if (isOpen() && !dialog.open) { dialog.showModal(); requestClose(); } });
+  let pressedOutside = false; // a text selection that ends outside must not close it
+  dialog.addEventListener('pointerdown', (event) => { pressedOutside = event.target === dialog; });
+  dialog.addEventListener('click', (event) => { if (pressedOutside && event.target === dialog) requestClose(); });
+}
+
+function setBusy(button, busy) { button.setAttribute('aria-disabled', busy); }
+
+// Focus the order's button, or its neighbour if it left the list, or the results line.
+function focusRow(id, action, index) {
+  const visible = visibleOrders();
+  const target = visible.find((o) => o.id === id) ?? visible[Math.min(index, visible.length - 1)];
+  (target ? rowControl(target.id, target.id === id ? action : 'edit') : $('results-line')).focus();
+}
+
+/* Edit */
+
+const editFields = { customer: $('edit-customer'), phone: $('edit-phone') };
+const editValues = () => ({
+  customer: editFields.customer.value,
+  phone: editFields.phone.value,
+  status: $('edit-form').elements.status.value,
+});
+const isDirty = () => Boolean(editing) && Object.entries(editValues()).some(([name, value]) => value !== editing.initial[name]);
+
+function fieldError(name, text) {
+  $(`edit-${name}-error`).textContent = text;
+  if (text) editFields[name].setAttribute('aria-invalid', 'true');
+  else editFields[name].removeAttribute('aria-invalid');
+}
+
+function checkField(name, value) {
+  if (name === 'phone') {
+    return parsePhone(value) ? '' : t('edit.phone.invalid', { local: '9123 4567', abroad: '+971 50 123 4567' });
+  }
+  const { length } = cleanName(value);
+  if (!length) return t('edit.customer.required');
+  return length > NAME_MAX ? t('edit.customer.long', { max: NAME_MAX, n: length }) : '';
+}
+
+function askToDiscard(asking) {
+  $('edit-actions').hidden = asking;
+  $('edit-discard-actions').hidden = !asking;
+  $('edit-message').textContent = asking ? t('edit.unsaved') : '';
+}
+
+function lockEdit(busy) {
+  editing.busy = busy;
+  setBusy($('edit-save'), busy);
+  $('edit-status').disabled = busy;
+  for (const input of Object.values(editFields)) input.readOnly = busy;
+}
+
+function openEdit(order) {
+  $('edit-title').textContent = t('edit.title', { number: order.number });
+  $('edit-choices').replaceChildren(...STATUSES.map((status) => el('label', { className: 'choice' },
+    el('input', { type: 'radio', name: 'status', value: status, checked: order.status === status }), statusLabel(status))));
+  editFields.customer.value = order.customer;
+  editFields.phone.value = formatPhone(order.phone);
+  editing = { order, initial: editValues(), busy: false };
+  lockEdit(false);
+  askToDiscard(false);
+  for (const name of Object.keys(editFields)) fieldError(name, '');
+  $('edit-dialog').showModal();
+  $('edit-choices').querySelector(':checked')?.focus();
+}
+
+function closeEdit() {
+  const { order } = editing;
+  editing = null;
+  $('edit-dialog').close();
+  if (state.orders.length) focusRow(order.id, 'edit', 0);
+}
+
+function requestCloseEdit() {
+  if (!editing) return;
+  if (editing.busy) { $('edit-message').textContent = t('edit.wait'); return; }
+  if (!$('edit-discard-actions').hidden) { keepEditing(); return; }
+  if (!isDirty()) { closeEdit(); return; }
+  askToDiscard(true);
+  $('edit-keep').focus();
+}
+
+function keepEditing() {
+  askToDiscard(false);
+  $('edit-save').focus();
+}
+
+async function saveEdit() {
+  const mine = editing;
+  const { order, initial } = mine;
+  const values = editValues();
+  const edited = Object.keys(values).filter((name) => values[name] !== initial[name]);
+
+  // Only what was edited is checked, so an old order with no phone can still change status.
+  const wrong = Object.keys(editFields).filter((name) => {
+    const problem = edited.includes(name) ? checkField(name, values[name]) : '';
+    fieldError(name, problem);
+    return problem;
+  });
+  askToDiscard(false);
+  if (wrong.length) { editFields[wrong[0]].focus(); return; }
+  if (!edited.length) { closeEdit(); return; }
+
+  const parsers = { customer: cleanName, phone: parsePhone, status: (value) => value };
+  const changes = Object.fromEntries(edited.map((name) => [name, parsers[name](values[name])]));
+
+  $('edit-save').focus(); // the fields are about to lock
+  lockEdit(true);
+  try {
+    const saved = await ordersApi.updateOrder(order.id, changes, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const index = visibleOrders().findIndex((o) => o.id === order.id);
+    editing = null;
+    $('edit-dialog').close();
+    changed(state.orders.map((o) => (o.id === saved.id ? saved : o)));
+    focusRow(saved.id, 'edit', Math.max(index, 0));
+    const shown = visibleOrders().some((o) => o.id === saved.id);
+    showToast(t(shown ? 'edit.saved' : 'edit.savedHidden', { number: saved.number }));
+  } catch (error) {
+    const code = errorCode(error);
+    lockEdit(false);
+    if (code === 'invalid') {
+      const bad = Object.keys(editFields).filter((name) => error.fields?.[name]);
+      for (const name of bad) fieldError(name, name === 'phone' ? checkField('phone', '') : checkField('customer', values.customer) || t('reason.invalid'));
+      if (bad.length) editFields[bad[0]].focus();
+    }
+    $('edit-message').textContent = code === 'timeout' ? t('edit.timeout') : `${t('edit.failed')} ${t(`reason.${code}`)}`;
+    if (code === 'timeout' || code === 'not_found') load(); // the list behind may be wrong now
+  }
+}
+
+$('edit-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (editing && !editing.busy) saveEdit();
+});
+for (const [name, input] of Object.entries(editFields)) {
+  input.addEventListener('input', () => {
+    if (input.hasAttribute('aria-invalid') && !checkField(name, input.value)) fieldError(name, '');
+  });
+}
+$('edit-cancel').addEventListener('click', requestCloseEdit);
+$('edit-keep').addEventListener('click', keepEditing);
+$('edit-discard').addEventListener('click', closeEdit);
+closeRequests($('edit-dialog'), () => editing !== null, requestCloseEdit);
+
+window.addEventListener('beforeunload', (event) => {
+  if (isDirty() || deleting?.busy) event.preventDefault();
+});
+
+/* Delete */
+
+function openDelete(order) {
+  deleting = { order, busy: false };
+  $('delete-title').textContent = t('delete.title', { number: order.number });
+  $('delete-summary').textContent = t('delete.summary', { customer: order.customer, total: formatMoney(order.totalBaisa) });
+  $('delete-message').textContent = '';
+  setBusy($('delete-confirm'), false);
+  $('delete-dialog').showModal();
+}
+
+function requestCloseDelete() {
+  if (!deleting) return;
+  if (deleting.busy) { $('delete-message').textContent = t('delete.wait'); return; }
+  const { order } = deleting;
+  deleting = null;
+  $('delete-dialog').close();
+  if (state.orders.length) focusRow(order.id, 'delete', 0);
+}
+
+async function confirmDelete() {
+  if (!deleting || deleting.busy) return;
+  const { order } = deleting;
+  deleting.busy = true;
+  setBusy($('delete-confirm'), true);
+  $('delete-message').textContent = '';
+  try {
+    try {
+      await ordersApi.deleteOrder(order.id, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    } catch (error) {
+      if (error.code !== 'not_found') throw error; // already gone is what was asked for
+    }
+    const index = visibleOrders().findIndex((o) => o.id === order.id);
+    deleting = null;
+    $('delete-dialog').close();
+    changed(state.orders.filter((o) => o.id !== order.id));
+    focusRow(order.id, 'edit', Math.max(index, 0));
+    showToast(t('delete.done', { number: order.number }));
+  } catch (error) {
+    const code = errorCode(error);
+    deleting.busy = false;
+    setBusy($('delete-confirm'), false);
+    $('delete-message').textContent = code === 'timeout' ? t('delete.timeout') : `${t('delete.failed')} ${t(`reason.${code}`)}`;
+    if (code === 'timeout') load(); // the list behind may be wrong now
+  }
+}
+
+$('delete-confirm').addEventListener('click', confirmDelete);
+$('delete-cancel').addEventListener('click', requestCloseDelete);
+closeRequests($('delete-dialog'), () => deleting !== null, requestCloseDelete);
+
+/* ---------- Message after a change ---------- */
+
+let toastTimer;
+function showToast(text) {
+  $('toast').dataset.open = '';
+  $('toast-text').textContent = text;
+  $('toast-close').hidden = false;
+  clearTimeout(toastTimer);
+  const expire = () => {
+    const inUse = document.hidden || $('toast').matches(':hover, :focus-within');
+    if (inUse) toastTimer = setTimeout(expire, TOAST_MS); else hideToast();
+  };
+  toastTimer = setTimeout(expire, TOAST_MS);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  delete $('toast').dataset.open;
+  $('toast-text').textContent = '';
+  $('toast-close').hidden = true;
+}
+$('toast-close').addEventListener('click', () => { hideToast(); $('results-line').focus({ preventScroll: true }); });
+
+/* ---------- Start ---------- */
+
+$('tiles').append(...['all', ...STATUSES].map((status) => {
+  const name = el('span', { className: 'tile-name' });
+  name.dataset.t = `status.${status}`;
+  return el('label', { className: 'tile', id: `tile-${status}` },
+    el('input', { type: 'radio', name: 'status-filter', value: status }),
+    ...(status === 'all' ? [] : [dish(status)]),
+    el('span', { className: 'tile-count' }), name);
+}));
+$('q').value = state.q;
+useLanguage(lang);
+drawWords();
+load();
+</script>
+</body>
+</html>

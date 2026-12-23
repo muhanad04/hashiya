@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الطلبات</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f6f4;
+    --surface: #ffffff;
+    --ink: #17231e;
+    --muted: #53625b;
+    --line: #d5ddd8;
+    --field-line: #7b8a83;
+    --accent: #1b5e4b;
+    --accent-dark: #134637;
+    --accent-soft: #e2efe9;
+    --danger: #a92222;
+    --danger-dark: #861919;
+    --danger-soft: #fceaea;
+    --radius: 8px;
+    --control: 44px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+  }
+  :lang(ar) { line-height: 1.65; }
+
+  .vh {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  .page { max-width: 1280px; margin-inline: auto; padding: 16px 16px 80px; }
+
+  /* Buttons and fields */
+  button, input, select { font: inherit; color: inherit; }
+  button {
+    min-height: var(--control);
+    padding: 6px 16px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:hover { background: var(--accent-soft); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: var(--accent-dark); }
+  button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  button.danger:hover { background: var(--danger-dark); }
+  button.delete { color: var(--danger); }
+  button.delete:hover { background: var(--danger-soft); }
+  button.link {
+    border-color: transparent; background: none; color: var(--accent);
+    padding-inline: 8px; text-decoration: underline; text-underline-offset: 3px;
+  }
+  button[aria-disabled="true"] { opacity: .65; cursor: progress; }
+
+  input:not([type="radio"]), select {
+    width: 100%;
+    min-height: var(--control);
+    padding: 6px 12px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+  /* Phone numbers always read left to right, but sit on the reading side. */
+  [dir="rtl"] input[type="tel"] { text-align: right; }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  [tabindex="-1"]:focus { outline: none; }
+
+  /* Header and filters */
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  h1 { margin: 0; font-size: 1.75rem; line-height: 1.4; }
+
+  .filters { display: grid; gap: 12px; margin-block: 16px 8px; }
+  .filters label.search { font-weight: 600; }
+  .filters label.search input { display: block; margin-block-start: 4px; font-weight: 400; }
+
+  .statuses {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin: 0; padding: 0; border: 0; min-width: 0;
+  }
+  .statuses label {
+    position: relative;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px;
+    min-height: var(--control); padding: 4px 8px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface);
+    font-size: .9375rem; line-height: 1.35; text-align: center;
+    cursor: pointer;
+  }
+  .statuses input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .statuses label:hover { border-color: var(--field-line); }
+  .statuses label:has(:checked) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .statuses label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .statuses .count { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: var(--control); }
+  .summary p { margin: 0; color: var(--muted); }
+
+  /* Orders: cards on phones and tablets, a table on wide screens.
+     The ARIA roles in the markup keep it a table for screen readers in both. */
+  table, tbody { display: block; }
+  thead { display: none; }
+  tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+  tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  td, th { padding: 0; text-align: start; font-weight: 400; }
+  .c-number { grid-area: 1 / 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .c-status { grid-area: 1 / 2; justify-self: end; }
+  .c-customer { grid-area: 2 / 1; font-size: 1.0625rem; font-weight: 600; overflow-wrap: anywhere; }
+  .c-total { grid-area: 2 / 2; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .c-phone { grid-area: 3 / 1 / auto / span 2; }
+  .c-items { grid-area: 4 / 1 / auto / span 2; }
+  .c-actions { grid-area: 5 / 1 / auto / span 2; display: flex; gap: 8px; margin-block-start: 8px; }
+  .c-actions button { flex: 1; }
+  .c-phone a {
+    display: inline-block; padding-block: 8px; color: var(--accent);
+    white-space: nowrap; font-variant-numeric: tabular-nums; text-underline-offset: 3px;
+  }
+  .c-items ul { margin: 0; padding: 0; list-style: none; }
+  .unit { color: var(--muted); font-size: .875rem; font-weight: 400; }
+
+  .badge {
+    display: inline-block; padding: 1px 10px; border: 1px solid transparent; border-radius: 99px;
+    font-size: .875rem; font-weight: 600; white-space: nowrap;
+  }
+  .badge.new { background: #fde9b8; color: #634000; }
+  .badge.preparing { background: #dbe9fa; color: #174474; }
+  .badge.ready { background: #cfeeda; color: #12502c; }
+  .badge.delivered { background: #e6eae8; color: #3f4b45; }
+  .badge.cancelled { background: #fff; border-color: #cf9a9a; color: #8a2020; }
+
+  @media (min-width: 1100px) {
+    html { scroll-padding-top: 56px; } /* keeps focused rows clear of the fixed header */
+    .page { padding-inline: 32px; }
+    .filters { grid-template-columns: minmax(260px, 1fr) auto; align-items: end; }
+    .statuses { display: flex; }
+    .statuses label { padding-inline: 14px; }
+
+    table { display: table; width: 100%; border-collapse: separate; border-spacing: 0;
+            background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    thead { display: table-header-group; }
+    tbody { display: table-row-group; }
+    tr { display: table-row; }
+    th, td { padding: 10px 14px; vertical-align: top; }
+    thead tr th[scope] {
+      position: sticky; top: 0; background: var(--surface);
+      border-block-end: 1px solid var(--field-line);
+      color: var(--muted); font-size: .875rem; font-weight: 600; white-space: nowrap;
+    }
+    thead tr:first-child th:first-child { border-start-start-radius: var(--radius); }
+    thead tr:first-child th:last-child { border-start-end-radius: var(--radius); }
+    tbody tr:not(:last-child) > * { border-block-end: 1px solid var(--line); }
+    tbody tr:hover { background: #f8faf9; }
+    .c-customer { font-size: 1rem; min-width: 150px; }
+    .c-phone a { padding-block: 0; }
+    /* Right in both languages, so the decimal points line up. */
+    .c-total { text-align: right; }
+    .c-actions { display: table-cell; white-space: nowrap; padding-block: 6px; }
+    .c-actions button { padding-inline: 12px; }
+    .c-actions button + button { margin-inline-start: 8px; }
+  }
+  @media (min-width: 1100px) and (pointer: fine) {
+    .c-actions button { min-height: 36px; padding-block: 3px; }
+  }
+
+  /* Loading, empty and error states */
+  .notice {
+    padding: 40px 16px; text-align: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .notice h2 { margin: 0 0 4px; font-size: 1.125rem; }
+  .notice p { margin: 0 0 16px; color: var(--muted); }
+
+  .skeleton { display: grid; gap: 12px; }
+  .skeleton div { height: 56px; border-radius: var(--radius); background: #e2e8e5; animation: pulse 1.2s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity: .5; } }
+
+  /* Dialogs */
+  dialog {
+    width: min(480px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    padding: 20px;
+    border: 0; border-radius: 12px;
+    color: inherit; background: var(--surface);
+    box-shadow: 0 12px 40px rgb(10 30 22 / .3);
+  }
+  dialog::backdrop { background: rgb(14 28 22 / .5); }
+  dialog h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  dialog p { margin: 0; }
+  dialog fieldset { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 14px; }
+  .field label { display: block; margin-block-end: 4px; font-weight: 600; }
+  .field-error { color: var(--danger); font-size: .9375rem; }
+  .field-error:empty { display: none; }
+  .detail { color: var(--muted); overflow-wrap: anywhere; }
+  .form-error { margin-block-start: 16px; padding: 10px 12px; border-radius: var(--radius); background: var(--danger-soft); color: var(--danger-dark); }
+  .form-error:empty { display: none; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-block-start: 20px; }
+  @media (max-width: 480px) { .actions button { flex: 1 1 auto; } }
+
+  #toast {
+    position: fixed; inset-block-end: 16px; inset-inline: 16px;
+    width: fit-content; max-width: 480px; margin-inline: auto;
+    padding: 10px 18px; border-radius: var(--radius);
+    background: var(--ink); color: #fff; pointer-events: none;
+  }
+  #toast:empty { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .skeleton div { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1 data-t="title"></h1>
+    <button type="button" id="lang"></button>
+  </header>
+
+  <main>
+    <form class="filters" id="filters" role="search">
+      <label class="search">
+        <span data-t="search"></span>
+        <input type="search" id="q" autocomplete="off" enterkeyhint="search" data-t-placeholder="searchHint">
+      </label>
+      <fieldset class="statuses" id="statuses">
+        <legend class="vh" data-t="status"></legend>
+      </fieldset>
+    </form>
+
+    <div class="summary">
+      <p id="summary" role="status" tabindex="-1"></p>
+      <button type="button" class="link" id="clear" data-t="clear" hidden></button>
+    </div>
+
+    <div id="results"></div>
+  </main>
+</div>
+
+<dialog id="edit" aria-labelledby="edit-title">
+  <form id="edit-form" novalidate>
+    <h2 id="edit-title" tabindex="-1" autofocus></h2>
+    <p class="detail" id="edit-detail"></p>
+    <fieldset id="edit-fields">
+      <div class="field">
+        <label for="f-customer" data-t="customer"></label>
+        <input id="f-customer" maxlength="80" autocomplete="off" required aria-describedby="e-customer">
+        <div class="field-error" id="e-customer"></div>
+      </div>
+      <div class="field">
+        <label for="f-phone" data-t="phone"></label>
+        <input id="f-phone" type="tel" dir="ltr" maxlength="30" autocomplete="off" required aria-describedby="e-phone">
+        <div class="field-error" id="e-phone"></div>
+      </div>
+      <div class="field">
+        <label for="f-status" data-t="status"></label>
+        <select id="f-status"></select>
+      </div>
+    </fieldset>
+    <p class="form-error" id="edit-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="edit-cancel" data-t="cancel"></button>
+      <button type="submit" class="primary" id="edit-save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+  <h2 id="confirm-title"></h2>
+  <p class="detail" id="confirm-body"></p>
+  <p class="form-error" id="confirm-error" role="alert"></p>
+  <div class="actions">
+    <button type="button" id="confirm-no"></button>
+    <button type="button" class="danger" id="confirm-yes"></button>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+
+/* ==========================================================================
+   API: the only part to replace when the real one is ready.
+
+   Keep these three functions, each returning a promise:
+     api.listOrders()             -> [order, ...]
+     api.updateOrder(id, changes) -> the updated order
+                                     (changes holds only the edited fields:
+                                      customer, phone, status)
+     api.deleteOrder(id)          -> nothing
+
+   order = {
+     id: 1042,                       the order number
+     customer: 'سالم الحارثي',
+     phone: '+96890000142',          country code, no spaces
+     items: [{ name: { ar, en }, qty: 2 }],
+     total: 12.5,                    Omani rials
+     status: 'new'                   one of STATUSES below
+   }
+
+   On failure, throw. Throw new ApiError('not_found') when the order is gone.
+   Give real requests a timeout, for example:
+     fetch('/api/orders', { signal: AbortSignal.timeout(15000) })
+   ========================================================================== */
+
+class ApiError extends Error {
+  constructor(code) { super(code); this.code = code; }
+}
+
+const api = (() => {
+  const DELAY_MS = 500;
+  const FAILURE_RATE = 0.15; // 0 = never fails, 1 = always fails
+
+  // Prices in baisa (1 rial = 1000 baisa) so sums stay exact.
+  const P = {
+    saffron:  { price: 6500, ar: 'حلوى بالزعفران، 1 كجم',   en: 'Saffron halwa, 1 kg' },
+    saffronS: { price: 3500, ar: 'حلوى بالزعفران، 500 جم',  en: 'Saffron halwa, 500 g' },
+    black:    { price: 4500, ar: 'حلوى سوداء، 1 كجم',       en: 'Black halwa, 1 kg' },
+    nuts:     { price: 7800, ar: 'حلوى بالمكسرات، 1 كجم',   en: 'Mixed nut halwa, 1 kg' },
+    dates:    { price: 2750, ar: 'حلوى بالتمر، 500 جم',     en: 'Date halwa, 500 g' },
+    figs:     { price: 3250, ar: 'حلوى بالتين، 500 جم',     en: 'Fig halwa, 500 g' },
+    gift:     { price: 14900, ar: 'علبة ضيافة كبيرة',        en: 'Large hospitality box' },
+  };
+
+  // Made-up customers and numbers, newest order first.
+  const seed = [
+    ['سالم الحارثي',                 '+96890000142', 'new',       [['saffron', 2], ['dates', 1]]],
+    ['Priya Nair',                   '+96870000141', 'new',       [['nuts', 1]]],
+    ['مريم البلوشية',                '+96890000140', 'new',       [['gift', 3], ['black', 2], ['figs', 4]]],
+    ['أحمد المعمري',                 '+96890000139', 'new',       [['saffronS', 1]]],
+    ['عائشة الزدجالية',              '+96870000138', 'preparing', [['black', 5]]],
+    ['James Whitfield',              '+96890000137', 'preparing', [['saffronS', 2], ['figs', 2]]],
+    ['مكتب الواحة لتنظيم المناسبات والمؤتمرات', '+96824000136', 'preparing', [['gift', 40], ['saffron', 25]]],
+    ['خالد الشكيلي',                 '+96890000135', 'preparing', [['nuts', 2], ['black', 1]]],
+    ['فاطمة الرواحية',               '+96870000134', 'ready',     [['saffron', 1], ['nuts', 1], ['dates', 2]]],
+    ['Noura Al Kindi',               '+96890000133', 'ready',     [['figs', 3]]],
+    ['يوسف الهنائي',                 '+96890000132', 'ready',     [['black', 2]]],
+    ['راشد المنصوري',                '+971500000131', 'ready',    [['gift', 2]]],
+    ['زينب اللواتية',                '+96870000130', 'delivered', [['saffron', 3]]],
+    ['ناصر العبري',                  '+96890000129', 'delivered', [['dates', 6], ['figs', 6]]],
+    ['Daniel Fernandes',             '+96870000128', 'cancelled', [['nuts', 1]]],
+    ['هدى السيابية',                 '+96890000127', 'delivered', [['saffronS', 4]]],
+    ['سعيد الغافري',                 '+96890000126', 'delivered', [['black', 10]]],
+    ['Ahmed Al Balushi',             '+96870000125', 'delivered', [['saffron', 1], ['black', 1]]],
+    ['إيمان الوهيبية',               '+96890000124', 'delivered', [['gift', 1]]],
+    ['محمود الريامي',                '+96890000123', 'cancelled', [['saffron', 2]]],
+    ['ليلى الفارسية',                '+96870000122', 'delivered', [['nuts', 2], ['saffronS', 1]]],
+    ['حمد الجابري',                  '+96890000121', 'delivered', [['black', 3]]],
+    ['Grace Okafor',                 '+96890000120', 'delivered', [['dates', 2]]],
+    ['علي المقبالي',                 '+96870000119', 'delivered', [['saffron', 4], ['nuts', 2]]],
+    ['شيخة النعمانية',               '+96890000118', 'cancelled', [['figs', 1]]],
+  ];
+
+  let orders = seed.map(([customer, phone, status, lines], i) => ({
+    id: 1042 - i, customer, phone, status,
+    items: lines.map(([key, qty]) => ({ name: { ar: P[key].ar, en: P[key].en }, qty })),
+    total: lines.reduce((sum, [key, qty]) => sum + P[key].price * qty, 0) / 1000,
+  }));
+
+  const respond = work => new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (Math.random() < FAILURE_RATE) return reject(new ApiError('server'));
+      try { resolve(structuredClone(work())); } catch (err) { reject(err); }
+    }, DELAY_MS);
+  });
+  const find = id => {
+    const order = orders.find(o => o.id === id);
+    if (!order) throw new ApiError('not_found');
+    return order;
+  };
+
+  return {
+    listOrders: () => respond(() => orders),
+    updateOrder: (id, changes) => respond(() => Object.assign(find(id), changes)),
+    deleteOrder: id => respond(() => { find(id); orders = orders.filter(o => o.id !== id); }),
+  };
+})();
+
+/* ==========================================================================
+   Text
+   ========================================================================== */
+
+const STATUSES = ['new', 'preparing', 'ready', 'delivered', 'cancelled'];
+
+const TEXT = {
+  en: {
+    title: 'Orders', otherLang: 'العربية',
+    search: 'Search', searchHint: 'Order number, customer, phone or item',
+    status: 'Status', all: 'All', clear: 'Clear filters',
+    number: 'Order', customer: 'Customer', phone: 'Phone', items: 'Items', total: 'Total', rowActions: 'Actions',
+    omr: 'OMR', comma: ', ',
+    new: 'New', preparing: 'Preparing', ready: 'Ready', delivered: 'Delivered', cancelled: 'Cancelled',
+    orders: { one: '{n} order', other: '{n} orders' },
+    someOf: '{n} of {all} orders',
+    loading: 'Loading orders…',
+    loadFailed: 'The orders didn’t load', loadFailedHint: 'Check the connection, then try again.', retry: 'Try again',
+    none: 'No orders yet', noneHint: 'New orders will be listed here.',
+    noMatch: 'No orders match', noMatchHint: 'Try another word or a different status.',
+    edit: 'Edit', editOrder: 'Edit order {id}', del: 'Delete', deleteOrder: 'Delete order {id}',
+    cancel: 'Cancel', save: 'Save changes', saving: 'Saving…',
+    needCustomer: 'Enter the customer’s name.',
+    needPhone: 'Enter a phone number.',
+    badPhone: 'Enter 8 digits starting with 2, 7 or 9, or a full number with its country code, such as +971.',
+    saveFailed: 'The changes weren’t saved. Try again.',
+    saved: 'Order {id} saved',
+    discardTitle: 'Discard your changes?', discardBody: 'The changes to order {id} haven’t been saved.',
+    discard: 'Discard changes', keepEditing: 'Keep editing',
+    deleteTitle: 'Delete order {id}?', deleteBody: '{customer}, {total}. This can’t be undone.',
+    keep: 'Keep order', deleting: 'Deleting…',
+    deleteFailed: 'The order wasn’t deleted. Try again.',
+    deleted: 'Order {id} deleted', gone: 'Order {id} had already been deleted',
+  },
+  ar: {
+    title: 'الطلبات', otherLang: 'English',
+    search: 'بحث', searchHint: 'رقم الطلب أو العميل أو الهاتف أو الصنف',
+    status: 'الحالة', all: 'الكل', clear: 'مسح التصفية',
+    number: 'الطلب', customer: 'العميل', phone: 'الهاتف', items: 'الأصناف', total: 'الإجمالي', rowActions: 'الإجراءات',
+    omr: 'ر.ع.', comma: '، ',
+    new: 'جديد', preparing: 'قيد التجهيز', ready: 'جاهز', delivered: 'تم التسليم', cancelled: 'ملغي',
+    orders: { one: 'طلب واحد', two: 'طلبان', few: '{n} طلبات', many: '{n} طلبًا', other: '{n} طلب' },
+    someOf: 'النتائج: {n} من {all}',
+    loading: 'جارٍ تحميل الطلبات…',
+    loadFailed: 'تعذّر تحميل الطلبات', loadFailedHint: 'تحقق من الاتصال ثم حاول مرة أخرى.', retry: 'إعادة المحاولة',
+    none: 'لا توجد طلبات بعد', noneHint: 'ستظهر الطلبات الجديدة هنا.',
+    noMatch: 'لا توجد طلبات مطابقة', noMatchHint: 'جرّب كلمة أخرى أو حالة مختلفة.',
+    edit: 'تعديل', editOrder: 'تعديل الطلب {id}', del: 'حذف', deleteOrder: 'حذف الطلب {id}',
+    cancel: 'إلغاء', save: 'حفظ التعديلات', saving: 'جارٍ الحفظ…',
+    needCustomer: 'أدخل اسم العميل.',
+    needPhone: 'أدخل رقم الهاتف.',
+    badPhone: 'أدخل 8 أرقام تبدأ بـ 2 أو 7 أو 9، أو رقمًا كاملًا مع رمز الدولة.',
+    saveFailed: 'لم تُحفظ التعديلات. حاول مرة أخرى.',
+    saved: 'تم حفظ الطلب {id}',
+    discardTitle: 'هل تريد تجاهل التعديلات؟', discardBody: 'لم تُحفظ التعديلات على الطلب {id}.',
+    discard: 'تجاهل التعديلات', keepEditing: 'متابعة التعديل',
+    deleteTitle: 'هل تريد حذف الطلب {id}؟', deleteBody: '{customer}، {total}. لا يمكن التراجع عن الحذف.',
+    keep: 'إبقاء الطلب', deleting: 'جارٍ الحذف…',
+    deleteFailed: 'لم يُحذف الطلب. حاول مرة أخرى.',
+    deleted: 'تم حذف الطلب {id}', gone: 'الطلب {id} محذوف من قبل',
+  },
+};
+
+const PLURAL = { en: new Intl.PluralRules('en'), ar: new Intl.PluralRules('ar') };
+// Same digits (0-9) in both languages, so numbers match receipts and phones.
+const MONEY = new Intl.NumberFormat('en', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (_, key) => vars[key]);
+const t = (key, vars = {}) => fill(TEXT[state.lang][key], vars);
+const orderCount = n => {
+  const forms = TEXT[state.lang].orders;
+  return fill(forms[PLURAL[state.lang].select(n)] ?? forms.other, { n });
+};
+// Keeps a name or number from reordering the sentence around it.
+const isolate = text => `\u2068${text}\u2069`;
+
+/* ==========================================================================
+   Phone numbers and search
+   ========================================================================== */
+
+const latinDigits = text => text
+  .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x0660)
+  .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x06F0);
+
+// Returns +<country><number>, or null when it isn't a usable number.
+function parsePhone(input) {
+  let s = latinDigits(input)
+    .replace(/[\s\-().\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .replace(/^00/, '+');
+  if (/^[279]\d{7}$/.test(s)) s = '+968' + s;
+  else if (/^968[279]\d{7}$/.test(s)) s = '+' + s;
+  if (s.startsWith('+968')) return /^\+968[279]\d{7}$/.test(s) ? s : null;
+  return /^\+[1-9]\d{7,14}$/.test(s) ? s : null;
+}
+const formatPhone = phone => phone.replace(/^\+968(\d{4})(\d{4})$/, '+968 $1 $2');
+
+// Ignores case, Arabic vowel marks and spelling variants (أ/ا, ة/ه, ى/ي).
+const normalize = text => latinDigits(text).normalize('NFKD')
+  .replace(/[\p{M}\u0640]/gu, '')
+  .replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+  .toLowerCase();
+
+function matchesText(order, query) {
+  const q = normalize(query).trim();
+  if (!q) return true;
+  if (/^[\d\s+\-()]+$/.test(q)) {
+    const digits = q.replace(/\D/g, '').replace(/^00/, '');
+    if (digits && (order.phone.includes(digits) || String(order.id).includes(digits))) return true;
+  }
+  const haystack = normalize([
+    order.id, order.customer, ...order.items.flatMap(i => [i.name.ar, i.name.en]),
+  ].join(' '));
+  return q.split(/\s+/).every(word => haystack.includes(word));
+}
+
+/* ==========================================================================
+   State
+   ========================================================================== */
+
+const LANG_KEY = 'orders-lang';
+function savedLang() {
+  try { return localStorage.getItem(LANG_KEY); } catch { return null; }
+}
+
+const state = {
+  lang: ['ar', 'en'].includes(savedLang()) ? savedLang() : navigator.language.startsWith('en') ? 'en' : 'ar',
+  phase: 'loading', // loading | failed | ready
+  orders: [],
+  q: '',
+  status: '',       // '' = all
+};
+
+// Filters live in the address (#q=...&status=...) so a reload keeps them.
+function readFilters() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  state.q = params.get('q') ?? '';
+  state.status = STATUSES.includes(params.get('status')) ? params.get('status') : '';
+}
+function setFilters(changes) {
+  Object.assign(state, changes);
+  const params = new URLSearchParams();
+  if (state.q.trim()) params.set('q', state.q.trim());
+  if (state.status) params.set('status', state.status);
+  history.replaceState(null, '', '#' + params);
+  render();
+}
+
+/* ==========================================================================
+   Rendering
+   ========================================================================== */
+
+const $ = id => document.getElementById(id);
+
+// Builds an element. Text goes in as text, never as HTML.
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+function renderLanguage() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('title');
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(node.dataset.t);
+  for (const node of document.querySelectorAll('[data-t-placeholder]')) node.placeholder = t(node.dataset.tPlaceholder);
+  $('lang').textContent = t('otherLang');
+  $('lang').lang = state.lang === 'ar' ? 'en' : 'ar';
+  $('f-status').replaceChildren(...STATUSES.map(s => el('option', { value: s }, t(s))));
+  render();
+}
+
+function render() {
+  const found = state.orders.filter(o => matchesText(o, state.q));
+  const shown = state.status ? found.filter(o => o.status === state.status) : found;
+  const filtered = Boolean(state.q.trim() || state.status);
+  const ready = state.phase === 'ready';
+
+  if ($('q').value !== state.q) $('q').value = state.q;
+  for (const input of $('statuses').querySelectorAll('input')) {
+    input.checked = input.value === state.status;
+    const label = input.closest('label');
+    label.querySelector('.name').textContent = t(input.value || 'all');
+    label.querySelector('.count').textContent =
+      ready ? (input.value ? found.filter(o => o.status === input.value).length : found.length) : '';
+  }
+
+  $('summary').textContent =
+    state.phase === 'loading' ? t('loading') :
+    !ready || !state.orders.length ? '' :
+    filtered ? t('someOf', { n: shown.length, all: state.orders.length }) :
+    orderCount(shown.length);
+  $('clear').hidden = !(ready && filtered);
+
+  $('results').setAttribute('aria-busy', state.phase === 'loading');
+  $('results').replaceChildren(
+    state.phase === 'loading' ? el('div', { class: 'skeleton', 'aria-hidden': 'true' }, ...Array.from({ length: 8 }, () => el('div'))) :
+    state.phase === 'failed' ? notice('loadFailed', 'loadFailedHint', el('button', { type: 'button', class: 'primary', onclick: retryLoad }, t('retry'))) :
+    !state.orders.length ? notice('none', 'noneHint') :
+    !shown.length ? notice('noMatch', 'noMatchHint') :
+    ordersTable(shown)
+  );
+}
+
+const notice = (title, hint, ...actions) => el('div', { class: 'notice', ...(state.phase === 'failed' && { role: 'alert' }) },
+  el('h2', {}, t(title)), el('p', {}, t(hint)), ...actions);
+
+function ordersTable(orders) {
+  const heads = ['number', 'customer', 'phone', 'items', 'total', 'status'];
+  return el('table', { role: 'table', 'aria-label': t('title') },
+    el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' },
+      ...heads.map(key => el('th', { role: 'columnheader', scope: 'col', class: `c-${key}` }, t(key))),
+      el('th', { role: 'columnheader', scope: 'col' }, el('span', { class: 'vh' }, t('rowActions'))))),
+    el('tbody', { role: 'rowgroup' }, ...orders.map(orderRow)));
+}
+
+function orderRow(order) {
+  const { id } = order;
+  const cell = (name, ...children) => el('td', { role: 'cell', class: `c-${name}` }, ...children);
+  return el('tr', { role: 'row' },
+    el('th', { role: 'rowheader', scope: 'row', class: 'c-number' }, String(id)),
+    cell('customer', el('bdi', {}, order.customer)),
+    cell('phone', el('a', { href: `tel:${order.phone}`, dir: 'ltr' }, formatPhone(order.phone))),
+    cell('items', el('ul', {}, ...order.items.map(item => el('li', {}, itemText(item))))),
+    cell('total', MONEY.format(order.total), ' ', el('span', { class: 'unit' }, t('omr'))),
+    cell('status', el('span', { class: `badge ${order.status}` }, t(order.status))),
+    cell('actions',
+      el('button', { type: 'button', 'data-edit': id, 'aria-label': t('editOrder', { id }), onclick: () => openEdit(order) }, t('edit')),
+      el('button', { type: 'button', class: 'delete', 'aria-label': t('deleteOrder', { id }), onclick: () => askDelete(order) }, t('del'))));
+}
+
+const itemText = item => `${item.qty} × ${item.name[state.lang]}`;
+const totalText = order => isolate(`${MONEY.format(order.total)} ${t('omr')}`);
+
+let toastTimer;
+function toast(text) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = text;
+  if (text) toastTimer = setTimeout(() => toast(''), 5000);
+}
+
+// Rows are rebuilt after a change, so put keyboard focus back by order number.
+function focusOrder(id) {
+  (document.querySelector(`[data-edit="${id}"]`) ?? $('summary')).focus();
+}
+
+/* ==========================================================================
+   Loading
+   ========================================================================== */
+
+async function load() {
+  state.phase = 'loading';
+  render();
+  try {
+    state.orders = (await api.listOrders()).sort((a, b) => b.id - a.id);
+    state.phase = 'ready';
+  } catch (err) {
+    console.error(err);
+    state.phase = 'failed';
+  }
+  render();
+}
+function retryLoad() {
+  $('summary').focus(); // the pressed button is about to disappear
+  load();
+}
+
+function removeLocally(id) {
+  state.orders = state.orders.filter(o => o.id !== id);
+  render();
+}
+
+/* ==========================================================================
+   Edit
+   ========================================================================== */
+
+let editing = null; // the order in the dialog
+let saving = false;
+
+function openEdit(order) {
+  if (saving) return;
+  editing = order;
+  $('edit-title').textContent = t('editOrder', { id: order.id });
+  $('edit-detail').textContent = [...order.items.map(itemText), totalText(order)].map(isolate).join(t('comma'));
+  $('f-customer').value = order.customer;
+  $('f-phone').value = formatPhone(order.phone);
+  $('f-status').value = order.status;
+  setFieldError('customer', '');
+  setFieldError('phone', '');
+  $('edit-error').textContent = '';
+  setSaving(false);
+  $('edit').showModal();
+}
+
+function setSaving(on) {
+  saving = on;
+  $('edit-fields').disabled = on;
+  $('edit-cancel').disabled = on;
+  $('edit-save').setAttribute('aria-disabled', on);
+  $('edit-save').textContent = t(on ? 'saving' : 'save');
+}
+
+function setFieldError(field, message) {
+  $(`e-${field}`).textContent = message;
+  $(`f-${field}`).setAttribute('aria-invalid', Boolean(message));
+}
+
+// Only the fields that were changed. An untouched field is never re-checked,
+// so an old order with an odd phone number can still have its status changed.
+function editedFields() {
+  const changes = {};
+  const customer = $('f-customer').value.trim();
+  const phone = $('f-phone').value.trim();
+  if (customer !== editing.customer) changes.customer = customer;
+  if (phone !== formatPhone(editing.phone)) changes.phone = phone;
+  if ($('f-status').value !== editing.status) changes.status = $('f-status').value;
+  return changes;
+}
+
+async function saveEdit(event) {
+  event.preventDefault();
+  if (saving) return;
+  const { id } = editing;
+  const changes = editedFields();
+
+  setFieldError('customer', changes.customer === '' ? t('needCustomer') : '');
+  setFieldError('phone', '');
+  if (changes.phone !== undefined) {
+    const parsed = parsePhone(changes.phone);
+    if (!parsed) setFieldError('phone', t(changes.phone ? 'badPhone' : 'needPhone'));
+    changes.phone = parsed;
+  }
+  const invalid = $('edit-form').querySelector('[aria-invalid="true"]');
+  if (invalid) return invalid.focus();
+  if (!Object.keys(changes).length) return $('edit').close();
+
+  $('edit-error').textContent = '';
+  $('edit-save').focus();
+  setSaving(true);
+  try {
+    const updated = await api.updateOrder(id, changes);
+    state.orders = state.orders.map(o => o.id === id ? updated : o);
+    $('edit').close();
+    render();
+    toast(t('saved', { id }));
+    focusOrder(id);
+  } catch (err) {
+    console.error(err);
+    if (err.code === 'not_found') {
+      $('edit').close();
+      removeLocally(id);
+      toast(t('gone', { id }));
+      focusOrder(id);
+    } else {
+      $('edit-error').textContent = t('saveFailed');
+      // Pressing Esc twice can close a dialog mid-save; bring the edits back.
+      if (!$('edit').open) $('edit').showModal();
+    }
+  } finally {
+    setSaving(false);
+  }
+}
+
+function leaveEdit() {
+  if (saving) return;
+  if (!Object.keys(editedFields()).length) return $('edit').close();
+  ask({
+    title: t('discardTitle'), body: t('discardBody', { id: editing.id }),
+    yes: t('discard'), no: t('keepEditing'),
+    action: () => {},
+    done: () => $('edit').close(),
+  });
+}
+
+/* ==========================================================================
+   Delete, and the confirm dialog it shares with "discard changes"
+   ========================================================================== */
+
+let question = null;
+let working = false;
+
+function ask(q) {
+  if (working) return;
+  question = q;
+  $('confirm-title').textContent = q.title;
+  $('confirm-body').textContent = q.body;
+  $('confirm-no').textContent = q.no;
+  $('confirm-error').textContent = '';
+  setWorking(false);
+  $('confirm').showModal();
+  $('confirm-no').focus();
+}
+
+function setWorking(on) {
+  working = on;
+  $('confirm-no').disabled = on;
+  $('confirm-yes').setAttribute('aria-disabled', on);
+  $('confirm-yes').textContent = on ? question.busy ?? question.yes : question.yes;
+}
+
+async function answerYes() {
+  if (working) return;
+  $('confirm-error').textContent = '';
+  setWorking(true);
+  try {
+    await question.action();
+    $('confirm').close();
+    question.done?.();
+  } catch (err) {
+    console.error(err);
+    $('confirm-error').textContent = question.failed;
+    if (!$('confirm').open) $('confirm').showModal();
+  } finally {
+    setWorking(false);
+  }
+}
+
+function askDelete(order) {
+  const { id } = order;
+  let message = 'deleted';
+  ask({
+    title: t('deleteTitle', { id }),
+    body: t('deleteBody', { customer: isolate(order.customer), total: totalText(order) }),
+    yes: t('deleteOrder', { id }), no: t('keep'), busy: t('deleting'), failed: t('deleteFailed'),
+    action: () => api.deleteOrder(id).catch(err => {
+      if (err.code !== 'not_found') throw err;
+      message = 'gone';
+    }),
+    done: () => {
+      // Move focus to the row that takes the deleted one's place.
+      const ids = [...document.querySelectorAll('[data-edit]')].map(b => Number(b.dataset.edit));
+      const at = ids.indexOf(id);
+      removeLocally(id);
+      toast(t(message, { id }));
+      focusOrder(ids[at + 1] ?? ids[at - 1]);
+    },
+  });
+}
+
+/* ==========================================================================
+   Start
+   ========================================================================== */
+
+$('statuses').append(...['', ...STATUSES].map(value => el('label', {},
+  el('input', { type: 'radio', name: 'status', value, onchange: () => setFilters({ status: value }) }),
+  el('span', { class: 'name' }), ' ', el('span', { class: 'count' }))));
+
+$('filters').addEventListener('submit', event => { event.preventDefault(); $('q').blur(); });
+$('q').addEventListener('input', () => setFilters({ q: $('q').value }));
+$('clear').addEventListener('click', () => { setFilters({ q: '', status: '' }); $('q').focus(); });
+window.addEventListener('hashchange', () => { readFilters(); render(); });
+
+$('lang').addEventListener('click', () => {
+  state.lang = state.lang === 'ar' ? 'en' : 'ar';
+  try { localStorage.setItem(LANG_KEY, state.lang); } catch { /* private mode: applies until reload */ }
+  toast('');
+  renderLanguage();
+});
+
+$('edit-form').addEventListener('submit', saveEdit);
+$('edit-cancel').addEventListener('click', leaveEdit);
+$('edit').addEventListener('cancel', event => { event.preventDefault(); leaveEdit(); });
+for (const field of ['customer', 'phone']) {
+  $(`f-${field}`).addEventListener('input', () => setFieldError(field, ''));
+}
+
+$('confirm-yes').addEventListener('click', answerYes);
+$('confirm-no').addEventListener('click', () => $('confirm').close());
+$('confirm').addEventListener('cancel', event => { if (working) event.preventDefault(); });
+
+readFilters();
+renderLanguage();
+load();
+</script>
+</body>
+</html>
