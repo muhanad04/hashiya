@@ -24,7 +24,7 @@ GET, HEAD, PUT and DELETE are defined as safe to repeat. POST is not, unless it 
 
 ### Wait longer each time, by a random amount
 
-`delay = random(0, min(cap, base * 2 ** attempt))`. Two or three attempts are usually enough. Without the random part, every client returns at the same moment. Use `p-retry`, `tenacity` or the client's own setting.
+`delay = random(0, min(cap, base * 2 ** attempt))`, two or three times, with `p-retry`, `tenacity` or the client's own setting. For work in a queue, an outage must not use up the attempts: see [jobs](jobs.md).
 
 > **Must.**
 

@@ -78,8 +78,15 @@ Make each change a command or keep immutable snapshots, and group a drag into on
 
 > **Must** for anything people build in.
 
+### Let it rest, and let people stop it
+
+Stop asking for frames when nothing moves, when the tab is hidden and when the canvas is scrolled away (`IntersectionObserver`). Movement that starts by itself and lasts more than five seconds needs a visible Pause. Under reduced motion, begin at rest and let the person start it.
+
+> **Must** for Pause, [WCAG 2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide). **Should** for the rest.
+> **Check:** scroll it out of view. The processor is idle.
+
 ### Canvas has no accessibility of its own
 
-Provide a list or table of the same objects, keyboard control for selecting and moving, and names for controls.
+What the pointer can do, the keyboard can do too, including setting an exact value and not only a push. A slider says its value with the unit, `aria-valuetext="1.25 metres"`. Provide a list or table of the same objects, keyboard control for selecting and moving, and names for controls.
 
 > **Must** if people need it to do their work.
