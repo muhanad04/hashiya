@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Calls that can fail · Hashiya</title>
+<meta name="description" content="Timeouts, retries, duplicates and overload">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Calls that can fail · Hashiya">
+<meta property="og:description" content="Timeouts, retries, duplicates and overload">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html" aria-current=page>Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Calls that can fail</h1>
+<p>Timeouts, retries, duplicates and overload. For any code that talks to something over a network.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="reliability.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="reliability.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="give-every-call-a-timeout"><a class="anchor" href="#give-every-call-a-timeout">Give every call a timeout</a></h2><p>Look at how long the service really takes. If you can accept one false alarm in a thousand, use its 99.9th percentile, with a margin for distant clients. Cover connecting as well as reading. A default of 30 seconds usually means nobody chose it.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter">AWS: Timeouts, retries and backoff</a></p><p class="check"><strong>Check:</strong> point the client at a server that accepts and never answers.</p>
+</aside>
+</section><section class="part"><div><h2 id="retry-only-what-is-safe-and-may-help"><a class="anchor" href="#retry-only-what-is-safe-and-may-help">Retry only what is safe and may help</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Retry only what is safe and may help"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Retry?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection refused, 502, 503, 504</td>
+<td>Yes, if repeating is safe</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Yes, after <code>Retry-After</code></td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Only if repeating is safe. It may have worked</td>
+</tr>
+<tr>
+<td>400, 401, 403, 404, 422</td>
+<td>No. The same request fails the same way</td>
+</tr>
+</tbody>
+</table></div>
+<p>GET, HEAD, PUT and DELETE are defined as safe to repeat. POST is not, unless it carries a key.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2">RFC 9110, 9.2.2</a></p>
+</aside>
+</section><section class="part"><div><h2 id="wait-longer-each-time-by-a-random-amount"><a class="anchor" href="#wait-longer-each-time-by-a-random-amount">Wait longer each time, by a random amount</a></h2><p><code>delay = random(0, min(cap, base * 2 ** attempt))</code>, two or three times, with <code>p-retry</code>, <code>tenacity</code> or the client's own setting. For work in a queue, an outage must not use up the attempts: see <a href="jobs.html">jobs</a>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="retry-in-one-layer"><a class="anchor" href="#retry-in-one-layer">Retry in one layer</a></h2><p>Five layers that each try three times can hit the database 243 times for one click. Choose one layer, and give the whole process a budget so that retries stop during an outage.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> Same source. <a href="https://sre.google/sre-book/addressing-cascading-failures/">Google SRE: Cascading failures</a></p>
+</aside>
+</section><section class="part"><div><h2 id="make-repeats-harmless"><a class="anchor" href="#make-repeats-harmless">Make repeats harmless</a></h2><p>Create a key on the client once per <strong>intention</strong>, when the form opens, not once per request. Send it as <code>Idempotency-Key</code>. On the server, in one transaction:</p>
+<ol>
+<li>Insert the key, the user and a hash of the body into a table with a <strong>unique</strong> constraint. A simultaneous duplicate waits here.</li>
+<li>Do the work, store the response beside the key, commit.</li>
+<li>If the key was already there with the same hash, return the stored response. With a different hash, answer 422.</li>
+</ol>
+<p>If the work calls another service, it cannot share your transaction:</p>
+<ol>
+<li>Commit the row as <strong>pending</strong>, with a key of its own for that service. Then call, outside any transaction.</li>
+<li>A timeout means <strong>unknown</strong>, never failed. The row stays pending.</li>
+<li>A repeat finds the pending row and calls again with the same stored key, which finishes the first attempt instead of adding a second. Stop when the service may have forgotten the key. Stripe may drop it after 24 hours.</li>
+<li>A job settles what stays pending, by asking the service.</li>
+</ol>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for payments, orders, sending and anything that creates. The header is an <a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/">IETF draft</a> (version 09, November 2026), not yet a standard. <a href="https://docs.stripe.com/api/idempotent_requests">Stripe</a> shows a working contract.</p><p class="check"><strong>Check:</strong> drop the response after the server commits, then retry. One row, same answer.</p>
+</aside>
+</section><section class="part"><div><h2 id="expect-every-message-twice"><a class="anchor" href="#expect-every-message-twice">Expect every message twice</a></h2><p>Queues and webhooks deliver at least once, and not always in order. Record the message ID with a unique constraint in the same transaction as its effect. Fetch the current state instead of trusting the order, and let a status only move forward, checked in the <code>UPDATE</code> itself.</p>
+<p>For a webhook:</p>
+<ul>
+<li>Check the signature over the <strong>raw bytes</strong>, before any JSON parser, with a constant-time comparison such as <code>timingSafeEqual</code>.</li>
+<li>It can arrive before your own call to the service has returned. Keep a message that matches nothing yet, or answer with an error so that it is sent again.</li>
+<li>Answer quickly and do long work afterwards.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> send the same webhook twice, and an older one after a newer one.</p>
+</aside>
+</section><section class="part"><div><h2 id="do-not-write-to-two-systems-and-hope"><a class="anchor" href="#do-not-write-to-two-systems-and-hope">Do not write to two systems and hope</a></h2><p>Saving to the database and then publishing a message fails half-way sooner or later. Write the message to an outbox table in the same transaction, and let a worker send it.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> when losing the message matters.</p>
+</aside>
+</section><section class="part"><div><h2 id="fail-small"><a class="anchor" href="#fail-small">Fail small</a></h2><p>Decide which features may disappear when a dependency is down, and show the page without them. Separate their connection pools and limits, so that a slow report cannot take the pool that login needs. Refuse excess work early with 503 instead of accepting it and timing out.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> A circuit breaker helps when a dependency is slow to fail. It also adds a mode that is hard to test, so a retry budget is often enough.</p>
+</aside>
+</section><section class="part"><div><h2 id="spread-out-what-happens-together"><a class="anchor" href="#spread-out-what-happens-together">Spread out what happens together</a></h2><p>Give scheduled jobs and cache expiry some random offset. When a popular cache entry expires, let one request rebuild it while others get the old value.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="say-what-recovery-means"><a class="anchor" href="#say-what-recovery-means">Say what recovery means</a></h2><p>Agree on how much data may be lost and how long it may be down. Then restore a backup and time it. See <a href="operations.html">operations</a>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for anything a business runs on.</p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/change.html">Changing existing code</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

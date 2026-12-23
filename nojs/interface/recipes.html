@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Working code for new browser features · Hashiya</title>
+<meta name="description" content="Models know that these exist and still write the older, longer version">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Working code for new browser features · Hashiya">
+<meta property="og:description" content="Models know that these exist and still write the older, longer version">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html" aria-current=page>Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Working code for new browser features</h1>
+<p>Models know that these exist and still write the older, longer version. Copy the short one. Support dates are in <a href="platform.html">platform</a>.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="recipes.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="recipes.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="open-and-close-a-dialog-without-script"><a class="anchor" href="#open-and-close-a-dialog-without-script">Open and close a dialog without script</a></h2><pre tabindex="0"><code class="language-html">&lt;button commandfor=&quot;cancel&quot; command=&quot;show-modal&quot;&gt;Cancel booking&lt;/button&gt;
+&lt;dialog id=&quot;cancel&quot; closedby=&quot;any&quot; aria-labelledby=&quot;cancel-title&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;h2 id=&quot;cancel-title&quot;&gt;Cancel this booking?&lt;/h2&gt;
+    &lt;button value=&quot;keep&quot; autofocus&gt;Keep booking&lt;/button&gt;
+    &lt;button value=&quot;cancel&quot;&gt;Cancel booking&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+</code></pre>
+<p><code>method=&quot;dialog&quot;</code> closes it and puts the pressed value in <code>dialog.returnValue</code>, read in the <code>close</code> event. Reset <code>returnValue</code> to <code>''</code> before opening again, or Escape reports the last answer.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <code>command</code> since December 2025, <code>closedby</code> since December 2026.</p>
+</aside>
+</section><section class="part"><div><h2 id="animate-something-in-and-out-of-the-page"><a class="anchor" href="#animate-something-in-and-out-of-the-page">Animate something in and out of the page</a></h2><p>One rule for the closed state, one for open, one for where it starts. It works for <code>dialog</code>, <code>popover</code> and anything that switches <code>display</code>.</p>
+<pre tabindex="0"><code class="language-css">.card { opacity: 0; translate: 0 8px;
+  transition: opacity .15s, translate .15s, display .15s allow-discrete, overlay .15s allow-discrete }
+.card:popover-open { opacity: 1; translate: 0 0; transition-duration: .2s }
+@starting-style { .card:popover-open { opacity: 0; translate: 0 8px } }
+</code></pre>
+<p>Put <code>@starting-style</code> after the open rule, since both have the same strength. <code>overlay</code> keeps the element above the page while it leaves. Firefox and Safari ignore it, so the last frames may be drawn beneath a sticky header.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style">MDN: @starting-style</a></p>
+</aside>
+</section><section class="part"><div><h2 id="place-a-popover-beside-its-button"><a class="anchor" href="#place-a-popover-beside-its-button">Place a popover beside its button</a></h2><pre tabindex="0"><code class="language-css">.menu { position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; margin: 4px 0 }
+</code></pre>
+<p>A popover opened with <code>popovertarget</code> is already tied to its button, so no <code>anchor-name</code> is needed. Set <code>margin</code> yourself, because the browser's own style centres it.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-area">MDN: position-area</a></p>
+</aside>
+</section><section class="part"><div><h2 id="move-a-list-smoothly-when-it-is-sorted-or-filtered"><a class="anchor" href="#move-a-list-smoothly-when-it-is-sorted-or-filtered">Move a list smoothly when it is sorted or filtered</a></h2><pre tabindex="0"><code class="language-js">function change(update) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return update()
+  document.startViewTransition(update)
+}
+</code></pre>
+<pre tabindex="0"><code class="language-css">.row { view-transition-name: match-element; view-transition-class: row }
+::view-transition-group(.row) { animation-duration: .25s }
+</code></pre>
+<p>The page takes no presses while it runs, so keep it under 300 ms and never use it for something done many times a minute. Only name what is on screen: 200 names are slow. For movement that can be interrupted, measure and use <code>element.animate()</code>.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API">MDN: View Transition API</a></p>
+</aside>
+</section><section class="part"><div><h2 id="accordion-that-opens-smoothly"><a class="anchor" href="#accordion-that-opens-smoothly">Accordion that opens smoothly</a></h2><pre tabindex="0"><code class="language-css">details::details-content { display: grid; grid-template-rows: 0fr; overflow: clip;
+  transition: grid-template-rows .2s, content-visibility .2s allow-discrete }
+details[open]::details-content { grid-template-rows: 1fr }
+details &gt; div { min-block-size: 0 }
+</code></pre>
+<p>It stays a real <code>&lt;details&gt;</code>, so the browser's own search finds and opens closed answers. A <code>&lt;div&gt;</code> with <code>visibility: hidden</code> loses that.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <code>::details-content</code> since September 2025.</p>
+</aside>
+</section><section class="part"><div><h2 id="dates-that-survive-zones-and-clock-changes"><a class="anchor" href="#dates-that-survive-zones-and-clock-changes">Dates that survive zones and clock changes</a></h2><pre tabindex="0"><code class="language-js">const zone = 'Asia/Muscat'
+const now = Temporal.Now.zonedDateTimeISO(zone)
+let next = now.toPlainDate().add({ days: (4 - now.dayOfWeek + 7) % 7 })      // 4 is Thursday
+  .toZonedDateTime({ timeZone: zone, plainTime: '19:00' })
+if (Temporal.ZonedDateTime.compare(next, now) &lt;= 0) next = next.add({ weeks: 1 })
+next.withTimeZone('Europe/London').toLocaleString('en-GB', { dateStyle: 'full', timeStyle: 'short' })
+</code></pre>
+<p>Monthly dates: <code>start.add({ months: n })</code> from the first date each time, never from the previous one. On older browsers and Node before 26, import it from <code>temporal-polyfill</code>.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <code>Temporal</code> since December 2026.</p>
+</aside>
+</section><section class="part"><div><h2 id="progress-tied-to-scrolling"><a class="anchor" href="#progress-tied-to-scrolling">Progress tied to scrolling</a></h2><pre tabindex="0"><code class="language-css">@media (prefers-reduced-motion: no-preference) {
+  .bar { transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll() }
+}
+@keyframes grow { from { scale: 0 1 } }
+</code></pre>
+<p>Declare <code>animation-timeline</code> after <code>animation</code>, which resets it. Never hide text until it is scrolled to: print, search and slow phones then show nothing.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Since October 2026.</p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/async.html">Async code and concurrency</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

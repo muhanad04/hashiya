@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Shipping and running · Hashiya</title>
+<meta name="description" content="Configuration, releases, logs and recovery, sized for small teams.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Shipping and running · Hashiya">
+<meta property="og:description" content="Configuration, releases, logs and recovery, sized for small teams.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html" aria-current=page>Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Shipping and running</h1>
+<p>Configuration, releases, logs and recovery, sized for small teams.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="operations.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="operations.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="the-same-build-everywhere"><a class="anchor" href="#the-same-build-everywhere">The same build everywhere</a></h2><p>Build once and move that artefact from test to production. What differs comes from the environment, is checked at start-up, and is listed in an example file without secrets.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://12factor.net/">The Twelve-Factor App</a>, config and dev/prod parity</p>
+</aside>
+</section><section class="part"><div><h2 id="every-release-can-be-taken-back"><a class="anchor" href="#every-release-can-be-taken-back">Every release can be taken back</a></h2><p>Before shipping, know how to return to the last version and whether the data would still fit it. Release a risky change behind a flag, or to a few people first, with a number that says stop. Remove the flag when done.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> go back one version in a test environment, with new data present.</p>
+</aside>
+</section><section class="part"><div><h2 id="pipeline-order"><a class="anchor" href="#pipeline-order">Pipeline order</a></h2><p>Format, lint, types, unit tests, build, integration tests, a few browser tests. Quick ones first. It must pass from a clean checkout with the lockfile.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Pin third-party actions to a full commit, and give the token the least it needs.</p>
+</aside>
+</section><section class="part"><div><h2 id="logs-a-machine-can-read"><a class="anchor" href="#logs-a-machine-can-read">Logs a machine can read</a></h2><p>One JSON object per event with time, level, message, request ID and the IDs involved. No personal data, no secrets. An error is logged once, where it is handled.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Pino or structlog.</p><p class="check"><strong>Check:</strong> starting from one user's complaint, find the request in two minutes.</p>
+</aside>
+</section><section class="part"><div><h2 id="watch-what-users-feel"><a class="anchor" href="#watch-what-users-feel">Watch what users feel</a></h2><p>How many requests, how many fail, how long they take, how full things are. Alert on symptoms that someone must act on now, and send the rest to a report. An alert that is always ignored is worse than none.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> OpenTelemetry keeps you free to change the vendor.</p>
+</aside>
+</section><section class="part"><div><h2 id="two-health-questions"><a class="anchor" href="#two-health-questions">Two health questions</a></h2><p>&quot;Is this process alive?&quot; must not depend on the database, or one database problem restarts everything. &quot;Can it take traffic?&quot; may.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> behind a load balancer.</p>
+</aside>
+</section><section class="part"><div><h2 id="stop-gently"><a class="anchor" href="#stop-gently">Stop gently</a></h2><p>On SIGTERM: stop accepting, finish what is running within the platform's limit, close connections, exit. In a container, run the program directly so that it receives the signal.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> deploy while a script sends requests. None fail.</p>
+</aside>
+</section><section class="part"><div><h2 id="a-backup-is-a-restore-you-have-done"><a class="anchor" href="#a-backup-is-a-restore-you-have-done">A backup is a restore you have done</a></h2><p>Automatic, encrypted, in another account or place, kept long enough to notice a quiet mistake. Restore it on a schedule and write down how long it took. Agree on two numbers with the owner: how much work may be lost, and how long it may be down.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.postgresql.org/docs/current/continuous-archiving.html">PostgreSQL: Point-in-time recovery</a></p>
+</aside>
+</section><section class="part"><div><h2 id="dangerous-commands-ask-first"><a class="anchor" href="#dangerous-commands-ask-first">Dangerous commands ask first</a></h2><p>Deletes, migrations and mass messages print what they would do, need a flag to do it, work in batches, can be stopped and continued, and cannot run on production by accident.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="after-an-incident"><a class="anchor" href="#after-an-incident">After an incident</a></h2><p>Write what happened, when, what made it possible and what will change, without naming a person as the cause.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="choose-the-smallest-thing-that-works"><a class="anchor" href="#choose-the-smallest-thing-that-works">Choose the smallest thing that works</a></h2><p>A managed platform or one server with Docker Compose serves most small businesses. Kubernetes, a service mesh and several regions each need someone to look after them.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="version-numbers-are-for-the-people-who-upgrade"><a class="anchor" href="#version-numbers-are-for-the-people-who-upgrade">Version numbers are for the people who upgrade</a></h2><p>Breaking, new, fix. Write a changelog in words, not a list of commits.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should</strong> for anything others install. <a href="https://semver.org/">Semantic versioning</a>, <a href="https://keepachangelog.com/en/1.1.0/">Keep a changelog</a></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/simulation.html">Simulation, numbers and canvas</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

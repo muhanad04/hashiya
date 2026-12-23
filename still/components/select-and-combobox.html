@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Select and combobox · Hashiya</title>
+<meta name="description" content="Choosing a value from a list">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Select and combobox · Hashiya">
+<meta property="og:description" content="Choosing a value from a list">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html" aria-current=page>Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>Select and combobox</h1>
+<p>Choosing a value from a list. They look alike and behave differently, so pick before building.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="select-and-combobox.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="select-and-combobox.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Choose"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up to about 5 options</td>
+<td>Radio buttons, all visible</td>
+</tr>
+<tr>
+<td>About 6 to 15, known by position</td>
+<td>Native <code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td>Longer, or people know the name</td>
+<td>Combobox: a text field that filters a list</td>
+</tr>
+<tr>
+<td>Several values</td>
+<td>Checkboxes for short lists, combobox with chips for long ones</td>
+</tr>
+<tr>
+<td>Free text with suggestions</td>
+<td>Combobox that accepts what was typed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The counts are starting points, not limits.</p>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><ul>
+<li><strong>Select:</strong> the native element. It brings type-ahead, the phone's own picker, form submission and screen reader support. Styling the open list with <code>appearance: base-select</code> works in Chrome, Edge and Safari 27, not yet in Firefox, so treat it as an enhancement.</li>
+<li><strong>Combobox:</strong> a library. Base UI, React Aria, Downshift or Ariakit. This is the hardest common control to get right by hand. Then compare it with the keyboard table below. Downshift, for one, moves the list on Home and End and picks the active option on Tab, so turn both off.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="semantics"><a class="anchor" href="#semantics">Semantics</a></h2><p>The input has <code>role=&quot;combobox&quot;</code>, <code>aria-expanded</code>, <code>aria-controls</code> and <code>aria-autocomplete</code>. The popup is <code>role=&quot;listbox&quot;</code> with <code>role=&quot;option&quot;</code> children. DOM focus stays in the input and <code>aria-activedescendant</code> names the active option.</p>
+</div></section><section class="part"><div><h2 id="keyboard"><a class="anchor" href="#keyboard">Keyboard</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Keyboard"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Down, Up</td>
+<td>Open, then move the active option</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Accept the active option. With none active, do nothing, unless the field is a search that submits</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Close the list. A second press may clear the text</td>
+</tr>
+<tr>
+<td>Home, End, Left, Right</td>
+<td>Move the text cursor, not the list</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>Leave, keeping the committed value</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="part"><div><h2 id="text-entry"><a class="anchor" href="#text-entry">Text entry</a></h2><ul>
+<li><strong>Input method editors:</strong> ignore key handling while <code>event.isComposing</code> is true. Otherwise Enter, pressed to accept a Japanese or Chinese character, picks an option.</li>
+<li><strong>Matching:</strong> ignore case and accents. For Arabic, also apply the <a href="../interface/arabic.html">search folding rules</a>.</li>
+<li><strong>Leaving with unmatched text:</strong> if only listed values are allowed, return to the last valid value and say so. Never keep text that looks chosen but is not.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="remote-options"><a class="anchor" href="#remote-options">Remote options</a></h2><p>Debounce by about 200 ms, abort the previous request, and ignore any response that is not for the current text. What to show while the next answer loads depends on the cost of a wrong pick:</p>
+<ul>
+<li><strong>High</strong>, such as a customer, a payee or a recipient: clear the list as soon as the text changes.</li>
+<li><strong>Low</strong>, such as a tag or a search suggestion: keep the old options, dimmed, and accept no pick until the answer arrives.</li>
+</ul>
+<p>Tell apart &quot;type to search&quot;, &quot;no match for 'xyz'&quot; and &quot;could not load, try again&quot;. Announce the result count in a <code>role=&quot;status&quot;</code> element.</p>
+</div></section><section class="part"><div><h2 id="pointer-and-touch"><a class="anchor" href="#pointer-and-touch">Pointer and touch</a></h2><p>Use <code>pointerdown</code> with <code>preventDefault()</code> on options, or the input blurs before the click lands. Highlight on pointer move rather than enter, so a list that opens under a still pointer does not steal the active option.</p>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">APG: Combobox</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/">APG: Listbox</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select">MDN: Customizable select</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing">MDN: isComposing</a></p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>Type, arrow, Enter: the value is chosen and the form is not submitted.</li>
+<li>Slow responses that arrive out of order never show results for older text.</li>
+<li>The active option is always scrolled into view.</li>
+<li>Typing with an input method editor never selects by accident.</li>
+<li>Empty, loading, no match and failed each look different.</li>
+<li>The chosen value, not the typed text, is what gets submitted.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/tabs.html">Tabs</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

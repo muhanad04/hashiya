@@ -234,7 +234,7 @@ function startName() {
         return { x: word.offsetLeft + (point.x - from.x) * scale, y: word.offsetTop + (point.y - from.y) * scale, turn: 0 }
       }
       script.travel(place(0))
-      const time = clamp(long * 1.15, 90, 1500)
+      const time = clamp(long * .85, 70, 1200)
       script.timeline.add(path, { '--d': [1, 0], duration: time, ease: 'linear' }, script.time)
       script.stroke(time, place, 'var(--rubric)')
     }

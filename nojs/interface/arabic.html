@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Arabic, right-to-left and mixed text · Hashiya</title>
+<meta name="description" content="For any product used in Oman or the wider region, and for any product that shows people&#x27;s own text.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Arabic, right-to-left and mixed text · Hashiya">
+<meta property="og:description" content="For any product used in Oman or the wider region, and for any product that shows people&#x27;s own text.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html" aria-current=page>Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Arabic, right-to-left and mixed text</h1>
+<p>For any product used in Oman or the wider region, and for any product that shows people's own text.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="arabic.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="arabic.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="say-the-language-and-direction-in-the-html"><a class="anchor" href="#say-the-language-and-direction-in-the-html">Say the language and direction in the HTML</a></h2><p><code>&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;</code>. Direction is meaning, so it belongs in the markup and not in CSS. Mark a passage in another language with its own <code>lang</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/International/questions/qa-html-dir">W3C: Structural markup and right-to-left</a></p>
+</aside>
+</section><section class="part"><div><h2 id="write-the-layout-once"><a class="anchor" href="#write-the-layout-once">Write the layout once</a></h2><p>Use <code>margin-inline</code>, <code>padding-inline-start</code>, <code>inset-inline-end</code>, <code>border-start-start-radius</code>, <code>text-align: start</code>. Flex and grid follow <code>dir</code> without help. For the few things without a logical form, such as <code>transform: translateX()</code>, gradients and shadows, use <code>:dir(rtl)</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> <code>rg &quot;margin-(left|right)|padding-(left|right)|text-align:\s*(left|right)|[^-](left|right):&quot;</code> and explain what is left.</p>
+</aside>
+</section><section class="part"><div><h2 id="mirror-what-points-along-the-text"><a class="anchor" href="#mirror-what-points-along-the-text">Mirror what points along the text</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Mirror what points along the text"><table>
+<thead>
+<tr>
+<th>Mirror</th>
+<th>Keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Back, next, chevrons, breadcrumbs</td>
+<td>Play, pause, media progress</td>
+</tr>
+<tr>
+<td>Lists with bullets, indents, quote bars</td>
+<td>Clocks, ticks, logos</td>
+</tr>
+<tr>
+<td>Progress bars, sliders, step indicators</td>
+<td>Phone numbers, code, maps</td>
+</tr>
+<tr>
+<td>Swipe directions and arrow keys in tabs</td>
+<td>Most charts with a time axis. Ask the client</td>
+</tr>
+</tbody>
+</table></div>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="isolate-anything-of-unknown-direction"><a class="anchor" href="#isolate-anything-of-unknown-direction">Isolate anything of unknown direction</a></h2><p>A Latin name, a price or an order number inside an Arabic sentence can reorder the punctuation around it. Wrap inserted values in <code>&lt;bdi&gt;</code>, or use <code>dir=&quot;auto&quot;</code> on the element that shows or takes people's text. In plain strings, use the isolates U+2068 and U+2069.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> <code>طلب رقم INV-1042 (مدفوع)</code> keeps its brackets in the right places.</p>
+</aside>
+</section><section class="part"><div><h2 id="keep-these-left-to-right"><a class="anchor" href="#keep-these-left-to-right">Keep these left to right</a></h2><p>Phone numbers, emails, URLs, file paths, card and IBAN numbers, code and times with a colon. Use <code>dir=&quot;ltr&quot;</code> on the value, and align it with the layout. Without it, the groups of <code>+968 9123 4567</code> appear in reverse order, with the plus sign at the wrong end.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="set-arabic-type-on-its-own-terms"><a class="anchor" href="#set-arabic-type-on-its-own-terms">Set Arabic type on its own terms</a></h2><ul>
+<li><strong>Never</strong> use <code>letter-spacing</code> on Arabic. The letters join, and tracking pulls the words apart. Reset it: <code>:lang(ar) { letter-spacing: 0 }</code>.</li>
+<li>No fake italics and no capitals. Emphasise with weight or colour.</li>
+<li>Give it more line height than Latin, about 1.7 to 1.9 for body, since marks and tails reach further. Often one size larger too.</li>
+<li>Do not cut heading boxes close with <code>overflow: hidden</code>, or dots and tails disappear.</li>
+<li>Choose a typeface with real Arabic: IBM Plex Sans Arabic, Noto Naskh, Readex Pro, Markazi Text. Check the weights you use exist in Arabic, or the browser will thicken them itself.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for tracking: <a href="https://www.w3.org/TR/alreq/">W3C: Arabic layout requirements</a>. <strong class="tune">Tune</strong> the rest by eye with an Arabic reader.</p>
+</aside>
+</section><section class="part"><div><h2 id="let-intl-format-numbers-money-and-dates"><a class="anchor" href="#let-intl-format-numbers-money-and-dates">Let Intl format numbers, money and dates</a></h2><pre tabindex="0"><code class="language-js">new Intl.NumberFormat('ar-OM', { style: 'currency', currency: 'OMR' }) // ١٬٢٣٤٫٥٠٠ ر.ع.
+</code></pre>
+<ul>
+<li>The Omani rial has <strong>three</strong> decimals: 1.500, not 1.50. So do the Kuwaiti and Bahraini dinars.</li>
+<li><code>ar-OM</code>, <code>ar-SA</code> and <code>ar-EG</code> give Arabic-Indic digits (٠١٢), while <code>ar-AE</code> and plain <code>ar</code> give 012. Choose on purpose with <code>ar-OM-u-nu-latn</code>, and be consistent across the product.</li>
+<li>In Oman the weekend is Friday and Saturday. Calendars for Oman begin on Saturday in the locale data, and many offices prefer Sunday, so ask.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for decimals. Read from the Unicode locale data in Node 22 (CLDR 48). That data changes, so check in your runtime.</p>
+</aside>
+</section><section class="part"><div><h2 id="accept-digits-in-either-form"><a class="anchor" href="#accept-digits-in-either-form">Accept digits in either form</a></h2><p>People type ٩١٢٣ and 9123. Convert Arabic-Indic (U+0660 to U+0669) and Persian (U+06F0 to U+06F9) digits, and the separators ٫ and ٬, before validating. <code>Number('٥')</code> is <code>NaN</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="use-all-six-plural-forms"><a class="anchor" href="#use-all-six-plural-forms">Use all six plural forms</a></h2><p>Zero, one, two, few, many and other, with ICU messages or <code>Intl.PluralRules('ar')</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <strong>Check:</strong> 0, 1, 2, 3, 11 and 100 each read correctly.</p>
+</aside>
+</section><section class="part"><div><h2 id="fold-letters-for-search-not-for-storage"><a class="anchor" href="#fold-letters-for-search-not-for-storage">Fold letters for search, not for storage</a></h2><p>Store what was typed. In a separate search key, remove the short vowels and tatweel (U+064B to U+0652, U+0640), treat أ إ آ ٱ as ا, and usually ى as ي and ة as ه. Show the original.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Folding ة and ى finds more and confuses some words, so rank exact matches first.</p><p class="check"><strong>Check:</strong> searching <code>احمد</code> finds <code>أحمد</code>.</p>
+</aside>
+</section><section class="part"><div><h2 id="never-build-sentences-from-pieces"><a class="anchor" href="#never-build-sentences-from-pieces">Never build sentences from pieces</a></h2><p><code>&quot;You have &quot; + n + &quot; new &quot; + type</code> cannot be translated. Use one whole message with named values. Allow for text that is longer or taller than the English, and do not put words in images.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="ask-an-arabic-reader"><a class="anchor" href="#ask-an-arabic-reader">Ask an Arabic reader</a></h2><p>A mirrored screenshot proves layout. It does not prove that the words are natural.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../interface/rendering.html">Browser speed</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

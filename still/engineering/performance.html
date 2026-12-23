@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Making software faster · Hashiya</title>
+<meta name="description" content="Servers, scripts and algorithms">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Making software faster · Hashiya">
+<meta property="og:description" content="Servers, scripts and algorithms">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html" aria-current=page>Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Making software faster</h1>
+<p>Servers, scripts and algorithms. For pages, read <a href="../interface/rendering.html">browser speed</a>.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="performance.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="performance.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="measure-before-changing-anything"><a class="anchor" href="#measure-before-changing-anything">Measure before changing anything</a></h2><p>Write down the workload, the machine, the number that matters and its value now. Profile the real path. The slow part is rarely where it looks.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> the pull request has before and after, from the same workload.</p>
+</aside>
+</section><section class="part"><div><h2 id="look-at-the-slow-end"><a class="anchor" href="#look-at-the-slow-end">Look at the slow end</a></h2><p>An average hides the people who suffer. Use the 95th and 99th percentile. A page that makes 20 calls meets the slowest one per cent about one time in five.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> 1 − 0.99²⁰ ≈ 18%.</p>
+</aside>
+</section><section class="part"><div><h2 id="fix-in-this-order"><a class="anchor" href="#fix-in-this-order">Fix in this order</a></h2><ol>
+<li>Do not do it: remove the call, the column, the feature.</li>
+<li>Do it once: move it out of the loop, batch the queries.</li>
+<li>Use the right structure: a map instead of searching a list, an index instead of a scan.</li>
+<li>Do it later, or beforehand.</li>
+<li>Remember it: a cache.</li>
+<li>Do it in parallel.</li>
+<li>Write it in something faster.</li>
+</ol>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Later steps cost more to keep.</p>
+</aside>
+</section><section class="part"><div><h2 id="know-when-growth-matters"><a class="anchor" href="#know-when-growth-matters">Know when growth matters</a></h2><p>Twenty items: anything works. A loop inside a loop over 10,000 items is 100 million steps. <code>includes</code> or <code>find</code> inside a <code>map</code> is the usual culprit. Limit the size of whatever users can control.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> where input is not limited.</p><p class="check"><strong>Check:</strong> time it at 1x, 10x and 100x of today's data.</p>
+</aside>
+</section><section class="part"><div><h2 id="caching-needs-three-answers"><a class="anchor" href="#caching-needs-three-answers">Caching needs three answers</a></h2><p>What is the key, including user, language and permissions? When does it become wrong? What happens when it is empty and a thousand requests arrive? If you cannot answer, do not cache.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> Give every cache a maximum size.</p>
+</aside>
+</section><section class="part"><div><h2 id="memoise-when-it-is-slow-and-repeats"><a class="anchor" href="#memoise-when-it-is-slow-and-repeats">Memoise when it is slow and repeats</a></h2><p>Comparing inputs and holding old results costs too. React's compiler does this for you where it is enabled.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="parallel-work-has-a-ceiling"><a class="anchor" href="#parallel-work-has-a-ceiling">Parallel work has a ceiling</a></h2><p>If a tenth of the job must run alone, it can never be more than ten times faster (Amdahl's law). Copying data between workers often costs more than the work.</p>
+</div><aside class="gloss">
+<p><strong class="tune">Tune.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="debounce-throttle-batch"><a class="anchor" href="#debounce-throttle-batch">Debounce, throttle, batch</a></h2><p>Debounce when only the last matters, as in search. Throttle when steady updates matter, as in scroll and progress. Batch when many small writes go to one place. Say what happens to the last one when the page closes.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="in-hot-loops-respect-the-machine"><a class="anchor" href="#in-hot-loops-respect-the-machine">In hot loops, respect the machine</a></h2><p>Reuse buffers, keep data in flat typed arrays, avoid creating objects per item, and read memory in order. Only after a profile shows it, since the code gets harder to read.</p>
+</div><aside class="gloss">
+<p><strong class="tune">Tune.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="when-a-whole-machine-is-slow"><a class="anchor" href="#when-a-whole-machine-is-slow">When a whole machine is slow</a></h2><p>For each resource, processor, memory, disk, network and pools, check how busy it is, how much is waiting, and errors.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://www.brendangregg.com/usemethod.html">The USE method</a></p>
+</aside>
+</section><section class="part"><div><h2 id="benchmark-honestly"><a class="anchor" href="#benchmark-honestly">Benchmark honestly</a></h2><p>Warm up, repeat, report the spread, use the result so that it is not optimised away, and compare on the same machine. Use <code>hyperfine</code> for commands and the language's own tool for functions. A fast small benchmark does not prove a faster product.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/agents.html">Model features and agent instructions</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

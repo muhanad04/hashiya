@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Button · Hashiya</title>
+<meta name="description" content="For anything that performs an action: submit, open, toggle, delete.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Button · Hashiya">
+<meta property="og:description" content="For anything that performs an action: submit, open, toggle, delete.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html" aria-current=page>Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>Button</h1>
+<p>For anything that performs an action: submit, open, toggle, delete.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="button.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="button.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><ul>
+<li>An action is a <code>&lt;button&gt;</code>. A change of address is an <code>&lt;a href&gt;</code>, so that open-in-new-tab, copy link and the status bar work. A styled <code>&lt;div&gt;</code> is neither.</li>
+<li>A setting that takes effect at once is a <a href="toggle.html">switch</a>. A button that opens a list of actions is a <a href="menu.html">menu</a>.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><p>Native <code>&lt;button type=&quot;button&quot;&gt;</code>. The default type is <code>submit</code>, so a button inside a form submits it unless you say otherwise. In React, React Aria's <code>Button</code> is worth its weight only when you need long press or press events that behave the same across mouse, touch and screen readers.</p>
+</div></section><section class="part"><div><h2 id="semantics"><a class="anchor" href="#semantics">Semantics</a></h2><ul>
+<li>The accessible name contains the visible text. An icon-only button needs <code>aria-label</code>, and its icon gets <code>aria-hidden=&quot;true&quot;</code>.</li>
+<li>A button that stays pressed uses <code>aria-pressed</code>. Its label does not change with the state, because &quot;Unmute, pressed&quot; says the opposite of what is true.</li>
+<li>A button that opens something carries <code>aria-expanded</code>, or <code>aria-haspopup</code> for a menu or dialog.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="states"><a class="anchor" href="#states">States</a></h2><div class="scroll" tabindex="0" role="region" aria-label="States"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hover</td>
+<td>Styled inside <code>@media (hover: hover)</code>, or it sticks after a tap</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Visible ring from <code>:focus-visible</code>, 3:1 against its background</td>
+</tr>
+<tr>
+<td>Pressed</td>
+<td>Responds on pointer down, acts on release</td>
+</tr>
+<tr>
+<td>Busy</td>
+<td>Same width, same place, still focusable, repeat presses ignored</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>The button is usable again and the reason is written beside it</td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Used rarely. The reason is readable without hovering</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Busy:</strong> set <code>aria-disabled=&quot;true&quot;</code> and return early in the handler. The <code>disabled</code> attribute on the focused button drops keyboard focus to the page.</li>
+<li><strong>Width:</strong> put both labels in one grid cell and hide one with <code>visibility: hidden</code>, so the button is always as wide as the longer label.</li>
+<li><strong>Spinner:</strong> wait about 150 ms before showing it, or fast requests flash. This is a starting value.</li>
+<li><strong>Disabled submit:</strong> prefer an enabled button that explains what is missing when pressed. A disabled button gives no reason and often fails contrast.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="keyboard"><a class="anchor" href="#keyboard">Keyboard</a></h2><p>Enter and Space both activate it. You get this free from <code>&lt;button&gt;</code> and must write it for anything else.</p>
+</div></section><section class="part"><div><h2 id="pointer-and-touch"><a class="anchor" href="#pointer-and-touch">Pointer and touch</a></h2><ul>
+<li>Act on <code>click</code>, never on <code>mousedown</code> or <code>touchstart</code>. The person can then slide off to change their mind.</li>
+<li>At least 24 by 24 CSS px, or spaced so that 24 px circles do not overlap. Aim for 44 by 44 on touch screens. Enlarge the hit area with a pseudo-element when the drawing must stay small.</li>
+<li><code>touch-action: manipulation</code> stops double-tap zoom on repeated presses. <code>user-select: none</code> is right here and wrong on text.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="motion"><a class="anchor" href="#motion">Motion</a></h2><p>Press feedback 70 to 110 ms on <code>transform</code> or <code>background-color</code>. No entrance animation.</p>
+</div></section><section class="part"><div><h2 id="edge-cases"><a class="anchor" href="#edge-cases">Edge cases</a></h2><ul>
+<li>Double click and Enter held down: guard with an in-flight flag, and make the server <a href="../engineering/reliability.html">idempotent</a> as well, because the flag dies with the page.</li>
+<li>Long or translated labels wrap instead of being cut off.</li>
+<li>Windows high contrast: keep a transparent border, which becomes visible there.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button">MDN: button</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">APG: Button</a> · <a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">WCAG 2.5.8 Target size</a> · <a href="https://www.w3.org/TR/WCAG22/#pointer-cancellation">WCAG 2.5.2 Pointer cancellation</a> · <a href="https://design-system.service.gov.uk/components/button/">GOV.UK: Button</a> · <a href="https://react-aria.adobe.com/blog/building-a-button-part-1">React Aria: Building a button</a></p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>Ten fast clicks on the submit button send one request.</li>
+<li>Width and position are identical at rest and while busy.</li>
+<li>After a failed request, focus is still on the button and the reason is on screen.</li>
+<li>It works with Enter, with Space and with a tap, and its focus ring is visible.</li>
+<li>A screen reader hears a name that contains the visible label.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/toggle.html">Checkbox, radio and switch</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

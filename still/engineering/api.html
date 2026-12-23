@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>HTTP interfaces · Hashiya</title>
+<meta name="description" content="Designing endpoints other code will call.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="HTTP interfaces · Hashiya">
+<meta property="og:description" content="Designing endpoints other code will call.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html" aria-current=page>HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>HTTP interfaces</h1>
+<p>Designing endpoints other code will call.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="api.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="api.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="decide-who-depends-on-it-first"><a class="anchor" href="#decide-who-depends-on-it-first">Decide who depends on it first</a></h2><p>List the callers and whether you can change them. A private endpoint for your own page can change with it. A public one is a promise.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="use-methods-and-codes-for-what-they-mean"><a class="anchor" href="#use-methods-and-codes-for-what-they-mean">Use methods and codes for what they mean</a></h2><p>GET changes nothing. PUT and DELETE can be repeated. 201 for created, with its address. 202 when work continues. 400 malformed, 401 not signed in, 403 not allowed, 404 absent or hidden, 409 conflict, 422 understood but wrong, 429 too many, 503 try later. Never 200 with an error inside.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110</a></p>
+</aside>
+</section><section class="part"><div><h2 id="one-shape-for-errors"><a class="anchor" href="#one-shape-for-errors">One shape for errors</a></h2><p><code>application/problem+json</code> with <code>type</code>, <code>title</code>, <code>status</code> and <code>detail</code>, plus your own <code>errors</code> map by field and a request ID. Programs branch on <code>type</code>, never on the words.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://www.rfc-editor.org/rfc/rfc9457.html">RFC 9457</a></p><p class="check"><strong>Check:</strong> cause five kinds of failure. The same parser reads them all, and none leaks a query or a path.</p>
+</aside>
+</section><section class="part"><div><h2 id="validate-on-the-way-in"><a class="anchor" href="#validate-on-the-way-in">Validate on the way in</a></h2><p>Types, ranges, lengths, allowed values and total size, with a schema library. Refuse unknown fields on writes, so that <code>isAdmin: true</code> cannot slip through. Generate documentation and client types from the same schema.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> Zod, Valibot, Ajv or Pydantic.</p>
+</aside>
+</section><section class="part"><div><h2 id="lists-are-always-limited"><a class="anchor" href="#lists-are-always-limited">Lists are always limited</a></h2><p>A default and a maximum page size, a stable order, and a cursor for the next page. Return <code>{ items, nextCursor }</code> rather than a bare array, so that you can add fields later.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> See <a href="data.html">data</a></p>
+</aside>
+</section><section class="part"><div><h2 id="add-do-not-change"><a class="anchor" href="#add-do-not-change">Add, do not change</a></h2><p>Safe: a new optional field in requests, a new field in responses, a new endpoint. Breaking: removing, renaming, tightening validation, changing a type, a default, the order or the meaning. A new value in an enum breaks strict clients. When you must break, run both, announce a date, and watch who still calls the old one.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for public interfaces. <a href="https://google.aip.dev/180">Google AIP-180</a></p>
+</aside>
+</section><section class="part"><div><h2 id="long-work-gets-a-job"><a class="anchor" href="#long-work-gets-a-job">Long work gets a job</a></h2><p>Answer 202 with a job address that reports progress, result and failure. Do not hold a request open for minutes.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="live-updates-pick-the-smallest-thing"><a class="anchor" href="#live-updates-pick-the-smallest-thing">Live updates: pick the smallest thing</a></h2><p>Polling every 10 to 30 seconds is enough for most dashboards. Server-sent events for one-way streams. WebSockets when both sides talk often. All need reconnecting with random delay, a way to catch up on what was missed, and a check that the person may still see the data.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="limit-how-often"><a class="anchor" href="#limit-how-often">Limit how often</a></h2><p>Per user or key, and stricter on login, search and anything that costs money or sends a message. An open endpoint that texts any number is billed to you. Answer 429 with <code>Retry-After</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> on public endpoints.</p>
+</aside>
+</section><section class="part"><div><h2 id="cache-on-purpose"><a class="anchor" href="#cache-on-purpose">Cache on purpose</a></h2><p><code>Cache-Control: no-store</code> for personal data, <code>immutable</code> with a hash in the name for built files, and <code>ETag</code> for the rest. <code>Vary</code> on whatever changes the answer.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for personal data. A shared cache that stores one person's page shows it to the next.</p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/performance.html">Making software faster</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

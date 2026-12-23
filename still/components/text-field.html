@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Text field · Hashiya</title>
+<meta name="description" content="One labelled input">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Text field · Hashiya">
+<meta property="og:description" content="One labelled input">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html" aria-current=page>Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>Text field</h1>
+<p>One labelled input. For a whole form, with submit and error summary, also read <a href="../interface/forms.html">forms</a>.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="text-field.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="text-field.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><ul>
+<li>More than one line expected: <code>&lt;textarea&gt;</code> with <code>field-sizing: content</code>, so that it grows.</li>
+<li>The answer is one of a known list: a <a href="select-and-combobox.html">select or combobox</a>.</li>
+<li>A date people know by heart, such as a birthday: three short fields or one text field. A calendar suits a date near today.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><p>Native <code>&lt;input&gt;</code> and <code>&lt;textarea&gt;</code> with a real <code>&lt;label for&gt;</code>.</p>
+</div></section><section class="part"><div><h2 id="semantics"><a class="anchor" href="#semantics">Semantics</a></h2><ul>
+<li>The label is always visible. A placeholder disappears on the first key, so it cannot be the label, the hint or the format.</li>
+<li><code>aria-describedby</code> lists the hint first, then the error. <code>aria-invalid=&quot;true&quot;</code> appears only once there is an error.</li>
+<li><code>autocomplete</code> carries the right token: <code>name</code>, <code>email</code>, <code>tel</code>, <code>street-address</code>, <code>one-time-code</code>, <code>current-password</code>, <code>new-password</code>. When staff type someone else's details, use <code>off</code>, or the browser offers their own.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="pick-the-right-keyboard"><a class="anchor" href="#pick-the-right-keyboard">Pick the right keyboard</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Pick the right keyboard"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Markup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole number, code, card</td>
+<td><code>type=&quot;text&quot; inputmode=&quot;numeric&quot;</code></td>
+</tr>
+<tr>
+<td>Money, decimals</td>
+<td><code>type=&quot;text&quot; inputmode=&quot;decimal&quot;</code></td>
+</tr>
+<tr>
+<td>May be negative</td>
+<td><code>type=&quot;text&quot;</code>, no <code>inputmode</code>. Some keypads have no minus</td>
+</tr>
+<tr>
+<td>Email, phone, link</td>
+<td><code>type=&quot;email&quot;</code>, <code>tel</code>, <code>url</code></td>
+</tr>
+<tr>
+<td>Search</td>
+<td><code>type=&quot;search&quot;</code> with <code>enterkeyhint=&quot;search&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Avoid <code>type=&quot;number&quot;</code>: the scroll wheel changes the value, and letters give no feedback.</p>
+</div></section><section class="part"><div><h2 id="behaviour"><a class="anchor" href="#behaviour">Behaviour</a></h2><ul>
+<li><strong>Paste:</strong> always allowed, and cleaned afterwards. Trim spaces, accept separators in phone and card numbers, and accept <a href="../interface/arabic.html">Arabic digits</a>. Do not cut pasted text with <code>maxlength</code>; show a count and an error.</li>
+<li><strong>Never rewrite while typing</strong> in a way that moves the cursor. Format on blur.</li>
+<li><strong>Input method editors:</strong> do not act on Enter while <code>event.isComposing</code> is true.</li>
+<li><strong>Password:</strong> the show button is <code>type=&quot;button&quot;</code>, keeps the cursor where it was, and says its state. Allow paste and password managers.</li>
+<li><strong>One-time code:</strong> one field with <code>autocomplete=&quot;one-time-code&quot;</code>, not six boxes.</li>
+<li><strong>Direction:</strong> <code>dir=&quot;auto&quot;</code> for free text, <code>dir=&quot;ltr&quot;</code> for email, phone, URL and codes.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="errors"><a class="anchor" href="#errors">Errors</a></h2><p>Validate on submit, not on every key or on leaving the field. After an error has been shown, clear it as soon as the value becomes valid. Say what to do: &quot;Enter a date like 27 3 2026&quot;, not &quot;Invalid date&quot;.</p>
+</div></section><section class="part"><div><h2 id="layout"><a class="anchor" href="#layout">Layout</a></h2><ul>
+<li>Focus and error styles change colour, outline or shadow. A border that grows from 1 to 2 px moves the page.</li>
+<li>Text is at least 16 px on phones. Below that, iOS zooms the page on focus.</li>
+<li>Field width hints at the length of the answer.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://design-system.service.gov.uk/components/text-input/">GOV.UK: Text input</a> · <a href="https://www.w3.org/TR/WCAG22/#identify-input-purpose">WCAG 1.3.5 Identify input purpose</a> · <a href="https://www.w3.org/TR/WCAG22/#error-suggestion">WCAG 3.3.3 Error suggestion</a> · <a href="https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum">WCAG 3.3.8 Accessible authentication</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST 800-63B</a></p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>The label is still readable with a value typed in.</li>
+<li>A password manager fills it, and paste works.</li>
+<li>Focus, error and autofill cause no movement of anything else.</li>
+<li>A screen reader hears label, hint and error in that order.</li>
+<li>The error text alone tells a stranger how to fix it.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/toast.html">Toast and status message</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

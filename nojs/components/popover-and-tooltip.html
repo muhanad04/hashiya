@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Popover and tooltip · Hashiya</title>
+<meta name="description" content="Small content attached to a control">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Popover and tooltip · Hashiya">
+<meta property="og:description" content="Small content attached to a control">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html" aria-current=page>Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>Popover and tooltip</h1>
+<p>Small content attached to a control. A tooltip describes. A popover holds things to read or use.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="popover-and-tooltip.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="popover-and-tooltip.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><ul>
+<li><strong>Tooltip:</strong> a name for an icon button, or a keyboard shortcut. Plain text, nothing to click.</li>
+<li><strong>Popover:</strong> filters, a date picker, a profile card. Opens on click and stays.</li>
+<li><strong>Neither:</strong> anything needed to finish the task. Put it on the page.</li>
+</ul>
+<p>Touch has no hover. If the information matters on a phone, a tooltip is the wrong place for it.</p>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><p>The <code>popover</code> attribute: <code>auto</code> closes on Escape and outside click and closes others, <code>manual</code> does neither, and <code>hint</code> is made for tooltips and leaves open popovers alone (all major browsers since December 2026). It handles the top layer, not position. Position with CSS anchor positioning or Floating UI.</p>
+</div></section><section class="part"><div><h2 id="tooltip-rules"><a class="anchor" href="#tooltip-rules">Tooltip rules</a></h2><ul>
+<li><code>role=&quot;tooltip&quot;</code>, with <code>aria-describedby</code> on the control. If the tooltip is the control's only name, use <code>aria-label</code> on the control instead.</li>
+<li>It appears on hover <strong>and</strong> on keyboard focus.</li>
+<li>Three things must hold: Escape hides it without moving the pointer, the pointer can move onto it, and it stays until dismissed.</li>
+<li>Wait 600 to 700 ms before the first one. When moving to a neighbouring control within about 300 ms, show the next one at once with no animation.</li>
+<li>Never put it on a <code>disabled</code> button. That button takes no focus, so its reason stays hidden.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="popover-rules"><a class="anchor" href="#popover-rules">Popover rules</a></h2><ul>
+<li>The opener is a button with <code>aria-expanded</code>. Focus moves in only when there is something to use inside.</li>
+<li>It is not modal: the page stays usable and Tab can leave. If the page must wait, it is a <a href="dialog.html">dialog</a>.</li>
+<li>Escape closes the innermost layer only, then focus returns to the opener.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="position"><a class="anchor" href="#position">Position</a></h2><p>Flip, then shift, then limit the height and scroll inside. Hide it when its anchor scrolls out of view. Animate from the anchor side.</p>
+</div></section><section class="part"><div><h2 id="edge-cases"><a class="anchor" href="#edge-cases">Edge cases</a></h2><ul>
+<li>A long word or an Arabic translation is wider than the design. Use <code>max-inline-size</code> and wrap.</li>
+<li>Hover content that opens over the control and causes flicker: leave a small bridge, not a gap.</li>
+<li>200% zoom and 320 px width: still fully inside the viewport.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus">WCAG 1.4.13 Content on hover or focus</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/">APG: Tooltip</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API">MDN: Popover API</a> · <a href="https://www.nngroup.com/articles/tooltip-guidelines/">NN/g: Tooltip guidelines</a>. Delays are the defaults in Base UI (600) and Radix (700, then 300).</p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>The tooltip works with the keyboard alone and closes with Escape.</li>
+<li>The pointer can travel onto the tooltip without losing it.</li>
+<li>Nothing in a tooltip is needed to complete the task on a phone.</li>
+<li>A popover near every edge stays inside the viewport and is never clipped by its parent.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/select-and-combobox.html">Select and combobox</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

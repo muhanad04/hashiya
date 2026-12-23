@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Forms · Hashiya</title>
+<meta name="description" content="From the first field to the confirmed result">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Forms · Hashiya">
+<meta property="og:description" content="From the first field to the confirmed result">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html" aria-current=page>Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Forms</h1>
+<p>From the first field to the confirmed result. For a single input, read <a href="../components/text-field.html">text field</a>.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="forms.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="forms.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="let-people-submit-then-explain"><a class="anchor" href="#let-people-submit-then-explain">Let people submit, then explain</a></h2><p>A real <code>&lt;form&gt;</code>, so that Enter works. Keep the submit button enabled. On submit, check everything, show each error beside its field, and move focus. With one or two errors, focus the first bad field. In a long form, focus a summary at the top whose items link to the fields.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://design-system.service.gov.uk/components/error-summary/">GOV.UK: Error summary</a>, <a href="https://design-system.service.gov.uk/components/button/">GOV.UK: Button</a></p><p class="check"><strong>Check:</strong> submit it empty with the keyboard. You land on something that says what to fix.</p>
+</aside>
+</section><section class="part"><div><h2 id="do-not-validate-while-someone-is-still-typing"><a class="anchor" href="#do-not-validate-while-someone-is-still-typing">Do not validate while someone is still typing</a></h2><p>No errors on each key, and none on leaving a field. The exceptions are a character count, a password length, and a taken username checked after a pause. Once an error is showing, remove it as soon as the value is right.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://design-system.service.gov.uk/patterns/validation/">GOV.UK: Validation</a></p>
+</aside>
+</section><section class="part"><div><h2 id="validate-again-on-the-server"><a class="anchor" href="#validate-again-on-the-server">Validate again on the server</a></h2><p>The browser's checks help honest people. The server's checks are the rule. Return errors by field name, so the same places can show them.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">OWASP: Input validation</a></p><p class="check"><strong>Check:</strong> send the request with curl and a bad value. It is refused with a field error, and nothing is written.</p>
+</aside>
+</section><section class="part"><div><h2 id="one-submit-one-result"><a class="anchor" href="#one-submit-one-result">One submit, one result</a></h2><p>Ignore presses while a request is in flight, and send an <a href="../engineering/reliability.html">idempotency key</a> made when the form opened, so that a retry after a lost response does not create a second order.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for anything that creates or charges.</p><p class="check"><strong>Check:</strong> press Enter five times quickly. Then drop the first response and retry. One record exists.</p>
+</aside>
+</section><section class="part"><div><h2 id="ask-for-less"><a class="anchor" href="#ask-for-less">Ask for less</a></h2><p>Every field needs a use today. Mark the optional ones, since most should be required. Do not ask twice for the same thing, and do not split what people think of as one: a single name field, a single phone field, a single code field.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Names: <a href="https://www.w3.org/International/questions/qa-personal-names">W3C: Personal names</a>. Many people have no family name, or have four parts.</p>
+</aside>
+</section><section class="part"><div><h2 id="group-and-order-as-people-think"><a class="anchor" href="#group-and-order-as-people-think">Group and order as people think</a></h2><p>One column. Related fields under a heading. Labels above fields. Put the destructive or rare action away from the main one.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="keep-the-button-bar-where-the-thumb-is"><a class="anchor" href="#keep-the-button-bar-where-the-thumb-is">Keep the button bar where the thumb is</a></h2><p>On phones the primary action is reachable with the keyboard open. Test it, because <code>100vh</code> layouts hide it. Use <code>dvh</code> units or let the page scroll.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p><p class="check"><strong>Check:</strong> on a phone, focus the last field and submit without closing the keyboard.</p>
+</aside>
+</section><section class="part"><div><h2 id="prepare-for-the-session-ending"><a class="anchor" href="#prepare-for-the-session-ending">Prepare for the session ending</a></h2><p>Before a time limit runs out, warn, give at least 20 seconds, and let people extend with one press. After signing in again, bring them back to the filled form.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> where there is a limit. <a href="https://www.w3.org/TR/WCAG22/#timing-adjustable">WCAG 2.2.1</a></p>
+</aside>
+</section><section class="part"><div><h2 id="after-success-show-what-was-made"><a class="anchor" href="#after-success-show-what-was-made">After success, show what was made</a></h2><p>Go to the new thing, or say what was created with a link to it. Clear the form only then, and never wipe what was typed while it was sending. Success is what the server says it made, not any 2xx: a session that ended may redirect to a sign-in page that answers 200. Reloading must not submit again.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../interface/visual.html">Hierarchy, type, colour and icons</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

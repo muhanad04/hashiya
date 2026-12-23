@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Dialog · Hashiya</title>
+<meta name="description" content="A modal window, including confirmations, drawers and bottom sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Dialog · Hashiya">
+<meta property="og:description" content="A modal window, including confirmations, drawers and bottom sheets">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html" aria-current=page>Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>Dialog</h1>
+<p>A modal window, including confirmations, drawers and bottom sheets. The page behind it cannot be used until it closes.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="dialog.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="dialog.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><ul>
+<li>Use one when the person must decide or finish something before going on.</li>
+<li>If they may need to look at the page while answering, use an inline section, a separate page or a <a href="popover-and-tooltip.html">popover</a>.</li>
+<li>For a delete that can be undone, delete at once and offer Undo. A confirmation that appears every time is soon pressed without reading.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><p><code>&lt;dialog&gt;</code> opened with <code>showModal()</code>. It gives you the top layer, an inert page, Escape, <code>role=&quot;dialog&quot;</code> with <code>aria-modal</code>, and focus returned to where it was. In React, Radix or Base UI are good reasons to skip the rest of this list. What the element does <strong>not</strong> give you:</p>
+<ul>
+<li><strong>Scroll lock:</strong> <code>html:has(dialog:modal) { overflow: hidden }</code>, with <code>scrollbar-gutter: stable</code> on <code>html</code> so the page does not jump sideways.</li>
+<li><strong>Click outside to close:</strong> <code>closedby=&quot;any&quot;</code> (all major browsers since December 2026). For older ones, compare the click position with the dialog's box.</li>
+<li><strong>Exit animation:</strong> needs <code>transition-behavior: allow-discrete</code> and <code>@starting-style</code>.</li>
+<li><strong>A place for focus when the opener is gone</strong>, for example after deleting its row. Send focus to the next row or the list heading.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="semantics"><a class="anchor" href="#semantics">Semantics</a></h2><ul>
+<li><code>aria-labelledby</code> points to the visible title. Do not put <code>tabindex</code> on the <code>&lt;dialog&gt;</code> element itself.</li>
+<li>A confirmation of something destructive is <code>role=&quot;alertdialog&quot;</code> with <code>aria-describedby</code> on the message.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="focus"><a class="anchor" href="#focus">Focus</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Focus"><table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Focus goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A short form</td>
+<td>The first field</td>
+</tr>
+<tr>
+<td>Something that cannot be undone</td>
+<td>The safe button</td>
+</tr>
+<tr>
+<td>Long text</td>
+<td>The heading, given <code>tabindex=&quot;-1&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Set it with <code>autofocus</code>. On a phone, focus in a text field opens the keyboard over half the dialog, so when there is something to read first, focus the heading. Tab stays inside. On close, focus returns to the opener.</p>
+</div></section><section class="part"><div><h2 id="keyboard"><a class="anchor" href="#keyboard">Keyboard</a></h2><p>Escape closes the top dialog only. Enter submits its form. If closing would lose typed work, keep the work or ask first.</p>
+</div></section><section class="part"><div><h2 id="words"><a class="anchor" href="#words">Words</a></h2><p>The title names the act and the object: &quot;Delete invoice 1042?&quot;. The buttons repeat the verb, &quot;Delete invoice&quot; and &quot;Keep invoice&quot;. &quot;Yes&quot;, &quot;No&quot; and &quot;OK&quot; make people read the title twice.</p>
+</div></section><section class="part"><div><h2 id="size"><a class="anchor" href="#size">Size</a></h2><p><code>max-block-size: calc(100dvh - 2rem)</code>. The body scrolls and the title and actions stay visible. Add <code>overscroll-behavior: contain</code> to the scrolling part.</p>
+</div></section><section class="part"><div><h2 id="motion"><a class="anchor" href="#motion">Motion</a></h2><p>Enter in 150 to 250 ms with ease-out, leave faster. With reduced motion, fade or do nothing.</p>
+</div></section><section class="part"><div><h2 id="drawer"><a class="anchor" href="#drawer">Drawer</a></h2><ul>
+<li>On a phone it covers most of the page, so it is modal there: open it with <code>showModal()</code>. Left open beside the page on a wide screen, it is an ordinary column, not an overlay. A drawer that covers the page while Tab goes on behind it is the usual fault.</li>
+<li>It slides from a logical side, and <code>translate</code> has no logical form. Set the sign once: <code>--from: 100%</code> and <code>:dir(rtl) { --from: -100% }</code>. A drawer placed with <code>inset-inline-end</code> and moved with a fixed <code>translate: 100%</code> crosses the whole page in Arabic.</li>
+<li>Swipe to close follows the finger and has a button beside it.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="edge-cases"><a class="anchor" href="#edge-cases">Edge cases</a></h2><ul>
+<li>The request fails: stay open, keep the input, show the reason inside.</li>
+<li>Slow request: Escape and Cancel must say whether the action is still going ahead.</li>
+<li>A dialog that opens another dialog: one level of confirmation at most.</li>
+<li>A toast raised while a dialog is open sits behind it unless it is also in the <a href="../interface/overlays.html">top layer</a>.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog">MDN: dialog</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">APG: Modal dialog</a> · <a href="https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data">WCAG 3.3.4 Error prevention</a></p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>Tab and Shift+Tab never reach the page behind.</li>
+<li>Escape closes it and focus is back on the opener, or on a named place if the opener is gone.</li>
+<li>The page behind does not scroll and does not shift.</li>
+<li>At 320 px wide and 400 px tall, the title and both actions can be reached.</li>
+<li>A failed save leaves the dialog open with the input kept.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/disclosure.html">Disclosure and accordion</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Layout and stability · Hashiya</title>
+<meta name="description" content="Where things sit, how they adapt, and why nothing should jump.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Layout and stability · Hashiya">
+<meta property="og:description" content="Where things sit, how they adapt, and why nothing should jump.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html" aria-current=page>Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Layout and stability</h1>
+<p>Where things sit, how they adapt, and why nothing should jump.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="layout.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="layout.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="nothing-moves-unless-the-person-moved-it"><a class="anchor" href="#nothing-moves-unless-the-person-moved-it">Nothing moves unless the person moved it</a></h2><p>Common causes, and the fix for each:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Nothing moves unless the person moved it"><table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image or video without a size</td>
+<td><code>width</code> and <code>height</code> attributes, <code>height: auto</code> in CSS</td>
+</tr>
+<tr>
+<td>Label turns bold when selected</td>
+<td>Invisible bold copy in the same grid cell</td>
+</tr>
+<tr>
+<td>Button text changes while busy</td>
+<td>Both labels in one grid cell</td>
+</tr>
+<tr>
+<td>Border added on hover or focus</td>
+<td>Transparent border from the start, or <code>outline</code></td>
+</tr>
+<tr>
+<td>Scrollbar appears</td>
+<td><code>scrollbar-gutter: stable</code></td>
+</tr>
+<tr>
+<td>Skeleton is not the size of the result</td>
+<td>Build it from the same component</td>
+</tr>
+<tr>
+<td>Web font arrives</td>
+<td>A fallback adjusted with <code>size-adjust</code></td>
+</tr>
+<tr>
+<td>Changing digits</td>
+<td><code>font-variant-numeric: tabular-nums</code></td>
+</tr>
+</tbody>
+</table></div>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> Cumulative layout shift of 0.1 or less at the 75th percentile: <a href="https://web.dev/articles/vitals">web.dev: Vitals</a>, <a href="https://web.dev/articles/optimize-cls">Optimize CLS</a></p><p class="check"><strong>Check:</strong> record the load and the main interaction in DevTools with layout shift regions on.</p>
+</aside>
+</section><section class="part"><div><h2 id="let-content-and-space-decide-then-add-breakpoints"><a class="anchor" href="#let-content-and-space-decide-then-add-breakpoints">Let content and space decide, then add breakpoints</a></h2><p>Start with normal flow, <code>flex-wrap</code>, <code>grid</code> with <code>minmax()</code>, and <code>clamp()</code>. Add a breakpoint where the content breaks, not where a device is. Give a component a container query when it lives in both wide and narrow places.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Container queries are widely available. Patterns: <a href="https://every-layout.dev/">Every Layout</a></p><p class="check"><strong>Check:</strong> drag the window slowly from 1920 to 320 px. There is no width at which it looks broken.</p>
+</aside>
+</section><section class="part"><div><h2 id="it-works-at-320-px-and-at-400-zoom"><a class="anchor" href="#it-works-at-320-px-and-at-400-zoom">It works at 320 px and at 400% zoom</a></h2><p>No sideways scrolling of the page. Tables, maps, code and diagrams may scroll inside their own box.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#reflow">WCAG 1.4.10</a></p><p class="check"><strong>Check:</strong> <code>document.documentElement.scrollWidth</code> equals <code>clientWidth</code> at 320.</p>
+</aside>
+</section><section class="part"><div><h2 id="children-may-shrink"><a class="anchor" href="#children-may-shrink">Children may shrink</a></h2><p>Grid and flex children refuse to become narrower than their content. That one default causes most overflow. Set <code>min-inline-size: 0</code> on children that hold text, use <code>minmax(0, 1fr)</code> for tracks, and <code>overflow-wrap: anywhere</code> for names and links.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> put a 60-character word without spaces in every text slot.</p>
+</aside>
+</section><section class="part"><div><h2 id="design-with-bad-content"><a class="anchor" href="#design-with-bad-content">Design with bad content</a></h2><p>Try no text, one letter, 300 letters, a missing image, zero, minus, a million, one item, none, five hundred, and Arabic. Decide for each text whether it wraps, clamps or is cut with a way to see the rest.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="use-logical-properties"><a class="anchor" href="#use-logical-properties">Use logical properties</a></h2><p><code>margin-inline-start</code>, <code>padding-block</code>, <code>inset-inline-end</code>, <code>text-align: start</code>. The layout then mirrors for Arabic without a second stylesheet.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Widely available. See <a href="arabic.html">Arabic and right-to-left</a></p>
+</aside>
+</section><section class="part"><div><h2 id="space-comes-from-a-scale"><a class="anchor" href="#space-comes-from-a-scale">Space comes from a scale</a></h2><p>Pick about eight steps, for example 4, 8, 12, 16, 24, 32, 48, 64, and use nothing else. Space inside a group is smaller than space between groups. This does more for clarity than boxes and lines.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> The values are a common start, not a law.</p><p class="check"><strong>Check:</strong> list the spacing values in the CSS. Anything used once is a mistake or needs a reason.</p>
+</aside>
+</section><section class="part"><div><h2 id="nested-scrolling-is-contained"><a class="anchor" href="#nested-scrolling-is-contained">Nested scrolling is contained</a></h2><p><code>overscroll-behavior: contain</code> on scrolling panels, menus and dialogs, so that reaching the end does not scroll the page behind. Avoid more than one vertical scroller on a phone.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Safari still lacks full support, so test there.</p>
+</aside>
+</section><section class="part"><div><h2 id="respect-the-edges-of-the-device"><a class="anchor" href="#respect-the-edges-of-the-device">Respect the edges of the device</a></h2><p>Use <code>dvh</code> or <code>svh</code> rather than <code>vh</code> for full-height panels, and <code>env(safe-area-inset-*)</code> for fixed bars.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="density-follows-the-job"><a class="anchor" href="#density-follows-the-job">Density follows the job</a></h2><p>Repeated daily work wants more on screen and smaller gaps. Occasional or stressful tasks want one thing at a time. Change the space, not the text size, and keep targets at least 24 px.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../interface/motion.html">Motion</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>
