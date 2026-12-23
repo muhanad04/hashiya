@@ -41,6 +41,19 @@ A rule looks like this:
 
 **Must** is a defect if broken. **Should** is a default you can leave with a reason. **Tune** is a starting number.
 
+## What it changed in a test
+
+In December 2026, one strong model did four tasks twice, once with Hashiya and once with nothing. Each result was marked against a checklist written beforehand.
+
+| Task | With | Without |
+|---|---|---|
+| An orders page in Arabic and English | 20 of 20 | 18 of 20 |
+| An ordering service with payments | 17 of 19 | 16 of 19 |
+| A race in a search box, plus keyboard use | 17 of 19 | 15 of 19 |
+| A review of code with 39 planted problems | 39 | 38 |
+
+So a strong model already knows most of this, and the gain is small: the empty state, the count read aloud, Escape, random waits between retries. It cost about a quarter more tokens. One run per task, with a checklist by the author of the rules, is a hint and not proof. The gaps those runs found are now in the files.
+
 ## The name
 
 Hashiya, حاشية, is Arabic for a margin and for the notes scholars wrote in it. The text stayed in the centre of the page, and corrections gathered around it, often at a slant.
