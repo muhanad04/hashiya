@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Background jobs and schedules · Hashiya</title>
+<meta name="description" content="Queues, workers, nightly runs and long copies">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Background jobs and schedules · Hashiya">
+<meta property="og:description" content="Queues, workers, nightly runs and long copies">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html">File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html" aria-current=page>Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Background jobs and schedules</h1>
+<p>Queues, workers, nightly runs and long copies. Models usually get locking, delay and shutdown right, so this page is about what happens after that.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="jobs.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="jobs.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="tell-a-bad-job-from-a-bad-day"><a class="anchor" href="#tell-a-bad-job-from-a-bad-day">Tell a bad job from a bad day</a></h2><p>A wrong address fails for ever, and only that job should stop. A provider that is down, a revoked key or a rate limit fails <strong>every</strong> job. If each failure uses up an attempt, one hour's outage marks the whole queue as failed for good.</p>
+<ul>
+<li>Bad job (400, 404, 422): mark it failed with the reason, at once.</li>
+<li>Bad day (401, 403, 429, 5xx, no connection): do <strong>not</strong> count an attempt. Pause the whole queue, try one job every minute or so, and go on when it works. Tell a person if the key was refused.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> let the provider answer 401 for a day. Afterwards every job is still waiting, and one alarm was sent.</p>
+</aside>
+</section><section class="part"><div><h2 id="failed-jobs-have-a-way-back"><a class="anchor" href="#failed-jobs-have-a-way-back">Failed jobs have a way back</a></h2><p>Keep the job, its last error with the cause (<code>error.cause</code> holds the network reason in Node), and a command that puts selected ones back. An alarm says that the list is not empty.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs">AWS: Avoiding insurmountable queue backlogs</a></p>
+</aside>
+</section><section class="part"><div><h2 id="assume-it-dies-between-the-effect-and-the-note"><a class="anchor" href="#assume-it-dies-between-the-effect-and-the-note">Assume it dies between the effect and the note</a></h2><p>The email went out, and the process stopped before writing &quot;sent&quot;. So write &quot;trying&quot; with a stored key first, call with that key, then write the result. On return, a row still marked &quot;trying&quot; is <strong>unknown</strong>: ask the provider, or repeat with the same key.</p>
+<ul>
+<li>The key names the environment and the thing, such as <code>prod:renewal:2027-01:sub_81</code>. A bare row number repeats in a copied or rebuilt database, and the provider then drops real work.</li>
+<li>The key comes from the period that is due, not from the time of the run, so that tomorrow's run cannot repeat today's.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for money, messages and anything a person sees. See <a href="reliability.html">reliability</a>.</p><p class="check"><strong>Check:</strong> kill the process right after the call. Run again. One effect.</p>
+</aside>
+</section><section class="part"><div><h2 id="a-claim-expires"><a class="anchor" href="#a-claim-expires">A claim expires</a></h2><p>A worker takes a row with <code>FOR UPDATE SKIP LOCKED</code> and writes who holds it and until when. Do not keep the transaction open during a network call. Renew the claim during long work, and when writing the result check that it is still yours.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> Or use <code>pg-boss</code> or <code>bullmq</code>, which do this.</p>
+</aside>
+</section><section class="part"><div><h2 id="a-nightly-run-can-be-late-doubled-or-missed"><a class="anchor" href="#a-nightly-run-can-be-late-doubled-or-missed">A nightly run can be late, doubled or missed</a></h2><ul>
+<li>Select what is <strong>due and not done</strong>, not &quot;yesterday's&quot;. A run missed on Tuesday is then finished on Wednesday.</li>
+<li>Two runs at once must be harmless: claim each item, or hold a database lock for the run.</li>
+<li>One bad item does not stop the rest. Handle each by itself, and end with a summary: done, refused, unknown, skipped.</li>
+<li>After long downtime, decide what is still wanted. Nobody needs nine reminders at once.</li>
+<li>&quot;Every night at 2:00&quot; may happen twice or not at all when clocks change. Schedule in UTC, or in a zone without the change.</li>
+<li>Dates that repeat monthly are counted from the <strong>first</strong> date. 31 January plus a month is 28 February, and adding another month to that gives 28 March, not 31.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> skip a night, run twice at once, and stop it half-way. The records are the same as after one good run.</p>
+</aside>
+</section><section class="part"><div><h2 id="measure-age-not-length"><a class="anchor" href="#measure-age-not-length">Measure age, not length</a></h2><p>The age of the oldest waiting job shows that customers are waiting. A list of 5,000 jobs may be normal. Send the alarm on age, and on a schedule that did not run at all.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="long-copies-show-progress-and-resume"><a class="anchor" href="#long-copies-show-progress-and-resume">Long copies show progress and resume</a></h2><p>Work in small batches by key, save the last key, print the count and the rate, pause between batches, and turn off the statement time limit for that session only.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> above a few minutes.</p>
+</aside>
+</section><section class="part"><div><h2 id="clean-up"><a class="anchor" href="#clean-up">Clean up</a></h2><p>Finished jobs hold addresses and text. Delete or empty them after a set time, and say how long.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> where they hold personal data.</p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/reliability.html">Calls that can fail</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 259 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

@@ -36,12 +36,14 @@ Send the version back with the save. If it has changed, say who changed it and o
 ### Change the schema while the old code still runs
 
 1. Add the new column, allowing null, and release code that writes both.
-2. Fill the old rows in batches.
+2. Fill the old rows in batches. Until this ends, **new rows are not checked against old ones**. For a rule such as "no double booking", fill the rows that can still clash first, such as future dates, and check both places until it is done.
 3. Read from the new column.
 4. Add the constraint as `NOT VALID`, then `VALIDATE CONSTRAINT`.
 5. Remove the old column in a later release.
 
 Most `ALTER TABLE` forms take an exclusive lock, so set `lock_timeout` and use `CREATE INDEX CONCURRENTLY` on busy tables. Renaming a column in one step breaks every running copy of the program.
+
+Rows that cannot be converted go in a list for a person, with the reason, and after they fix one it is checked again. Write down how to go back.
 
 > **Must** on live systems. [PostgreSQL: ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)
 > **Check:** run the previous release against the new schema.

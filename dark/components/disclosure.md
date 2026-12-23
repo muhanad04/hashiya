@@ -14,7 +14,7 @@ A heading or button that shows and hides a section.
 
 ## Semantics
 
-If you build it: a `<button aria-expanded>` inside the right heading level, with nothing else in the heading. `aria-controls` is optional. Closed content is really hidden with `hidden`, not only squeezed to zero height, or keyboard focus falls into it.
+Rebuilding it only for the animation is not a reason: [`::details-content`](../interface/recipes.md) animates the real one. If you must build it: a `<button aria-expanded>` inside the right heading level, with nothing else in the heading. `aria-controls` is optional. Closed content is really hidden with `hidden`, not only squeezed to zero height, or keyboard focus falls into it.
 
 ## Keyboard
 
@@ -22,11 +22,11 @@ Enter and Space toggle. Every header is in the tab order. No arrow keys needed.
 
 ## Find in page
 
-`hidden="until-found"` lets the browser's search open the section. Chrome, Edge and Firefox support it. Safari does not and simply keeps it hidden, so it is safe to add.
+People search a help page with the browser, not by opening twelve answers. A closed `<details>` is searched and opened by itself. In your own version, `hidden="until-found"` does the same. Chrome, Edge and Firefox support it. Safari does not and simply keeps it hidden, so it is safe to add. `visibility: hidden` and zero height are never found.
 
 ## Motion
 
-- Animate `grid-template-rows` from `0fr` to `1fr`, with `min-block-size: 0` and `overflow: hidden` on the child. `interpolate-size` is still Chromium only.
+- Animate `grid-template-rows` from `0fr` to `1fr`. Code: [recipes](../interface/recipes.md). `interpolate-size` is still Chromium only.
 - 150 to 250 ms, and pressing again halfway reverses from where it is. CSS transitions do this. Keyframe animations restart.
 - Rotate the chevron by its meaning, and mirror a sideways one in right-to-left.
 

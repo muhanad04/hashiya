@@ -48,6 +48,12 @@ The title names the act and the object: "Delete invoice 1042?". The buttons repe
 
 Enter in 150 to 250 ms with ease-out, leave faster. With reduced motion, fade or do nothing.
 
+## Drawer
+
+- On a phone it covers most of the page, so it is modal there: open it with `showModal()`. Left open beside the page on a wide screen, it is an ordinary column, not an overlay. A drawer that covers the page while Tab goes on behind it is the usual fault.
+- It slides from a logical side, and `translate` has no logical form. Set the sign once: `--from: 100%` and `:dir(rtl) { --from: -100% }`. A drawer placed with `inset-inline-end` and moved with a fixed `translate: 100%` crosses the whole page in Arabic.
+- Swipe to close follows the finger and has a button beside it.
+
 ## Edge cases
 
 - The request fails: stay open, keep the input, show the reason inside.

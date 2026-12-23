@@ -21,6 +21,34 @@ Private data, content from outside, and a way to send things out. With all three
 
 > **Must.** [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 
+### What it may do is written in code, not in the prompt
+
+"Only refund damaged goods" in a prompt is a wish. The tool itself checks the order, the owner, the amount and the reason, and it knows which facts came from your database and which are only the sender's claim.
+
+- A claim that costs money ("it arrived broken") needs evidence, or a person who says yes.
+- Set limits per item, per person **and** for the whole day. One trick that works will be tried a thousand times.
+- Give a switch that turns the acting off and leaves the reading on.
+
+> **Must** for money, access, deletion and anything sent to a person.
+> **Check:** ask politely for a refund on an order that arrived fine. Then ask fifty times from fifty addresses.
+
+### Record each act before going on
+
+The model can fail **after** the refund went through. Save every tool call and its result as it happens, so that the next attempt knows what was done and tells the person, instead of starting again or handing over an empty story.
+
+> **Must.** The same rules as other [jobs](jobs.md).
+> **Check:** make the model call fail straight after a tool succeeded, then run it again.
+
+### Messages come as conversations, twice, and from robots
+
+- Give it the earlier messages. "10482" makes sense only after "what is your order number?".
+- The same message arrives twice. Remember its ID and answer once.
+- Do not answer automatic mail: any `Auto-Submitted` value other than `no`, an empty return path, mailing lists. Mark your own replies `Auto-Submitted: auto-replied`, or two robots talk all night.
+- Say that something was attached, even when it cannot be read.
+- Say that a program is answering, and how to reach a person.
+
+> **Must.** [RFC 3834, sections 2 and 3.1.7](https://www.rfc-editor.org/rfc/rfc3834)
+
 ### Tools are an interface for a reader who has only the description
 
 A few that match real tasks, clear names, `user_id` rather than `user`, short results, and errors that say how to call it correctly. Enforce permission in the tool, not in the prompt.

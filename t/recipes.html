@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>recipes</title>
+<style>
+.card{opacity:0;translate:0 8px;transition:opacity .15s,translate .15s,display .15s allow-discrete,overlay .15s allow-discrete}
+.card:popover-open{opacity:1;translate:0 0;transition-duration:.2s}
+@starting-style{.card:popover-open{opacity:0;translate:0 8px}}
+.menu{position-area:block-end span-inline-end;position-try-fallbacks:flip-block,flip-inline;margin:4px 0}
+.row{view-transition-name:match-element;view-transition-class:row;width:120px;border:1px solid}
+::view-transition-group(.row){animation-duration:.25s}
+details::details-content{display:grid;grid-template-rows:0fr;overflow:clip;transition:grid-template-rows .2s,content-visibility .2s allow-discrete}
+details[open]::details-content{grid-template-rows:1fr}
+details>div{min-block-size:0}
+@media (prefers-reduced-motion:no-preference){.bar{transform-origin:0 50%;animation:grow linear both;animation-timeline:scroll()}}
+@keyframes grow{from{scale:0 1}}
+.bar{position:fixed;inset:0 0 auto;height:5px;background:red}
+body{min-height:3000px;margin:100px}
+</style>
+<div class=bar></div>
+<button commandfor=cancel command=show-modal id=o>Cancel booking</button>
+<dialog id=cancel closedby=any aria-labelledby=ct><form method=dialog><h2 id=ct>Cancel?</h2><button value=keep autofocus id=keep>Keep</button><button value=cancel>Cancel booking</button></form></dialog>
+<button popovertarget=m id=mb>Menu</button><div popover id=m class="card menu">Menu content<br>two</div>
+<button id=edge popovertarget=m2 style="position:absolute;right:0;top:100px">Edge</button><div popover id=m2 class="card menu">Menu content wide here<br>two</div>
+<details id=d><summary>Q</summary><div><p>Answer text</p><p>more</p></div></details><p id=after>after</p>
+<div id=list><div class=row>a</div><div class=row>b</div><div class=row>c</div></div>
+<pre id=log></pre>
+<script type=module>
+const L=(...a)=>log.textContent+=a.join(' ')+'\n', w=t=>new Promise(r=>setTimeout(r,t)), R=e=>{const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round).join(',')}
+L(navigator.userAgent)
+o.click();await w(100);L('dialog open',cancel.open,document.activeElement.id);keep.click();await w(50);L('closed',!cancel.open,cancel.returnValue)
+mb.click();await w(300);L('btn',R(mb),'menu',R(m),getComputedStyle(m).opacity);mb.click();await w(60);L('leaving',getComputedStyle(m).display,getComputedStyle(m).opacity);await w(200);L('gone',getComputedStyle(m).display)
+edge.click();await w(300);L('edge',R(edge),'menu',R(m2),innerWidth);m2.hidePopover()
+const h=[];h.push(d.getBoundingClientRect().height);d.open=true;for(const t of [60,60,150]){await w(t);h.push(Math.round(d.getBoundingClientRect().height))}L('details',h.join(' '));d.open=false;await w(80);L('closing',d.getBoundingClientRect().height);await w(300);L('closed',d.getBoundingClientRect().height)
+const vt=document.startViewTransition(()=>list.prepend(list.lastElementChild));await vt.ready;L('vt',document.getAnimations().filter(a=>a.effect.pseudoElement).map(a=>a.effect.pseudoElement+a.effect.getTiming().duration).slice(0,8).join(' '))
+await vt.finished;L('temporal',typeof Temporal);if(window.Temporal){const zone='Asia/Muscat';const now=Temporal.Now.zonedDateTimeISO(zone);let next=now.toPlainDate().add({days:(4-now.dayOfWeek+7)%7}).toZonedDateTime({timeZone:zone,plainTime:'19:00'});L(next)}
+L('bar',getComputedStyle(document.querySelector('.bar')).scale);L('DONE')
+</script></html>

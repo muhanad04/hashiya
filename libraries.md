@@ -17,7 +17,9 @@ Problems that look small and are not. Use what the project already has. If it ha
 | Thousands of rows | `@tanstack/react-virtual` | Not for fifty |
 | Drag and drop | `@atlaskit/pragmatic-drag-and-drop`, `@dnd-kit/react` | You still add the keyboard way |
 | Springs, gestures, layout animation | `motion` | CSS first |
-| Long timelines | `gsap` | Free, under its own licence, not open source |
+| Long timelines, drawn lines, split text | `animejs` | MIT. `gsap` is as strong and free, under its own licence |
+| Large or broken uploads | `uppy`, `tus-js-client` | Read [upload](components/upload.md) first |
+| Calendar | `react-day-picker`, React Aria, `cally` as a web component | Read [date and time](components/date-and-time.md) first |
 | Icons | `lucide` | One family |
 | Charts | `@observablehq/plot`; `echarts` for dashboards; `uplot` for very many points; `d3` for a new kind | |
 | 3D | `three` | |
@@ -35,6 +37,7 @@ Problems that look small and are not. Use what the project already has. If it ha
 | Money | Integers plus currency, or `dinero.js`, `big.js` | |
 | Phone numbers | `libphonenumber-js`, `phonenumbers` in Python | |
 | CSV | `papaparse`; the `csv` module in Python | Never `split(',')` |
+| Excel files | `write-excel-file`; `openpyxl` in Python | Better than CSV for people |
 | Cleaning HTML | `dompurify`, `sanitize-html` | |
 | State machines | `xstate`, `@xstate/store` | |
 | Working together, offline | `yjs`, `idb` | |

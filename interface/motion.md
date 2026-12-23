@@ -35,18 +35,11 @@ Design systems disagree about exits. Carbon and Material accelerate, and many in
 
 > **Should.**
 
-### Name the properties
+### Name the properties, and prefer transform and opacity
 
-`transition: opacity 150ms, transform 150ms`. Never `transition: all`, which also animates sizes, colours and theme changes that nobody meant.
+`transition: all` also animates sizes, colours and theme changes that nobody meant. `transform` and `opacity` run without layout or paint, while `width`, `height`, `top` and `margin` recalculate layout on every frame. For size changes use the grid row technique in [recipes](recipes.md). Add `will-change` only after you have measured a problem.
 
-> **Must.**
-> **Check:** `rg "transition(-property)?:\s*all|transition-all"` finds nothing.
-
-### Animate transform and opacity
-
-They can run without layout or paint. Animating `width`, `height`, `top` or `margin` recalculates layout on every frame. For size changes use the grid row technique in [disclosure](../components/disclosure.md) or a layout animation library, and add `will-change` only after you have measured a problem.
-
-> **Should.** [web.dev: Animations guide](https://web.dev/articles/animations-guide)
+> **Must** for naming. **Should** for the rest. [web.dev: Animations guide](https://web.dev/articles/animations-guide)
 
 ### It can be interrupted
 
@@ -64,7 +57,7 @@ Write movement inside `@media (prefers-reduced-motion: no-preference)`, so that 
 
 ### Anything that keeps moving can be stopped
 
-Movement that starts by itself, lasts more than five seconds and sits beside other content needs a pause control. Nothing flashes more than three times in a second.
+Movement that starts by itself, lasts more than five seconds and sits beside other content needs a pause control. Count the whole of it: an opening sequence of seven seconds, or a pendulum that swings itself to rest in ninety, needs one too. Nothing flashes more than three times in a second.
 
 > **Must.** [WCAG 2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide), [2.3.1](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold)
 
@@ -82,4 +75,17 @@ Use the View Transitions API so that a thumbnail becomes the header it opens. It
 
 ### Which tool
 
-CSS transitions for state changes. The Web Animations API for control from script. [Motion](https://motion.dev/) for springs, gestures and layout animation in React or plain JavaScript. [GSAP](https://gsap.com/docs/v3/) for long timelines.
+CSS transitions for state changes. The Web Animations API for control from script. [Motion](https://motion.dev/) for springs, gestures and layout animation in React or plain JavaScript. [anime.js](https://animejs.com/documentation/) for a long timeline that can be paused, reversed and dragged, for drawing SVG lines, and for text by word or line. [GSAP](https://gsap.com/docs/v3/) does the same under its own licence.
+
+### A scene is directed, not sprinkled
+
+For an opening, a story or a drawing that builds itself:
+
+- Write the order in words first: what the eye follows, and what each beat explains. A beat that explains nothing goes.
+- One thing moves at a time, and the next begins before the last has quite stopped. Equal gaps and equal durations look mechanical, so let a short stroke take less time than a long one.
+- Build the **final** page in HTML and CSS, and let script hide and replay it. With scripts off, in print and under reduced motion people get the finished scene.
+- Put it all on one timeline, so that pause, replay and seeking work, and so that you can look at any moment: `timeline.seek(1800)`, then a screenshot.
+- Skip to the end at once when someone presses, types or scrolls past.
+
+> **Should.**
+> **Check:** screenshots at 0, 25, 50, 75 and 100%. Each looks composed, and nothing has moved the text around it.

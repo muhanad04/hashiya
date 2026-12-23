@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>File upload · Hashiya</title>
+<meta name="description" content="Choosing a file or photo, sending it, and knowing that it arrived.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="File upload · Hashiya">
+<meta property="og:description" content="Choosing a file or photo, sending it, and knowing that it arrived.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/date-and-time.html">Date, time and slot</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/upload.html" aria-current=page>File upload</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li><li><a href="../interface/recipes.html">Working code for new browser features</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/jobs.html">Background jobs and schedules</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>File upload</h1>
+<p>Choosing a file or photo, sending it, and knowing that it arrived.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="upload.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="upload.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><ul>
+<li>One file with other fields: send them together in one form.</li>
+<li>Many or very large files: upload each by itself, straight to storage with a signed address, and send the form with the resulting IDs. Use <a href="https://tus.io/">tus</a> or <code>uppy</code> when a broken connection must continue from where it stopped.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><p><code>&lt;input type=&quot;file&quot; accept=&quot;image/*&quot;&gt;</code> with a real label. A drop area is an addition to it, never a replacement. Leave out <code>capture</code> unless the camera is the only sensible source, because it hides the photo library.</p>
+</div></section><section class="part"><div><h2 id="before-sending"><a class="anchor" href="#before-sending">Before sending</a></h2><ul>
+<li><strong>Say the limits beside the field,</strong> and check size and type as soon as a file is chosen. A server or proxy that refuses a big file often just cuts the connection, so the page can only say &quot;connection lost&quot; and the person tries the same file again.</li>
+<li><strong>Make photos smaller first.</strong> A phone photo is 3 to 12 MB, and the page usually needs 300 KB. <code>createImageBitmap(file)</code>, draw at 2,000 px on the long side, <code>canvas.toBlob('image/jpeg', 0.85)</code>. This also removes the hidden data, which can hold the place where the photo was taken. Remove it on the server too.</li>
+<li><strong>HEIC</strong> from an iPhone opens only in Safari. If <code>createImageBitmap</code> fails, send the original and convert it on the server, or say which formats work.</li>
+<li>Show a preview with <code>URL.createObjectURL</code>, and revoke it when it is replaced.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="while-sending"><a class="anchor" href="#while-sending">While sending</a></h2><div class="scroll" tabindex="0" role="region" aria-label="While sending"><table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>What must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sending</td>
+<td>Real progress from <code>XMLHttpRequest.upload.onprogress</code>. <code>fetch</code> cannot report it</td>
+</tr>
+<tr>
+<td>Bytes sent, no answer yet</td>
+<td>&quot;Saving&quot;, with Stop still there</td>
+</tr>
+<tr>
+<td>Nothing moves for 20 to 30 seconds</td>
+<td>Stop waiting and say so. A total time limit is wrong here, since a slow phone may need minutes. Restart a timer on each progress event</td>
+</tr>
+<tr>
+<td>The person edits the form meanwhile</td>
+<td>Fields are read-only, or the edits survive the reset</td>
+</tr>
+<tr>
+<td>The person leaves</td>
+<td><code>beforeunload</code> warns, only while something is unsent</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="part"><div><h2 id="the-answer"><a class="anchor" href="#the-answer">The answer</a></h2><ul>
+<li>A repeat after a lost answer must not store the file twice. Send an <a href="../engineering/reliability.html">idempotency key</a> made when the file was chosen.</li>
+<li>Success is the ID in the body, not any 2xx. An expired session often redirects to a sign-in page that answers 200.</li>
+<li>Show the server's own reason for a 400, 413 or 422 beside the field it is about. &quot;Try again&quot; is right only when trying again can work.</li>
+<li>After a failure, the file and the text stay. A file input cannot be filled from script, so do not clear it or draw it again.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="on-the-server"><a class="anchor" href="#on-the-server">On the server</a></h2><p>Limit the size while reading. Decide the type from the bytes. Give it a new name, and serve it from another domain or as a download. See <a href="../engineering/security.html">security</a>.</p>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html">OWASP: File upload</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file">MDN: input type=file</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap">MDN: createImageBitmap</a>. The waiting time and the picture size are starting values.</p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>A 25 MB photo is made smaller, or refused with its size and the limit before anything is sent.</li>
+<li>With the server silent, the page stops waiting by itself and the form is usable again.</li>
+<li>With the answer dropped and the form sent again, one file exists.</li>
+<li>The stored photo has no GPS data.</li>
+<li>It works with the keyboard, with the camera and by dropping a file.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/menu.html">Menu</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 259 rules in 44 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

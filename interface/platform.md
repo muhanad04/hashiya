@@ -4,7 +4,7 @@ Checked on 23 December 2026 against the web-features data behind Baseline. Model
 
 ### New, and in all major browsers
 
-Use them with a fallback if you support older versions.
+Use them with a fallback if you support older versions. Short working code for the ones agents avoid is in [recipes](recipes.md).
 
 | Feature | Since | Replaces |
 |---|---|---|
@@ -13,9 +13,12 @@ Use them with a fallback if you support older versions.
 | `<dialog closedby>` | Dec 2026 | Click-outside code |
 | `popover="hint"` | Dec 2026 | Tooltip stacking code |
 | View transitions between pages | Dec 2026 | Single-page apps built only for transitions |
+| `using` for cleaning up | Dec 2026 | `try` and `finally` around handles |
 | Scroll-driven animations | Oct 2026 | Scroll listeners for progress and reveal effects |
 | `overflow-anchor` | Sep 2026 | Scroll correction when content is added above |
 | `text-box` trimming | Aug 2026 | Magic padding to centre text |
+| `sibling-index()` | Aug 2026 | `--i` written by hand for stagger |
+| `Intl.Locale` week info | Jul 2026 | Tables of weekends and first days |
 | `field-sizing: content` | Jun 2026 | Auto-growing textarea scripts |
 | `contrast-color()` | Apr 2026 | Computing black or white text in script |
 | `@scope` | Mar 2026 | Some class-name isolation |

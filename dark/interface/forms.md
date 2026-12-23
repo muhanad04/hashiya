@@ -2,16 +2,9 @@
 
 From the first field to the confirmed result. For a single input, read [text field](../components/text-field.md).
 
-### Use a real form with a real submit
-
-`<form>` with a submit handler, so Enter works, password managers save, and the browser knows what is being sent.
-
-> **Must.**
-> **Check:** type in any field and press Enter.
-
 ### Let people submit, then explain
 
-Keep the submit button enabled. On submit, check everything, show each error beside its field, and move focus. With one or two errors, focus the first bad field. In a long form, focus a summary at the top whose items link to the fields.
+A real `<form>`, so that Enter works. Keep the submit button enabled. On submit, check everything, show each error beside its field, and move focus. With one or two errors, focus the first bad field. In a long form, focus a summary at the top whose items link to the fields.
 
 > **Should.** [GOV.UK: Error summary](https://design-system.service.gov.uk/components/error-summary/), [GOV.UK: Button](https://design-system.service.gov.uk/components/button/)
 > **Check:** submit it empty with the keyboard. You land on something that says what to fix.
@@ -63,6 +56,6 @@ Before a time limit runs out, warn, give at least 20 seconds, and let people ext
 
 ### After success, show what was made
 
-Go to the new thing, or say what was created with a link to it. Clear the form only then. Reloading must not submit again.
+Go to the new thing, or say what was created with a link to it. Clear the form only then, and never wipe what was typed while it was sending. Success is what the server says it made, not any 2xx: a session that ended may redirect to a sign-in page that answers 200. Reloading must not submit again.
 
 > **Should.**

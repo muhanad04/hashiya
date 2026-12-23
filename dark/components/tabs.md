@@ -20,7 +20,7 @@ A library primitive, or buttons plus the attributes below. There is no native el
 | Key | Effect |
 |---|---|
 | Tab | To the selected tab, then to the panel. Not through every tab |
-| Left, Right | Previous, next, wrapping. Swapped in right-to-left |
+| Left, Right | Previous, next, wrapping. Swapped in right-to-left: `const step = (key === 'ArrowRight') === !row.matches(':dir(rtl)') ? 1 : -1` |
 | Home, End | First, last |
 | Enter, Space | Select, when arrows do not |
 
@@ -28,7 +28,7 @@ Let arrows select straight away only if the panel appears without a wait. Otherw
 
 ## State
 
-- Put the selected tab in the URL, so that reload, share and Back work.
+- Put the selected tab, and the sort or filter beside it, in the URL, so that reload, share and Back work. `history.replaceState` is enough when Back should leave the page.
 - Keep what was typed and scrolled in the other panels. If a panel must unmount, store its state above it.
 
 ## Layout
@@ -38,7 +38,7 @@ Let arrows select straight away only if the panel appears without a wait. Otherw
 
 ## Motion
 
-Move the indicator with `transform` in 150 to 250 ms. Panels switch at once.
+Move the indicator with `transform` in 150 to 250 ms. Panels switch at once. Draw it as a border, not only as a background colour, which disappears in Windows high contrast.
 
 ## Accept when
 

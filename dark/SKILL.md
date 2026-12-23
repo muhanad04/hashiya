@@ -1,6 +1,6 @@
 ---
 name: hashiya
-description: Short, testable conventions for building or reviewing web interfaces and the software behind them. Use when writing, changing or reviewing a button, form, dialog, menu, select, combobox, table, tabs, toast or drag; layout, typography, colour, motion or visual direction; loading, empty and error states; Arabic, RTL or OMR formatting; and also APIs, database schema and migrations, retries and idempotency, async races, authentication and permissions, tests, slow code, deploys, simulations, or LLM features. Open only the files a task needs.
+description: Short, testable conventions for building or reviewing web interfaces and the software behind them. Use when writing, changing or reviewing a button, form, dialog, menu, select, combobox, table, tabs, toast, upload, date picker or drag; layout, typography, colour, motion or visual direction; loading, empty and error states; Arabic, RTL or OMR formatting; and also APIs, database schema and migrations, retries and idempotency, queues and scheduled jobs, async races, authentication and permissions, tests, slow code, deploys, simulations, or LLM features. Open only the files a task needs.
 ---
 
 # Hashiya
@@ -22,6 +22,10 @@ In the files, **Must** marks a defect if broken, **Should** a default you may le
 |---|---|
 | A list people filter, edit and delete from | [table](components/table.md), [states](interface/states.md), [forms](interface/forms.md), [dialog](components/dialog.md), [layout](interface/layout.md) |
 | A new page from nothing | [direction](interface/direction.md), [visual](interface/visual.md), [layout](interface/layout.md), [writing](interface/writing.md) |
+| Something people book or reserve | [date and time](components/date-and-time.md), [forms](interface/forms.md), [states](interface/states.md), [data](engineering/data.md) |
+| A list that several people change at once | [states](interface/states.md), [async](engineering/async.md), [input](interface/input.md), [arabic](interface/arabic.md) if texts mix |
+| Something that runs at night or in a queue | [jobs](engineering/jobs.md), [reliability](engineering/reliability.md), [data](engineering/data.md) |
+| A model that reads messages and acts | [agents](engineering/agents.md), [jobs](engineering/jobs.md), [security](engineering/security.md) |
 | An endpoint that takes orders or money | [api](engineering/api.md), [reliability](engineering/reliability.md), [data](engineering/data.md), [security](engineering/security.md) |
 | A review of a whole feature | [review](review.md) first, then only the files for parts it contains |
 | A bug in code you did not write | [change](engineering/change.md), and the file for the part that is broken |
@@ -39,6 +43,8 @@ In the files, **Must** marks a defect if broken, **Should** a default you may le
 | Tabs | [components/tabs.md](components/tabs.md) |
 | Accordion, expandable section, nav dropdown | [components/disclosure.md](components/disclosure.md) |
 | Data table, bulk selection | [components/table.md](components/table.md) |
+| Date, time, booking a slot | [components/date-and-time.md](components/date-and-time.md) |
+| File or photo upload | [components/upload.md](components/upload.md) |
 | Toast, status message | [components/toast.md](components/toast.md) |
 | Drag, reorder, slider, resize | [components/drag.md](components/drag.md) |
 
@@ -55,13 +61,15 @@ In the files, **Must** marks a defect if broken, **Should** a default you may le
 | Slow page, janky scroll, large bundle | [interface/rendering.md](interface/rendering.md) |
 | Labels, errors, headings | [interface/writing.md](interface/writing.md) |
 | "Can the browser do this now?" | [interface/platform.md](interface/platform.md) |
+| Code for dialogs, popovers, accordions, list movement, dates | [interface/recipes.md](interface/recipes.md) |
 
 | Working on | Open |
 |---|---|
 | Any edit to an existing codebase, a new dependency | [engineering/change.md](engineering/change.md) |
 | Structure, abstractions, choosing an architecture | [engineering/design.md](engineering/design.md) |
-| Races, cancellation, queues, locks | [engineering/async.md](engineering/async.md) |
+| Races, cancellation, locks | [engineering/async.md](engineering/async.md) |
 | Timeouts, retries, duplicates, webhooks | [engineering/reliability.md](engineering/reliability.md) |
+| Queues, workers, nightly runs, long copies | [engineering/jobs.md](engineering/jobs.md) |
 | Schema, migrations, transactions, money, time | [engineering/data.md](engineering/data.md) |
 | HTTP endpoints | [engineering/api.md](engineering/api.md) |
 | Accounts, permissions, untrusted input, secrets | [engineering/security.md](engineering/security.md) |
@@ -75,17 +83,19 @@ Weighing a decision: [laws.md](laws.md). Reading further: [resources.md](resourc
 
 ## If you open nothing else
 
-These are missed most often, by people and by models.
+Three strong agents did the same twelve jobs without this library. These are the mistakes that two or all three of them made, so look for them in your own work first.
 
-1. **Every request has five endings:** success, empty, failure, slow, and an answer that arrives after a newer one.
-2. **Pressing twice must not do it twice.** Guard in the interface and again on the server.
-3. **Typed text is never lost** to an error, a sign-out or Back.
-4. **Focus always goes somewhere sensible** after something opens, closes or is deleted.
-5. **Nothing jumps:** reserve space for images, loading labels, bold labels and scrollbars.
-6. **Name the properties you animate**, and make motion optional and interruptible.
-7. **Use the native element first:** `button`, `a`, `label`, `dialog`, `popover`, `details`, `input`.
-8. **Try the worst content:** none, one, five hundred, a 60-character word, Arabic.
-9. **Check permission on the server for the exact record.**
-10. **Rules that must hold live in the database**, not in an `if` before the insert.
-11. **Everything that waits has a time limit, and everything that repeats has a count limit.**
-12. **Reuse before writing**, and say what you did not check.
+1. **A bad day is not a bad job.** An outage or a revoked key must not use up the retries of everything in the queue. [jobs](engineering/jobs.md)
+2. **Between the effect and the note about it, the process can die.** Write "trying" with a key, act, then write the result.
+3. **What a model may do is checked in code,** with limits per person and per day, never on the sender's word. [agents](engineering/agents.md)
+4. **Waiting ends by itself.** A server that never answers must not leave a dead form. Success is the record it returns, not any 2xx.
+5. **Check size, type and limits before sending,** and make photos smaller. [upload](components/upload.md)
+6. **While something is being saved, people keep typing.** Do not wipe it, and do not lose it.
+7. **What covers the page holds the focus.** A drawer on a phone is a dialog.
+8. **Direction is more than `inline-start`.** Slides, arrow keys and sideways icons need a sign. [arabic](interface/arabic.md)
+9. **The view is in the address:** tab, sort, filter, search.
+10. **Movement that starts by itself has a Pause** if it lasts over five seconds.
+11. **Use the browser of today:** `Temporal`, `commandfor`, `closedby`, `popover="hint"`, `::details-content`, view transitions. [recipes](interface/recipes.md)
+12. **Your first visual idea is everybody's.** Write it down, put it aside, and begin with the facts a customer needs. [direction](interface/direction.md)
+
+And the old ones that still cause most damage in code by people: pressing twice does it twice, focus falls to nowhere, things jump, permission is checked only on the page, the database does not enforce the rule, nothing was tried with one, none and five hundred.
