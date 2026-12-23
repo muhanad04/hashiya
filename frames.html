@@ -1,0 +1,2 @@
+<!doctype html><title>frames</title><style>body{margin:0;display:flex;gap:20px;background:#888;align-items:flex-start}iframe{border:0;height:960px;background:#fff}</style>
+<script>const q=new URLSearchParams(location.search);for(const w of (q.get('w')||'390').split(','))for(const u of q.get('u').split(',')){const f=document.createElement('iframe');f.style.width=w+'px';f.src=u;f.onload=()=>{const y=+q.get('y')||0;setTimeout(()=>f.contentWindow.scrollTo(0,y),300)};document.body.append(f)}</script>
