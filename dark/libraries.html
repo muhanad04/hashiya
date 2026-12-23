@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Libraries before your own code · Hashiya</title>
+<meta name="description" content="Problems that look small and are not">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Libraries before your own code · Hashiya">
+<meta property="og:description" content="Problems that look small and are not">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="components/button.html">Button</a></li><li><a href="components/toggle.html">Checkbox, radio and switch</a></li><li><a href="components/table.html">Data table</a></li><li><a href="components/dialog.html">Dialog</a></li><li><a href="components/disclosure.html">Disclosure and accordion</a></li><li><a href="components/drag.html">Drag, slider and resize</a></li><li><a href="components/menu.html">Menu</a></li><li><a href="components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="components/select-and-combobox.html">Select and combobox</a></li><li><a href="components/tabs.html">Tabs</a></li><li><a href="components/text-field.html">Text field</a></li><li><a href="components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="interface/rendering.html">Browser speed</a></li><li><a href="interface/direction.html">Choosing a visual direction</a></li><li><a href="interface/forms.html">Forms</a></li><li><a href="interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="interface/writing.html">Interface words</a></li><li><a href="interface/layout.html">Layout and stability</a></li><li><a href="interface/motion.html">Motion</a></li><li><a href="interface/overlays.html">Overlays and layers</a></li><li><a href="interface/input.html">Pointer, touch and keyboard</a></li><li><a href="interface/states.html">States, loading and recovery</a></li><li><a href="interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="engineering/async.html">Async code and concurrency</a></li><li><a href="engineering/reliability.html">Calls that can fail</a></li><li><a href="engineering/change.html">Changing existing code</a></li><li><a href="engineering/design.html">Code and system design</a></li><li><a href="engineering/data.html">Databases and records</a></li><li><a href="engineering/api.html">HTTP interfaces</a></li><li><a href="engineering/performance.html">Making software faster</a></li><li><a href="engineering/agents.html">Model features and agent instructions</a></li><li><a href="engineering/security.html">Security and privacy</a></li><li><a href="engineering/operations.html">Shipping and running</a></li><li><a href="engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="review.html">Checking your work</a></li><li><a href="laws.html">Laws and heuristics, with their limits</a></li><li><a href="libraries.html" aria-current=page>Libraries before your own code</a></li><li><a href="resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="index.html#files">Across everything</a></p>
+<h1>Libraries before your own code</h1>
+<p>Problems that look small and are not. Use what the project already has. If it has nothing, start from this list. Every entry was checked on its registry on 23 December 2026 for a recent release and its licence. Check again before installing, and prefer the browser when <a href="interface/platform.md">it can do it now</a>.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="libraries.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="libraries.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="interface"><a class="anchor" href="#interface">Interface</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dialog, menu, select, tabs, tooltip in React</td>
+<td><code>@base-ui/react</code>, <code>radix-ui</code> or <code>react-aria-components</code></td>
+<td>Unstyled. React Aria is the strongest on touch, languages and right-to-left. One per project</td>
+</tr>
+<tr>
+<td>The same in Svelte, Vue</td>
+<td><code>bits-ui</code>, <code>reka-ui</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Styled React source you then own</td>
+<td><code>shadcn</code></td>
+<td>Updates do not arrive by themselves</td>
+</tr>
+<tr>
+<td>Combobox</td>
+<td><code>downshift</code>, or the primitives above</td>
+<td>Never by hand</td>
+</tr>
+<tr>
+<td>Command palette</td>
+<td><code>cmdk</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Positioning</td>
+<td>CSS anchor positioning, <code>@floating-ui/dom</code> for older browsers</td>
+<td>Position only, no keyboard or ARIA</td>
+</tr>
+<tr>
+<td>Toasts in React</td>
+<td><code>sonner</code></td>
+<td>Read <a href="components/toast.html">toast</a> first</td>
+</tr>
+<tr>
+<td>Data table logic</td>
+<td><code>@tanstack/react-table</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Thousands of rows</td>
+<td><code>@tanstack/react-virtual</code></td>
+<td>Not for fifty</td>
+</tr>
+<tr>
+<td>Drag and drop</td>
+<td><code>@atlaskit/pragmatic-drag-and-drop</code>, <code>@dnd-kit/react</code></td>
+<td>You still add the keyboard way</td>
+</tr>
+<tr>
+<td>Springs, gestures, layout animation</td>
+<td><code>motion</code></td>
+<td>CSS first</td>
+</tr>
+<tr>
+<td>Long timelines</td>
+<td><code>gsap</code></td>
+<td>Free, under its own licence, not open source</td>
+</tr>
+<tr>
+<td>Icons</td>
+<td><code>lucide</code></td>
+<td>One family</td>
+</tr>
+<tr>
+<td>Charts</td>
+<td><code>@observablehq/plot</code>; <code>echarts</code> for dashboards; <code>uplot</code> for very many points; <code>d3</code> for a new kind</td>
+<td></td>
+</tr>
+<tr>
+<td>3D</td>
+<td><code>three</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Rich text</td>
+<td><code>@tiptap/core</code>, <code>lexical</code></td>
+<td><code>contenteditable</code> by hand is a trap</td>
+</tr>
+<tr>
+<td>Code editor, highlighting</td>
+<td><code>codemirror</code>, <code>shiki</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="part"><div><h2 id="data-and-time"><a class="anchor" href="#data-and-time">Data and time</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server data in React</td>
+<td><code>@tanstack/react-query</code>, <code>swr</code></td>
+<td>Cache, retry, cancel, stale data</td>
+</tr>
+<tr>
+<td>Forms in React</td>
+<td><code>react-hook-form</code>, <code>@tanstack/react-form</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Validating input</td>
+<td><code>zod</code>, <code>valibot</code>, <code>ajv</code> for JSON Schema; <code>pydantic</code> in Python</td>
+<td></td>
+</tr>
+<tr>
+<td>Dates and zones</td>
+<td><code>Temporal</code>, with <code>temporal-polyfill</code>; <code>date-fns</code> for formatting helpers</td>
+<td></td>
+</tr>
+<tr>
+<td>Money</td>
+<td>Integers plus currency, or <code>dinero.js</code>, <code>big.js</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Phone numbers</td>
+<td><code>libphonenumber-js</code>, <code>phonenumbers</code> in Python</td>
+<td></td>
+</tr>
+<tr>
+<td>CSV</td>
+<td><code>papaparse</code>; the <code>csv</code> module in Python</td>
+<td>Never <code>split(',')</code></td>
+</tr>
+<tr>
+<td>Cleaning HTML</td>
+<td><code>dompurify</code>, <code>sanitize-html</code></td>
+<td></td>
+</tr>
+<tr>
+<td>State machines</td>
+<td><code>xstate</code>, <code>@xstate/store</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Working together, offline</td>
+<td><code>yjs</code>, <code>idb</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="part"><div><h2 id="servers-and-jobs"><a class="anchor" href="#servers-and-jobs">Servers and jobs</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retries</td>
+<td><code>p-retry</code>; <code>tenacity</code> in Python</td>
+<td>Read <a href="engineering/reliability.html">reliability</a></td>
+</tr>
+<tr>
+<td>Limits on parallel work</td>
+<td><code>p-limit</code>, <code>p-queue</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Job queue</td>
+<td><code>pg-boss</code> on PostgreSQL, <code>bullmq</code> on Redis</td>
+<td></td>
+</tr>
+<tr>
+<td>SQL from TypeScript</td>
+<td><code>drizzle-orm</code>, <code>kysely</code>, <code>prisma</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Migrations in Python</td>
+<td><code>alembic</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Sign-in</td>
+<td><code>better-auth</code>, or the framework's own</td>
+<td></td>
+</tr>
+<tr>
+<td>Passkeys, tokens</td>
+<td><code>@simplewebauthn/server</code>, <code>jose</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Security headers</td>
+<td><code>helmet</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>pino</code>; <code>structlog</code> in Python</td>
+<td></td>
+</tr>
+<tr>
+<td>Images</td>
+<td><code>sharp</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="part"><div><h2 id="checking"><a class="anchor" href="#checking">Checking</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser tests</td>
+<td><code>@playwright/test</code></td>
+</tr>
+<tr>
+<td>Accessibility scan</td>
+<td><code>@axe-core/playwright</code></td>
+</tr>
+<tr>
+<td>Unit tests</td>
+<td><code>vitest</code>, <code>pytest</code></td>
+</tr>
+<tr>
+<td>Generated cases</td>
+<td><code>fast-check</code>, <code>hypothesis</code></td>
+</tr>
+<tr>
+<td>Fake network</td>
+<td><code>msw</code></td>
+</tr>
+<tr>
+<td>Real database in tests</td>
+<td><code>testcontainers</code></td>
+</tr>
+<tr>
+<td>Known problems in packages</td>
+<td>OSV-Scanner</td>
+</tr>
+<tr>
+<td>Leaked secrets</td>
+<td>Gitleaks</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Avoid for new work:</strong> <code>moment</code> (in maintenance mode), <code>@base-ui-components/react</code> (renamed to <code>@base-ui/react</code>), <code>bottleneck</code> (last release 2019), <code>request</code>, <code>node-sass</code>, <code>enzyme</code>.</p>
+</div></section>
+<p class="next">Next: <a href="resources.html">Where to read further</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

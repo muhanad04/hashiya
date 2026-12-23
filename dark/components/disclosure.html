@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Disclosure and accordion · Hashiya</title>
+<meta name="description" content="A heading or button that shows and hides a section.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Disclosure and accordion · Hashiya">
+<meta property="og:description" content="A heading or button that shows and hides a section.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html" aria-current=page>Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>Disclosure and accordion</h1>
+<p>A heading or button that shows and hides a section.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="disclosure.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="disclosure.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><ul>
+<li>For content that most people skip. If most people open it, show it.</li>
+<li>Never hide an error, a price or a required field in a closed section.</li>
+<li>Navigation dropdowns are disclosures that contain links.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><p><code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>. Giving several <code>&lt;details&gt;</code> the same <code>name</code> keeps one open at a time (all major browsers since September 2024). Allow several open unless space forces you, because people compare.</p>
+</div></section><section class="part"><div><h2 id="semantics"><a class="anchor" href="#semantics">Semantics</a></h2><p>If you build it: a <code>&lt;button aria-expanded&gt;</code> inside the right heading level, with nothing else in the heading. <code>aria-controls</code> is optional. Closed content is really hidden with <code>hidden</code>, not only squeezed to zero height, or keyboard focus falls into it.</p>
+</div></section><section class="part"><div><h2 id="keyboard"><a class="anchor" href="#keyboard">Keyboard</a></h2><p>Enter and Space toggle. Every header is in the tab order. No arrow keys needed.</p>
+</div></section><section class="part"><div><h2 id="find-in-page"><a class="anchor" href="#find-in-page">Find in page</a></h2><p><code>hidden=&quot;until-found&quot;</code> lets the browser's search open the section. Chrome, Edge and Firefox support it. Safari does not and simply keeps it hidden, so it is safe to add.</p>
+</div></section><section class="part"><div><h2 id="motion"><a class="anchor" href="#motion">Motion</a></h2><ul>
+<li>Animate <code>grid-template-rows</code> from <code>0fr</code> to <code>1fr</code>, with <code>min-block-size: 0</code> and <code>overflow: hidden</code> on the child. <code>interpolate-size</code> is still Chromium only.</li>
+<li>150 to 250 ms, and pressing again halfway reverses from where it is. CSS transitions do this. Keyframe animations restart.</li>
+<li>Rotate the chevron by its meaning, and mirror a sideways one in right-to-left.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="edge-cases"><a class="anchor" href="#edge-cases">Edge cases</a></h2><ul>
+<li>Opening one section while another above it closes moves the clicked header off screen. Keep the header still.</li>
+<li>Content that loads on opening keeps its box from jumping twice.</li>
+<li>Printing: open everything.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details">MDN: details</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">APG: Disclosure</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/accordion/">APG: Accordion</a></p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>Tab never lands inside a closed section.</li>
+<li>Rapid presses leave it in the right state with no jump.</li>
+<li>The clicked header stays under the pointer.</li>
+<li>A link to an anchor inside a closed section opens it.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/drag.html">Drag, slider and resize</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

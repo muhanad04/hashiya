@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Code and system design · Hashiya</title>
+<meta name="description" content="Principles with their limits, and patterns with their price">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Code and system design · Hashiya">
+<meta property="og:description" content="Principles with their limits, and patterns with their price">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html" aria-current=page>Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Code and system design</h1>
+<p>Principles with their limits, and patterns with their price. For named laws, read <a href="../laws.md">laws</a>.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="design.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="design.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="prefer-the-simplest-thing-that-meets-todays-need"><a class="anchor" href="#prefer-the-simplest-thing-that-meets-todays-need">Prefer the simplest thing that meets today's need</a></h2><p>Solve the case in front of you. Leave room by keeping parts separate, not by adding options, layers or plug-ins for a future nobody has asked for.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> KISS and YAGNI. They do not excuse skipping validation, backups or access checks, which are needed today.</p><p class="check"><strong>Check:</strong> delete each abstraction in your head. If nothing gets worse, delete it in the code.</p>
+</aside>
+</section><section class="part"><div><h2 id="remove-repeated-knowledge-not-repeated-lines"><a class="anchor" href="#remove-repeated-knowledge-not-repeated-lines">Remove repeated knowledge, not repeated lines</a></h2><p>If two places must always change together, make them one. If they only look alike, leave them. When shared code collects flags for each caller, put it back into the callers and start again.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Three uses is a common point to look for the shared part. <a href="https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction">The wrong abstraction</a></p>
+</aside>
+</section><section class="part"><div><h2 id="each-fact-has-one-home"><a class="anchor" href="#each-fact-has-one-home">Each fact has one home</a></h2><p>Store a thing once and derive the rest: totals, counts, &quot;is late&quot;. A copy kept for speed has a named owner and a way to rebuild it.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> for each piece of state ask which other piece could disagree with it.</p>
+</aside>
+</section><section class="part"><div><h2 id="make-wrong-states-impossible"><a class="anchor" href="#make-wrong-states-impossible">Make wrong states impossible</a></h2><p>Parse input at the edge into precise types, then trust it inside. Use a tagged union instead of five optional fields, and separate types for things that must not be mixed, such as <code>UserId</code> and <code>OrderId</code>, or rials and baisa.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">Parse, don't validate</a></p>
+</aside>
+</section><section class="part"><div><h2 id="fail-early-and-loudly-inside-gently-at-the-edge"><a class="anchor" href="#fail-early-and-loudly-inside-gently-at-the-edge">Fail early and loudly inside, gently at the edge</a></h2><p>Check configuration at start-up. Throw on broken assumptions in your own code. At the boundary with people, turn that into a clear message and keep the rest working. Do not catch what you cannot handle.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> remove one environment variable. The program refuses to start and names it.</p>
+</aside>
+</section><section class="part"><div><h2 id="keep-decisions-apart-from-input-and-output"><a class="anchor" href="#keep-decisions-apart-from-input-and-output">Keep decisions apart from input and output</a></h2><p>Put rules in plain functions that take values and return values. Let a thin outer layer talk to the database, the clock and the network, and pass those in. Most of what dependency injection and hexagonal architecture promise comes from this alone.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Skip it for scripts and simple create-read-update screens, where it adds files and no safety.</p>
+</aside>
+</section><section class="part"><div><h2 id="keep-what-changes-together-close-together"><a class="anchor" href="#keep-what-changes-together-close-together">Keep what changes together close together</a></h2><p>Group by feature rather than by kind of file. A reader should understand a behaviour without opening six files.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Follow the project's existing layout first.</p>
+</aside>
+</section><section class="part"><div><h2 id="start-with-one-deployable"><a class="anchor" href="#start-with-one-deployable">Start with one deployable</a></h2><p>A single application with clear internal modules and one database serves most products for years. Split out a service when a part needs its own scaling, release rhythm, language or team, and can own its data.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://martinfowler.com/bliki/MonolithFirst.html">Monolith first</a>, offered by its author as tentative advice.</p>
+</aside>
+</section><section class="part"><div><h2 id="patterns-and-their-price"><a class="anchor" href="#patterns-and-their-price">Patterns and their price</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Reach for</th>
+<th>When</th>
+<th>Not when</th>
+<th>It costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cache</td>
+<td>The same slow read repeats and slightly old is fine</td>
+<td>You cannot say when it becomes wrong</td>
+<td>Stale data, a second truth</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>Work can happen after the reply</td>
+<td>The person needs the result now</td>
+<td>Duplicates, order, a dead-letter process</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>Several parts react and the sender should not know them</td>
+<td>One caller, one receiver</td>
+<td>Hard to follow, eventual consistency</td>
+</tr>
+<tr>
+<td>Read replica</td>
+<td>Reads dominate</td>
+<td>People must see their own write at once</td>
+<td>Lag</td>
+</tr>
+<tr>
+<td>Sharding</td>
+<td>One machine truly cannot hold the writes</td>
+<td>An index or a bigger machine would do</td>
+<td>Joins, transactions, moving data</td>
+</tr>
+<tr>
+<td>Serverless</td>
+<td>Uneven traffic, short jobs</td>
+<td>Long work, steady load, open connections</td>
+<td>Cold starts, limits, lock-in</td>
+</tr>
+<tr>
+<td>Microservices</td>
+<td>Several teams blocked by each other</td>
+<td>One team</td>
+<td>Network failures, tracing, versioning</td>
+</tr>
+<tr>
+<td>Event sourcing</td>
+<td>History is the product, as in a ledger</td>
+<td>You only want an audit trail</td>
+<td>Replays, schema history</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>More than about five states, or timers</td>
+<td>Two booleans that cannot conflict</td>
+<td>A library and some ceremony</td>
+</tr>
+</tbody>
+</table></div>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Longer treatments: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/">Azure: Cloud design patterns</a></p>
+</aside>
+</section><section class="part"><div><h2 id="write-down-decisions-that-are-hard-to-reverse"><a class="anchor" href="#write-down-decisions-that-are-hard-to-reverse">Write down decisions that are hard to reverse</a></h2><p>Half a page: the situation, the choice, what was rejected, what follows. Database, framework, tenancy, identity and public interface deserve it. Button colour does not.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://adr.github.io/">Architecture decision records</a></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/data.html">Databases and records</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

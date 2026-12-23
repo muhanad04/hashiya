@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Motion · Hashiya</title>
+<meta name="description" content="When to move, for how long, and how not to get in the way.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Motion · Hashiya">
+<meta property="og:description" content="When to move, for how long, and how not to get in the way.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html" aria-current=page>Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Motion</h1>
+<p>When to move, for how long, and how not to get in the way.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="motion.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="motion.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="give-each-movement-a-job"><a class="anchor" href="#give-each-movement-a-job">Give each movement a job</a></h2><p>It shows where something came from or went, that a press was received, or that two things are connected. If you cannot name the job, remove it. The more often an action happens, the less it should animate. Keyboard actions repeated all day should not.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://emilkowal.ski/ui/7-practical-animation-tips">Emil Kowalski: 7 tips</a></p>
+</aside>
+</section><section class="part"><div><h2 id="start-from-these-times"><a class="anchor" href="#start-from-these-times">Start from these times</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Movement</th>
+<th>Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press, toggle, colour change</td>
+<td>70 to 110 ms</td>
+</tr>
+<tr>
+<td>Tooltip, menu, small fade</td>
+<td>100 to 150 ms</td>
+</tr>
+<tr>
+<td>Accordion, dialog, toast</td>
+<td>150 to 250 ms</td>
+</tr>
+<tr>
+<td>Drawer, page or large layout change</td>
+<td>250 to 400 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leaving is about a third faster than arriving. Larger distance takes a little longer. Above 300 ms, ask why.</p>
+</div><aside class="gloss">
+<p><strong class="tune">Tune.</strong> These follow <a href="https://carbondesignsystem.com/elements/motion/overview/">Carbon's motion tokens</a> (70, 110, 150, 240, 400). Material's run from 50 to 1000. No standard sets them.</p>
+</aside>
+</section><section class="part"><div><h2 id="choose-easing-by-what-the-thing-is-doing"><a class="anchor" href="#choose-easing-by-what-the-thing-is-doing">Choose easing by what the thing is doing</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Curve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrives, or answers a press</td>
+<td><code>cubic-bezier(0, 0, 0.38, 0.9)</code>, fast then slow</td>
+</tr>
+<tr>
+<td>Moves and stays on screen</td>
+<td><code>cubic-bezier(0.2, 0, 0.38, 0.9)</code></td>
+</tr>
+<tr>
+<td>Leaves for good</td>
+<td>Ease-out and short, or an accelerating curve</td>
+</tr>
+<tr>
+<td>Spins, or shows real progress</td>
+<td><code>linear</code></td>
+</tr>
+<tr>
+<td>Was dragged or thrown</td>
+<td>Spring, starting with the finger's speed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Design systems disagree about exits. Carbon and Material accelerate, and many interface engineers prefer ease-out because the first frame reacts sooner. Pick one and use it everywhere. Avoid ease-in on anything that answers a press.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="name-the-properties"><a class="anchor" href="#name-the-properties">Name the properties</a></h2><p><code>transition: opacity 150ms, transform 150ms</code>. Never <code>transition: all</code>, which also animates sizes, colours and theme changes that nobody meant.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> <code>rg &quot;transition(-property)?:\s*all|transition-all&quot;</code> finds nothing.</p>
+</aside>
+</section><section class="part"><div><h2 id="animate-transform-and-opacity"><a class="anchor" href="#animate-transform-and-opacity">Animate transform and opacity</a></h2><p>They can run without layout or paint. Animating <code>width</code>, <code>height</code>, <code>top</code> or <code>margin</code> recalculates layout on every frame. For size changes use the grid row technique in <a href="../components/disclosure.html">disclosure</a> or a layout animation library, and add <code>will-change</code> only after you have measured a problem.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://web.dev/articles/animations-guide">web.dev: Animations guide</a></p>
+</aside>
+</section><section class="part"><div><h2 id="it-can-be-interrupted"><a class="anchor" href="#it-can-be-interrupted">It can be interrupted</a></h2><p>A second press during the movement continues from the current position, or reverses. CSS transitions and springs do this. Keyframes restart from the beginning. Input is never blocked until an animation ends.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> press the toggle six times fast. There are no jumps and the final state is right.</p>
+</aside>
+</section><section class="part"><div><h2 id="reduced-motion-keeps-the-meaning"><a class="anchor" href="#reduced-motion-keeps-the-meaning">Reduced motion keeps the meaning</a></h2><p>Write movement inside <code>@media (prefers-reduced-motion: no-preference)</code>, so that stillness is the default. Under reduced motion, replace slides, zooms and parallax with a short fade or an instant change. Keep feedback such as progress. Check it in JavaScript animations and in smooth scrolling too.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> The success criterion for this, <a href="https://www.w3.org/TR/WCAG22/#animation-from-interactions">WCAG 2.3.3</a>, is level AAA, but the harm is real: movement makes some people ill.</p><p class="check"><strong>Check:</strong> turn it on in DevTools and repeat the main task.</p>
+</aside>
+</section><section class="part"><div><h2 id="anything-that-keeps-moving-can-be-stopped"><a class="anchor" href="#anything-that-keeps-moving-can-be-stopped">Anything that keeps moving can be stopped</a></h2><p>Movement that starts by itself, lasts more than five seconds and sits beside other content needs a pause control. Nothing flashes more than three times in a second.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#pause-stop-hide">WCAG 2.2.2</a>, <a href="https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold">2.3.1</a></p>
+</aside>
+</section><section class="part"><div><h2 id="grow-from-where-it-was-opened"><a class="anchor" href="#grow-from-where-it-was-opened">Grow from where it was opened</a></h2><p>Set <code>transform-origin</code> to the trigger's side. Start from about 0.95 scale, not from zero. Stagger only a few items, 20 to 40 ms apart, and never make people wait for the last one.</p>
+</div><aside class="gloss">
+<p><strong class="tune">Tune.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="moving-between-views"><a class="anchor" href="#moving-between-views">Moving between views</a></h2><p>Use the View Transitions API so that a thumbnail becomes the header it opens. It works inside one page in all major browsers since October 2025, and between pages since December 2026. Without it the page simply changes, so it is safe to add.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API">MDN: View Transition API</a></p>
+</aside>
+</section><section class="part"><div><h2 id="which-tool"><a class="anchor" href="#which-tool">Which tool</a></h2><p>CSS transitions for state changes. The Web Animations API for control from script. <a href="https://motion.dev/">Motion</a> for springs, gestures and layout animation in React or plain JavaScript. <a href="https://gsap.com/docs/v3/">GSAP</a> for long timelines.</p>
+</div></section>
+<p class="next">Next: <a href="../interface/overlays.html">Overlays and layers</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

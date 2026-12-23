@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Pointer, touch and keyboard · Hashiya</title>
+<meta name="description" content="How the interface responds to hands, whichever tool they hold.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Pointer, touch and keyboard · Hashiya">
+<meta property="og:description" content="How the interface responds to hands, whichever tool they hold.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html" aria-current=page>Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Pointer, touch and keyboard</h1>
+<p>How the interface responds to hands, whichever tool they hold.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="input.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="input.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="everything-works-from-the-keyboard"><a class="anchor" href="#everything-works-from-the-keyboard">Everything works from the keyboard</a></h2><p>Tab reaches every control in reading order, and Enter or Space operates it. A composite such as a menu, tab row, toolbar or grid is <strong>one</strong> Tab stop with arrows inside. That is a roving <code>tabindex</code>: 0 on the current item, -1 on the others. Never use a positive <code>tabindex</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#keyboard">WCAG 2.1.1</a>, <a href="https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/">APG: Keyboard interface</a></p><p class="check"><strong>Check:</strong> put the mouse away and finish the main task.</p>
+</aside>
+</section><section class="part"><div><h2 id="focus-is-always-visible-and-always-somewhere"><a class="anchor" href="#focus-is-always-visible-and-always-somewhere">Focus is always visible, and always somewhere</a></h2><ul>
+<li>Style <code>:focus-visible</code> with an outline of at least 2 px and 3:1 contrast. Never remove an outline without a replacement.</li>
+<li>Sticky bars must not cover the focused element: set <code>scroll-padding</code>.</li>
+<li>When the focused element disappears, move focus to a sensible neighbour. If you do nothing, it falls to the top of the page.</li>
+<li>After a change of view in a single-page app, focus the new heading and update the title.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#focus-visible">WCAG 2.4.7</a>, <a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum">2.4.11</a></p><p class="check"><strong>Check:</strong> log <code>document.activeElement</code> after each close, delete and page change. It is never <code>BODY</code>.</p>
+</aside>
+</section><section class="part"><div><h2 id="targets-are-big-enough"><a class="anchor" href="#targets-are-big-enough">Targets are big enough</a></h2><p>24 by 24 CSS px at least, or spaced apart. Aim for 44 by 44 for touch. Extend a small icon's hit area with padding or a pseudo-element, and leave no dead gap between neighbours in a list.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for 24, <a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">WCAG 2.5.8</a>. <strong class="should">Should</strong> for 44, which is WCAG's AAA size and <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Apple's default control size</a>.</p>
+</aside>
+</section><section class="part"><div><h2 id="hover-adds-it-never-holds"><a class="anchor" href="#hover-adds-it-never-holds">Hover adds, it never holds</a></h2><p>Anything shown only on hover is missing on touch and keyboard. Show row actions on <code>:focus-within</code> as well, and always when <code>@media (hover: none)</code>. Wrap hover styles in <code>@media (hover: hover)</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="use-pointer-events"><a class="anchor" href="#use-pointer-events">Use Pointer Events</a></h2><p>One set of handlers for mouse, touch and pen. Use <code>event.pointerType</code> when behaviour must differ. Decide by the event, not by the device, because many laptops have both. For dragging, read <a href="../components/drag.html">drag</a>.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="text-can-be-selected-unless-it-is-a-control"><a class="anchor" href="#text-can-be-selected-unless-it-is-a-control">Text can be selected unless it is a control</a></h2><p><code>user-select: none</code> on buttons, tabs, handles, toolbars and canvases. Leave everything people may want to copy alone: paragraphs, errors, table values, IDs, measurements, code. Never put it on <code>body</code>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> copy an error message and an order number.</p>
+</aside>
+</section><section class="part"><div><h2 id="cursors-tell-the-truth"><a class="anchor" href="#cursors-tell-the-truth">Cursors tell the truth</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Cursor</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pointer</code></td>
+<td>Links. For buttons, follow the product and be consistent</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Text that can be edited or selected</td>
+</tr>
+<tr>
+<td><code>grab</code>, <code>grabbing</code></td>
+<td>Before and during a drag</td>
+</tr>
+<tr>
+<td><code>col-resize</code>, <code>ew-resize</code>, <code>ns-resize</code></td>
+<td>Splitters and edges</td>
+</tr>
+<tr>
+<td><code>crosshair</code></td>
+<td>Placing a point on a canvas</td>
+</tr>
+<tr>
+<td><code>not-allowed</code></td>
+<td>Only where someone is actually trying, such as a bad drop target</td>
+</tr>
+</tbody>
+</table></div>
+<p>During a drag, set the cursor on the whole page, or it flickers as the pointer crosses other elements.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="shortcuts-do-not-trap-people"><a class="anchor" href="#shortcuts-do-not-trap-people">Shortcuts do not trap people</a></h2><p>Shortcuts of a single letter fire only when their component has focus, or can be turned off. Skip shortcuts while someone types in a field and while <code>event.isComposing</code> is true. Do not take over the browser's own. Match on <code>event.key</code> for letters and <code>event.code</code> for positions, because layouts differ, and offer a list.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#character-key-shortcuts">WCAG 2.1.4</a></p>
+</aside>
+</section><section class="part"><div><h2 id="test-the-awkward-moments"><a class="anchor" href="#test-the-awkward-moments">Test the awkward moments</a></h2><p>Press twice, press during the animation, press and slide off, release outside the window, rotate the phone halfway, switch tabs halfway, get a slow answer, get two answers in the wrong order, lose the network.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for the main action.</p>
+</aside>
+</section>
+<p class="next">Next: <a href="../interface/states.html">States, loading and recovery</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

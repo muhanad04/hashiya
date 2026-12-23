@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Changing existing code · Hashiya</title>
+<meta name="description" content="How to work inside someone else&#x27;s project without leaving a mess">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Changing existing code · Hashiya">
+<meta property="og:description" content="How to work inside someone else&#x27;s project without leaving a mess">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html" aria-current=page>Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Changing existing code</h1>
+<p>How to work inside someone else's project without leaving a mess. Applies to every task that edits code.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="change.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="change.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="read-before-writing"><a class="anchor" href="#read-before-writing">Read before writing</a></h2><p>Find where the behaviour really starts: the route, the job, the button. Follow it to the data. Look at how the nearest similar feature is done, and at who else calls what you are about to change.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> you can name the entry point, one existing example and every caller.</p>
+</aside>
+</section><section class="part"><div><h2 id="use-what-is-already-there"><a class="anchor" href="#use-what-is-already-there">Use what is already there</a></h2><p>In this order: something in the project, the language or browser, a library already installed, a new library, your own code. Say which you picked if the choice is not obvious. Common needs are listed in <a href="../libraries.html">libraries</a>.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> search the project for the verb you are about to write (<code>format</code>, <code>debounce</code>, <code>retry</code>, <code>parse</code>) before adding one.</p>
+</aside>
+</section><section class="part"><div><h2 id="match-the-house-style"><a class="anchor" href="#match-the-house-style">Match the house style</a></h2><p>Names, file layout, error handling, test style and formatting follow the project, even where you would choose differently. A second way of doing one thing costs more than a slightly worse first way.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="one-purpose-per-change"><a class="anchor" href="#one-purpose-per-change">One purpose per change</a></h2><p>Keep refactoring, formatting and feature work apart. About 100 changed lines is comfortable to review and 1,000 is usually too many. Leave unrelated problems alone and mention them.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Google: Small CLs</a></p><p class="check"><strong>Check:</strong> read the final diff file by file. Every hunk serves the request.</p>
+</aside>
+</section><section class="part"><div><h2 id="find-out-why-before-removing"><a class="anchor" href="#find-out-why-before-removing">Find out why before removing</a></h2><p>Odd code often holds a fix for something you cannot see. Look at <code>git blame</code>, the linked issue and the tests. If nothing explains it, remove it in its own commit so that it is easy to bring back.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> Known as Chesterton's fence.</p>
+</aside>
+</section><section class="part"><div><h2 id="changing-something-others-depend-on"><a class="anchor" href="#changing-something-others-depend-on">Changing something others depend on</a></h2><p>Add the new form beside the old, move callers over, then remove the old one. Assume that someone relies on every visible detail: order, timing, error text, blank values.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for public interfaces. <a href="https://martinfowler.com/bliki/ParallelChange.html">Parallel change</a>, <a href="https://www.hyrumslaw.com/">Hyrum's law</a></p>
+</aside>
+</section><section class="part"><div><h2 id="before-adding-a-dependency"><a class="anchor" href="#before-adding-a-dependency">Before adding a dependency</a></h2><p>Released in the last year, a licence you can use, no open critical advisory, a sane number of its own dependencies, the exact right name, and small enough for where it runs. Pin it through the lockfile. Do not install a package only because a model or a web page named it: made-up names get registered by attackers.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software">OpenSSF: Evaluating open source</a></p>
+</aside>
+</section><section class="part"><div><h2 id="fix-causes"><a class="anchor" href="#fix-causes">Fix causes</a></h2><p>Reproduce the bug first, and make it a failing test when you can. If you have changed two things and it works, find out which one mattered. A retry, a longer timeout or an empty <code>catch</code> is not a fix.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> the test fails without your change and passes with it.</p>
+</aside>
+</section><section class="part"><div><h2 id="comments-say-why"><a class="anchor" href="#comments-say-why">Comments say why</a></h2><p>The code says what. Write down the reason, the constraint, the link to the bug. Delete comments that describe the edit you just made.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="finish-by-running-it"><a class="anchor" href="#finish-by-running-it">Finish by running it</a></h2><p>Build, lint, type check and tests pass, and you have used the change the way a person or caller would. Report what you ran, what you could not run, and what a revert would not undo, such as a migration or a sent email.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/design.html">Code and system design</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

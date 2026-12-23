@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hierarchy, type, colour and icons · Hashiya</title>
+<meta name="description" content="How a screen shows what matters first, and stays readable">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Hierarchy, type, colour and icons · Hashiya">
+<meta property="og:description" content="How a screen shows what matters first, and stays readable">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html" aria-current=page>Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Hierarchy, type, colour and icons</h1>
+<p>How a screen shows what matters first, and stays readable. To choose a look, read <a href="direction.md">direction</a>.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="visual.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="visual.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="name-the-one-thing-then-make-it-win"><a class="anchor" href="#name-the-one-thing-then-make-it-win">Name the one thing, then make it win</a></h2><p>Before styling, say which element should be seen first, second and third. Give the first a clear advantage in one or two ways, size, weight, colour or space, and quieten the rest. When everything is strong, nothing is.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p><p class="check"><strong>Check:</strong> blur the screenshot. The first thing you can still find is the right one.</p>
+</aside>
+</section><section class="part"><div><h2 id="set-type-as-a-small-system"><a class="anchor" href="#set-type-as-a-small-system">Set type as a small system</a></h2><ul>
+<li>Body 16 px or more on the web. Three to five sizes in total, with clear steps between them.</li>
+<li>Line height about 1.5 for body and 1.05 to 1.25 for large headings.</li>
+<li>Lines of 45 to 90 characters: <code>max-inline-size: 65ch</code>.</li>
+<li>Two weights are usually enough. Two families at most.</li>
+<li>Large headings may take slightly tighter tracking, small capitals slightly looser. Never track Arabic.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Line length: <a href="https://practicaltypography.com/line-length.html">Practical Typography</a>. WCAG's stricter reading limit is 80 characters.</p><p class="check"><strong>Check:</strong> list all font sizes in the CSS. More than seven means the system leaked.</p>
+</aside>
+</section><section class="part"><div><h2 id="text-survives-the-readers-settings"><a class="anchor" href="#text-survives-the-readers-settings">Text survives the reader's settings</a></h2><p>Sizes in <code>rem</code>, no fixed heights around text. Nothing is cut when line height is set to 1.5, letter spacing to 0.12 em, word spacing to 0.16 em and paragraph spacing to 2 em, or at 200% zoom.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#text-spacing">WCAG 1.4.12</a>, <a href="https://www.w3.org/TR/WCAG22/#resize-text">1.4.4</a></p>
+</aside>
+</section><section class="part"><div><h2 id="break-lines-on-purpose"><a class="anchor" href="#break-lines-on-purpose">Break lines on purpose</a></h2><p><code>text-wrap: balance</code> on headings, <code>text-wrap: pretty</code> on paragraphs where supported. Keep a number and its unit together with a non-breaking space.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Balance is widely available. Pretty is not in Firefox yet and degrades safely.</p>
+</aside>
+</section><section class="part"><div><h2 id="give-colours-jobs"><a class="anchor" href="#give-colours-jobs">Give colours jobs</a></h2><p>Name colours by role, <code>--text-muted</code>, <code>--surface-raised</code>, <code>--danger-text</code>, and let themes change the values. A ramp with fixed jobs for each step avoids guessing.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale">Radix: Understanding the scale</a> is a clear model. Exchange format, if tools need one: <a href="https://www.designtokens.org/tr/2025.10/format/">Design Tokens 2025.10</a></p><p class="check"><strong>Check:</strong> no raw hex value inside a component.</p>
+</aside>
+</section><section class="part"><div><h2 id="measure-contrast-in-the-real-pairs"><a class="anchor" href="#measure-contrast-in-the-real-pairs">Measure contrast in the real pairs</a></h2><p>4.5:1 for text. 3:1 for large text (24 px, or about 18.7 px bold), and 3:1 for icons, input borders, focus rings and chart marks. Placeholder and &quot;muted&quot; text count as text.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 1.4.3</a>, <a href="https://www.w3.org/TR/WCAG22/#non-text-contrast">1.4.11</a></p><p class="check"><strong>Check:</strong> test each theme, each state, and text over images.</p>
+</aside>
+</section><section class="part"><div><h2 id="never-let-colour-speak-alone"><a class="anchor" href="#never-let-colour-speak-alone">Never let colour speak alone</a></h2><p>Add a word, an icon or a shape to red and green.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#use-of-color">WCAG 1.4.1</a></p><p class="check"><strong>Check:</strong> view it in greyscale.</p>
+</aside>
+</section><section class="part"><div><h2 id="build-the-dark-theme-do-not-invert"><a class="anchor" href="#build-the-dark-theme-do-not-invert">Build the dark theme, do not invert</a></h2><p>Raise surfaces by making them lighter, not by shadow. Reduce saturation of large areas. Set <code>color-scheme</code> so that form controls and scrollbars follow. Respect the system choice and remember an override.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <code>light-dark()</code> is widely available.</p><p class="check"><strong>Check:</strong> load the page in dark. There is no white flash.</p>
+</aside>
+</section><section class="part"><div><h2 id="align-to-shared-edges-then-trust-the-eye"><a class="anchor" href="#align-to-shared-edges-then-trust-the-eye">Align to shared edges, then trust the eye</a></h2><p>Everything lines up with something. Then correct what maths gets wrong: a play triangle sits slightly toward its point, round shapes run slightly past square ones, and text in a button often needs a hair more space below or above. <code>text-box: trim-both cap alphabetic</code> removes the uneven font padding where supported.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p><p class="check"><strong>Check:</strong> zoom to 400% on icon and label pairs.</p>
+</aside>
+</section><section class="part"><div><h2 id="icons-come-from-one-family"><a class="anchor" href="#icons-come-from-one-family">Icons come from one family</a></h2><p>One stroke width, one corner style, one size grid. Draw at the size used, since a 24 px icon shrunk to 12 blurs. Give any icon that is not universally known a visible label. Close, search, menu and play can stand alone, with an accessible name.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://lucide.dev/">Lucide</a> is a safe default.</p>
+</aside>
+</section><section class="part"><div><h2 id="corners-and-shadows-follow-one-light"><a class="anchor" href="#corners-and-shadows-follow-one-light">Corners and shadows follow one light</a></h2><p>An inner radius equals the outer radius minus the gap. Shadows share one direction and grow with height. If a surface is separated by colour or space already, it needs neither border nor shadow.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../interface/writing.html">Interface words</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

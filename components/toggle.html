@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Checkbox, radio and switch · Hashiya</title>
+<meta name="description" content="Controls that hold a yes, a no, or one of a few.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Checkbox, radio and switch · Hashiya">
+<meta property="og:description" content="Controls that hold a yes, a no, or one of a few.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html" aria-current=page>Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Components</a></p>
+<h1>Checkbox, radio and switch</h1>
+<p>Controls that hold a yes, a no, or one of a few.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="toggle.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="toggle.md">Open the file</a></p>
+</header>
+<div class="with-accept"><div><section class="part"><div><h2 id="choose"><a class="anchor" href="#choose">Choose</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>The person is</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeing or picking, and will press Save</td>
+<td>Checkbox</td>
+</tr>
+<tr>
+<td>Turning something on right now</td>
+<td>Switch</td>
+</tr>
+<tr>
+<td>Picking exactly one of a few</td>
+<td>Radio group</td>
+</tr>
+</tbody>
+</table></div>
+<p>A switch in a form with a Submit button leaves people unsure whether it has already applied. Use a checkbox there.</p>
+</div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><p><code>&lt;input type=&quot;checkbox&quot;&gt;</code>, <code>&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;</code> and <code>&lt;input type=&quot;radio&quot;&gt;</code>. Restyle with <code>appearance: none</code>, or tint with <code>accent-color</code>. Do not rebuild them from <code>&lt;div&gt;</code>.</p>
+</div></section><section class="part"><div><h2 id="semantics"><a class="anchor" href="#semantics">Semantics</a></h2><ul>
+<li>A group sits in <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> that asks the question.</li>
+<li>The label states what is true when it is on: &quot;Email me about replies&quot;. Not &quot;Disable emails&quot;, which makes off mean on.</li>
+<li>The switch label does not change with its state.</li>
+<li>The half state of a &quot;select all&quot; box is set in script with <code>input.indeterminate = true</code>. There is no attribute for it.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="keyboard"><a class="anchor" href="#keyboard">Keyboard</a></h2><p>Space toggles a checkbox or switch. A radio group is one tab stop, and arrows move and select inside it.</p>
+</div></section><section class="part"><div><h2 id="pointer-and-touch"><a class="anchor" href="#pointer-and-touch">Pointer and touch</a></h2><p>The label is part of the target, with no dead gap between box and text. The row is at least 24 px tall, and 44 on touch.</p>
+</div></section><section class="part"><div><h2 id="switch-that-saves-at-once"><a class="anchor" href="#switch-that-saves-at-once">Switch that saves at once</a></h2><p>Move it immediately, send the change, and if it fails move it back and say why beside it. Quick double toggles must end in the state that is shown: send the latest value, not a &quot;flip&quot; command. See <a href="../interface/states.html">states</a>.</p>
+</div></section><section class="part"><div><h2 id="look"><a class="anchor" href="#look">Look</a></h2><ul>
+<li>State shows by shape or position as well as colour. The unchecked border has 3:1 contrast.</li>
+<li>In right-to-left the switch thumb moves the other way. Use <code>inset-inline-start</code> or <code>:dir(rtl)</code>.</li>
+<li>In forced-colours mode, backgrounds vanish. Give the box and mark borders or system colours.</li>
+</ul>
+</div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://www.nngroup.com/articles/toggle-switch-guidelines/">NN/g: Toggle switch guidelines</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/">APG: Switch</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">APG: Radio group</a> · <a href="https://www.w3.org/TR/WCAG22/#non-text-contrast">WCAG 1.4.11 Non-text contrast</a></p>
+</div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>
+<li>Clicking the text toggles the box.</li>
+<li>On and off are distinguishable in greyscale.</li>
+<li>A failed save returns the switch and explains.</li>
+<li>Toggling five times fast ends with screen and server agreeing.</li>
+</ul>
+</aside></div>
+<p class="next">Next: <a href="../components/table.html">Data table</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

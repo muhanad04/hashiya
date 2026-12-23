@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>What browsers can do now · Hashiya</title>
+<meta name="description" content="Checked on 23 December 2026 against the web-features data behind Baseline">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="What browsers can do now · Hashiya">
+<meta property="og:description" content="Checked on 23 December 2026 against the web-features data behind Baseline">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html" aria-current=page>What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>What browsers can do now</h1>
+<p>Checked on 23 December 2026 against the web-features data behind Baseline. Models often reach for a library, or avoid a feature, because their knowledge is older than the browser. &quot;Everywhere&quot; means the current Chrome, Edge, Firefox and Safari. &quot;Widely available&quot; means it has been so for 30 months.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="platform.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="platform.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="new-and-in-all-major-browsers"><a class="anchor" href="#new-and-in-all-major-browsers">New, and in all major browsers</a></h2><p>Use them with a fallback if you support older versions.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Since</th>
+<th>Replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSS anchor positioning</td>
+<td>Dec 2026</td>
+<td>Most uses of Floating UI</td>
+</tr>
+<tr>
+<td><code>Temporal</code></td>
+<td>Dec 2026</td>
+<td>Date libraries, for calculation and time zones</td>
+</tr>
+<tr>
+<td><code>&lt;dialog closedby&gt;</code></td>
+<td>Dec 2026</td>
+<td>Click-outside code</td>
+</tr>
+<tr>
+<td><code>popover=&quot;hint&quot;</code></td>
+<td>Dec 2026</td>
+<td>Tooltip stacking code</td>
+</tr>
+<tr>
+<td>View transitions between pages</td>
+<td>Dec 2026</td>
+<td>Single-page apps built only for transitions</td>
+</tr>
+<tr>
+<td>Scroll-driven animations</td>
+<td>Oct 2026</td>
+<td>Scroll listeners for progress and reveal effects</td>
+</tr>
+<tr>
+<td><code>overflow-anchor</code></td>
+<td>Sep 2026</td>
+<td>Scroll correction when content is added above</td>
+</tr>
+<tr>
+<td><code>text-box</code> trimming</td>
+<td>Aug 2026</td>
+<td>Magic padding to centre text</td>
+</tr>
+<tr>
+<td><code>field-sizing: content</code></td>
+<td>Jun 2026</td>
+<td>Auto-growing textarea scripts</td>
+</tr>
+<tr>
+<td><code>contrast-color()</code></td>
+<td>Apr 2026</td>
+<td>Computing black or white text in script</td>
+</tr>
+<tr>
+<td><code>@scope</code></td>
+<td>Mar 2026</td>
+<td>Some class-name isolation</td>
+</tr>
+<tr>
+<td><code>command</code> and <code>commandfor</code></td>
+<td>Dec 2025</td>
+<td>Small open and close handlers</td>
+</tr>
+<tr>
+<td>View transitions in one page</td>
+<td>Oct 2025</td>
+<td>FLIP code</td>
+</tr>
+<tr>
+<td><code>content-visibility</code></td>
+<td>Sep 2025</td>
+<td>Some list virtualisation</td>
+</tr>
+<tr>
+<td><code>popover</code></td>
+<td>Jan 2025</td>
+<td>Portals, z-index, outside-click code</td>
+</tr>
+<tr>
+<td><code>scrollbar-gutter</code></td>
+<td>Dec 2024</td>
+<td>Scrollbar compensation</td>
+</tr>
+<tr>
+<td><code>@starting-style</code>, <code>allow-discrete</code></td>
+<td>Aug 2024</td>
+<td>Mount and unmount animation wrappers</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="part"><div><h2 id="widely-available"><a class="anchor" href="#widely-available">Widely available</a></h2><p><code>&lt;dialog&gt;</code>, <code>inert</code>, container queries, <code>:has()</code>, CSS nesting, cascade layers, <code>subgrid</code>, <code>light-dark()</code>, <code>oklch()</code>, <code>text-wrap: balance</code>, <code>:focus-visible</code>, <code>:user-invalid</code>, <code>:dir()</code>, logical properties, <code>dvh</code>, <code>linear()</code> easing, <code>structuredClone</code>, <code>AbortSignal.any</code>, <code>Intl.Segmenter</code>, <code>Promise.withResolvers</code>, Set methods, <code>BroadcastChannel</code>, Web Locks, WebAuthn.</p>
+</div></section><section class="part"><div><h2 id="not-everywhere-yet"><a class="anchor" href="#not-everywhere-yet">Not everywhere yet</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Missing in</th>
+<th>Until then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customizable <code>&lt;select&gt;</code></td>
+<td>Firefox</td>
+<td>Native select</td>
+</tr>
+<tr>
+<td><code>interpolate-size</code></td>
+<td>Firefox, Safari</td>
+<td>Grid rows from <code>0fr</code> to <code>1fr</code></td>
+</tr>
+<tr>
+<td><code>text-wrap: pretty</code></td>
+<td>Firefox</td>
+<td>Nothing, it degrades</td>
+</tr>
+<tr>
+<td><code>scheduler.yield()</code></td>
+<td>Safari</td>
+<td><code>setTimeout(0)</code></td>
+</tr>
+<tr>
+<td><code>hidden=&quot;until-found&quot;</code></td>
+<td>Safari</td>
+<td>Stays hidden</td>
+</tr>
+<tr>
+<td><code>overscroll-behavior</code>, full</td>
+<td>Safari</td>
+<td>Test nested scrolling</td>
+</tr>
+<tr>
+<td><code>if()</code> in CSS</td>
+<td>Firefox</td>
+<td>Classes or custom properties</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="part"><div><h2 id="check-instead-of-remembering"><a class="anchor" href="#check-instead-of-remembering">Check instead of remembering</a></h2></div><aside class="gloss">
+<p><strong class="must">Must</strong> when a feature decides the design. Look it up on <a href="https://web-platform-dx.github.io/web-features-explorer/">web-platform-dx</a> or run <code>npx --yes -p web-features node -e &quot;import('web-features').then(m=&gt;console.log(m.features['anchor-positioning'].status))&quot;</code>. Use <code>@supports</code> for CSS and feature tests for script. Never detect browser names.</p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/async.html">Async code and concurrency</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

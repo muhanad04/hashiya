@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Databases and records · Hashiya</title>
+<meta name="description" content="Schema, transactions, queries, money and time">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Databases and records · Hashiya">
+<meta property="og:description" content="Schema, transactions, queries, money and time">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html" aria-current=page>Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Databases and records</h1>
+<p>Schema, transactions, queries, money and time. Details are PostgreSQL unless said.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="data.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="data.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="let-the-database-enforce-the-rules"><a class="anchor" href="#let-the-database-enforce-the-rules">Let the database enforce the rules</a></h2><p><code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> and foreign keys hold for every program, every script and every race. A check in code before an insert does not stop two simultaneous inserts.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">PostgreSQL: Constraints</a></p><p class="check"><strong>Check:</strong> insert the same thing twice at the same moment. One fails, and the user sees a clear message.</p>
+</aside>
+</section><section class="part"><div><h2 id="put-what-must-agree-in-one-transaction"><a class="anchor" href="#put-what-must-agree-in-one-transaction">Put what must agree in one transaction</a></h2><p>And keep it short. No network calls inside, since they hold locks while they wait. A rollback does not unsend an email.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> throw between the two writes. Neither remains.</p>
+</aside>
+</section><section class="part"><div><h2 id="know-what-your-isolation-level-allows"><a class="anchor" href="#know-what-your-isolation-level-allows">Know what your isolation level allows</a></h2><p>PostgreSQL starts at Read Committed: two reads in one transaction can differ, and read-then-write loses updates. Choose one:</p>
+<ul>
+<li>One statement that does both: <code>UPDATE … SET n = n - 1 WHERE id = $1 AND n &gt; 0</code></li>
+<li><code>SELECT … FOR UPDATE</code>, for a short edit of known rows</li>
+<li>A <code>version</code> column checked on save, when a person edits slowly</li>
+<li><code>SERIALIZABLE</code>, with a retry on error <code>40001</code></li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL: Transaction isolation</a></p>
+</aside>
+</section><section class="part"><div><h2 id="two-people-editing-one-record"><a class="anchor" href="#two-people-editing-one-record">Two people editing one record</a></h2><p>Send the version back with the save. If it has changed, say who changed it and offer both. The last save must not win silently.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> in business software.</p>
+</aside>
+</section><section class="part"><div><h2 id="change-the-schema-while-the-old-code-still-runs"><a class="anchor" href="#change-the-schema-while-the-old-code-still-runs">Change the schema while the old code still runs</a></h2><ol>
+<li>Add the new column, allowing null, and release code that writes both.</li>
+<li>Fill the old rows in batches.</li>
+<li>Read from the new column.</li>
+<li>Add the constraint as <code>NOT VALID</code>, then <code>VALIDATE CONSTRAINT</code>.</li>
+<li>Remove the old column in a later release.</li>
+</ol>
+<p>Most <code>ALTER TABLE</code> forms take an exclusive lock, so set <code>lock_timeout</code> and use <code>CREATE INDEX CONCURRENTLY</code> on busy tables. Renaming a column in one step breaks every running copy of the program.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> on live systems. <a href="https://www.postgresql.org/docs/current/sql-altertable.html">PostgreSQL: ALTER TABLE</a></p><p class="check"><strong>Check:</strong> run the previous release against the new schema.</p>
+</aside>
+</section><section class="part"><div><h2 id="index-for-the-questions-you-ask"><a class="anchor" href="#index-for-the-questions-you-ask">Index for the questions you ask</a></h2><p>Match the <code>WHERE</code> and then the <code>ORDER BY</code>. Column order matters. PostgreSQL does not index foreign keys by itself. Each index slows writes, so remove unused ones. Read the plan on real amounts of data.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://use-the-index-luke.com/">Use The Index, Luke</a>, <a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL: Using EXPLAIN</a>. <code>EXPLAIN ANALYZE</code> really runs the statement.</p>
+</aside>
+</section><section class="part"><div><h2 id="look-out-for-one-query-per-row"><a class="anchor" href="#look-out-for-one-query-per-row">Look out for one query per row</a></h2><p>A list of 50 orders that loads each customer separately makes 51 queries. Join, or load them together.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> log the queries for one page. The count does not grow with the rows.</p>
+</aside>
+</section><section class="part"><div><h2 id="page-by-position-in-the-order-not-by-number"><a class="anchor" href="#page-by-position-in-the-order-not-by-number">Page by position in the order, not by number</a></h2><p><code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 25</code>. <code>OFFSET</code> reads and throws away everything before it, and repeats or skips rows when data changes. Its price is that you cannot jump to page 40.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://use-the-index-luke.com/no-offset">No offset</a>. For small admin lists, <code>OFFSET</code> is fine.</p>
+</aside>
+</section><section class="part"><div><h2 id="money-is-whole-numbers-in-the-smallest-unit-or-exact-decimals"><a class="anchor" href="#money-is-whole-numbers-in-the-smallest-unit-or-exact-decimals">Money is whole numbers in the smallest unit, or exact decimals</a></h2><p>Never floating point. Store the currency beside the amount, and take the number of decimals from the currency: OMR, KWD and BHD have 3, USD 2, JPY 0. Decide where rounding happens, once, and make the lines add up to the total.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> 0.1 + 0.2, a 5% tax on 0.333 OMR, and three equal parts of 10.000.</p>
+</aside>
+</section><section class="part"><div><h2 id="time-is-a-moment-a-date-or-a-rule"><a class="anchor" href="#time-is-a-moment-a-date-or-a-rule">Time is a moment, a date or a rule</a></h2><ul>
+<li>Something that happened: <code>timestamptz</code>, in UTC, shown in the reader's zone.</li>
+<li>A birthday or an invoice date: <code>date</code>, with no zone. <code>new Date('2026-12-23')</code> is midnight UTC and shows the day before in the Americas.</li>
+<li>A future meeting: local time <strong>plus</strong> zone name, such as <code>Asia/Muscat</code>, because governments change the rules.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <code>Temporal</code> has a type for each.</p>
+</aside>
+</section><section class="part"><div><h2 id="delete-on-purpose"><a class="anchor" href="#delete-on-purpose">Delete on purpose</a></h2><p>A <code>deleted_at</code> column must then be filtered in every query, breaks unique constraints, and may not satisfy a request to erase someone's data. Use it when people need to restore. Otherwise delete, and keep an audit record.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Make uniqueness partial: <code>UNIQUE (email) WHERE deleted_at IS NULL</code>.</p>
+</aside>
+</section><section class="part"><div><h2 id="keep-an-audit-trail-where-people-are-accountable"><a class="anchor" href="#keep-an-audit-trail-where-people-are-accountable">Keep an audit trail where people are accountable</a></h2><p>Who, what, when, and the old and new values, written in the same transaction and never edited. Leave out passwords and secrets.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> for money, permissions and records other people rely on.</p>
+</aside>
+</section><section class="part"><div><h2 id="ids"><a class="anchor" href="#ids">IDs</a></h2><p>UUIDv7 sorts by creation time and keeps indexes compact, and it reveals that time. UUIDv4 reveals nothing. A number people read aloud, such as an invoice number, is a separate field with its own rules. An ID that is hard to guess is not access control.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://www.rfc-editor.org/rfc/rfc9562.html">RFC 9562</a></p>
+</aside>
+</section><section class="part"><div><h2 id="choosing-a-database"><a class="anchor" href="#choosing-a-database">Choosing a database</a></h2><p>SQLite is enough for one server with modest writes, desktop, mobile and tests. PostgreSQL when several servers write. Add another system only for a need these cannot meet.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://www.sqlite.org/whentouse.html">SQLite: When to use</a></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/api.html">HTTP interfaces</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

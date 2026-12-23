@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Overlays and layers · Hashiya</title>
+<meta name="description" content="Shared rules for dialogs, menus, popovers, tooltips and toasts">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Overlays and layers · Hashiya">
+<meta property="og:description" content="Shared rules for dialogs, menus, popovers, tooltips and toasts">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html" aria-current=page>Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html">Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Interface</a></p>
+<h1>Overlays and layers</h1>
+<p>Shared rules for dialogs, menus, popovers, tooltips and toasts. The files under <code>components/</code> cover each one.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="overlays.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="overlays.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="use-the-top-layer-not-a-bigger-z-index"><a class="anchor" href="#use-the-top-layer-not-a-bigger-z-index">Use the top layer, not a bigger z-index</a></h2><p><code>&lt;dialog&gt;</code> with <code>showModal()</code> and elements with the <code>popover</code> attribute are drawn above everything and are never clipped by a parent. That ends most z-index trouble. Inside the ordinary page, keep one short list of named layers:</p>
+<pre tabindex="0"><code class="language-css">:root { --z-sticky: 10; --z-dropdown: 20; --z-overlay: 30; --z-toast: 40; }
+</code></pre>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> Dialog is widely available, popover since January 2025.</p><p class="check"><strong>Check:</strong> <code>rg &quot;z-index:\s*\d{3,}&quot;</code> finds nothing.</p>
+</aside>
+</section><section class="part"><div><h2 id="know-what-traps-a-layer"><a class="anchor" href="#know-what-traps-a-layer">Know what traps a layer</a></h2><p><code>transform</code>, <code>filter</code>, <code>opacity</code> below 1, <code>will-change</code>, <code>isolation</code> and <code>contain</code> all create a stacking context, and a child cannot climb out of it. If an element refuses to come forward, look at its ancestors before raising its number. <code>overflow: hidden</code> on an ancestor clips anything positioned inside.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> know. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context">MDN: Stacking context</a></p>
+</aside>
+</section><section class="part"><div><h2 id="one-escape-closes-one-layer"><a class="anchor" href="#one-escape-closes-one-layer">One Escape closes one layer</a></h2><p>The innermost open layer closes and focus returns to what opened it. Native popovers and dialogs keep this order. If you handle the key yourself, keep a single stack and one listener. Do not add a listener for each component.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> open a menu inside a dialog and press Escape twice.</p>
+</aside>
+</section><section class="part"><div><h2 id="decide-who-owns-the-page"><a class="anchor" href="#decide-who-owns-the-page">Decide who owns the page</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Page behind</th>
+<th>Focus</th>
+<th>Click outside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modal dialog</td>
+<td>Inert, scroll locked</td>
+<td>Stays inside</td>
+<td>Closes if nothing would be lost</td>
+</tr>
+<tr>
+<td>Menu, popover</td>
+<td>Usable</td>
+<td>Moves in, may leave</td>
+<td>Closes</td>
+</tr>
+<tr>
+<td>Tooltip</td>
+<td>Usable</td>
+<td>Does not move</td>
+<td>Closes</td>
+</tr>
+<tr>
+<td>Toast</td>
+<td>Usable</td>
+<td>Does not move</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table></div>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="a-click-that-closes-should-only-close"><a class="anchor" href="#a-click-that-closes-should-only-close">A click that closes should only close</a></h2><p>Closing on <code>pointerdown</code> lets the matching <code>click</code> land on what was underneath. Either close on <code>click</code>, or stop that one click. Text selection that starts inside and ends outside must not close the layer.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> open a menu over a Delete button, and click where Delete is.</p>
+</aside>
+</section><section class="part"><div><h2 id="stay-inside-the-viewport"><a class="anchor" href="#stay-inside-the-viewport">Stay inside the viewport</a></h2><p>Flip to the other side, shift along the edge, then limit the height and scroll inside. Recalculate on scroll, on resize and when the content changes size. The on-screen keyboard counts as an edge.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> CSS anchor positioning with <code>position-try-fallbacks</code> does this in all major browsers since December 2026. Otherwise <a href="https://floating-ui.com/docs/getting-started">Floating UI</a>.</p>
+</aside>
+</section><section class="part"><div><h2 id="lock-scrolling-without-a-jump"><a class="anchor" href="#lock-scrolling-without-a-jump">Lock scrolling without a jump</a></h2><p>Lock only for modals. Keep the scrollbar's space with <code>scrollbar-gutter: stable</code>. Restore the exact position. With nested modals, unlock when the last one closes.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="leave-no-orphans"><a class="anchor" href="#leave-no-orphans">Leave no orphans</a></h2><p>When the opener is removed or the route changes, close its overlay. Navigating with Back closes a full-screen overlay on phones before it leaves the page.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section>
+<p class="next">Next: <a href="../interface/input.html">Pointer, touch and keyboard</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>

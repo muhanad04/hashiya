@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Model features and agent instructions · Hashiya</title>
+<meta name="description" content="Building with language models, and writing instructions for coding agents.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0A3A0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4B0F1D">
+<meta property="og:title" content="Model features and agent instructions · Hashiya">
+<meta property="og:description" content="Building with language models, and writing instructions for coding agents.">
+<meta property="og:image" content="https://muhanad04.github.io/hashiya/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#F0A3A0" d="M0 0h16v16H0z"/><path fill="#1C1315" d="M7 3h7v2H7zM7 7h7v2H7zM7 11h7v2H7z"/><path stroke="#B0122B" stroke-width="1.7" d="M1.6 6.4 5.4 2.6M1.6 10.4 5.4 6.6M1.6 14.4 5.4 10.6"/></svg><span>Hashiya</span></a>
+<nav aria-label="Site">
+<a href="../index.html#files">Files</a>
+<a href="https://github.com/muhanad04/hashiya">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<div class="shell">
+<nav class="files" aria-label="Files"><details open><summary>All files</summary><h2>Components</h2><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/toggle.html">Checkbox, radio and switch</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/disclosure.html">Disclosure and accordion</a></li><li><a href="../components/drag.html">Drag, slider and resize</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/popover-and-tooltip.html">Popover and tooltip</a></li><li><a href="../components/select-and-combobox.html">Select and combobox</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/toast.html">Toast and status message</a></li></ul><h2>Interface</h2><ul><li><a href="../interface/arabic.html">Arabic, right-to-left and mixed text</a></li><li><a href="../interface/rendering.html">Browser speed</a></li><li><a href="../interface/direction.html">Choosing a visual direction</a></li><li><a href="../interface/forms.html">Forms</a></li><li><a href="../interface/visual.html">Hierarchy, type, colour and icons</a></li><li><a href="../interface/writing.html">Interface words</a></li><li><a href="../interface/layout.html">Layout and stability</a></li><li><a href="../interface/motion.html">Motion</a></li><li><a href="../interface/overlays.html">Overlays and layers</a></li><li><a href="../interface/input.html">Pointer, touch and keyboard</a></li><li><a href="../interface/states.html">States, loading and recovery</a></li><li><a href="../interface/platform.html">What browsers can do now</a></li></ul><h2>Engineering</h2><ul><li><a href="../engineering/async.html">Async code and concurrency</a></li><li><a href="../engineering/reliability.html">Calls that can fail</a></li><li><a href="../engineering/change.html">Changing existing code</a></li><li><a href="../engineering/design.html">Code and system design</a></li><li><a href="../engineering/data.html">Databases and records</a></li><li><a href="../engineering/api.html">HTTP interfaces</a></li><li><a href="../engineering/performance.html">Making software faster</a></li><li><a href="../engineering/agents.html" aria-current=page>Model features and agent instructions</a></li><li><a href="../engineering/security.html">Security and privacy</a></li><li><a href="../engineering/operations.html">Shipping and running</a></li><li><a href="../engineering/simulation.html">Simulation, numbers and canvas</a></li><li><a href="../engineering/testing.html">Testing</a></li></ul><h2>Across everything</h2><ul><li><a href="../review.html">Checking your work</a></li><li><a href="../laws.html">Laws and heuristics, with their limits</a></li><li><a href="../libraries.html">Libraries before your own code</a></li><li><a href="../resources.html">Where to read further</a></li></ul></details></nav>
+<article>
+<header class="lead">
+<p class="crumb"><a href="../index.html#files">Engineering</a></p>
+<h1>Model features and agent instructions</h1>
+<p>Building with language models, and writing instructions for coding agents.</p>
+<p class="tools"><button type="button" class="copy" data-copy-from="agents.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="agents.md">Open the file</a></p>
+</header>
+<section class="part"><div><h2 id="start-with-one-call"><a class="anchor" href="#start-with-one-call">Start with one call</a></h2><p>Then a fixed sequence of steps in code. Let the model choose its own steps only when you cannot list them beforehand, and give it a limit on turns, time and money.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a></p>
+</aside>
+</section><section class="part"><div><h2 id="treat-model-output-as-input-from-a-stranger"><a class="anchor" href="#treat-model-output-as-input-from-a-stranger">Treat model output as input from a stranger</a></h2><p>Ask for a schema, validate it, and handle refusal, cut-off text and valid-looking nonsense. Never put it into SQL, a shell, HTML or a permission check without the usual protection.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM applications</a></p><p class="check"><strong>Check:</strong> feed your parser an empty reply, half a JSON object and an unknown enum value.</p>
+</aside>
+</section><section class="part"><div><h2 id="do-not-combine-three-things"><a class="anchor" href="#do-not-combine-three-things">Do not combine three things</a></h2><p>Private data, content from outside, and a way to send things out. With all three, a sentence in an email or web page can make the agent leak the data. Remove one, or have a person confirm the sending step. Filters that catch most attacks are not enough.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must.</strong> <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a></p>
+</aside>
+</section><section class="part"><div><h2 id="tools-are-an-interface-for-a-reader-who-has-only-the-description"><a class="anchor" href="#tools-are-an-interface-for-a-reader-who-has-only-the-description">Tools are an interface for a reader who has only the description</a></h2><p>A few that match real tasks, clear names, <code>user_id</code> rather than <code>user</code>, short results, and errors that say how to call it correctly. Enforce permission in the tool, not in the prompt.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing tools for agents</a>. Protocol: <a href="https://modelcontextprotocol.io/specification/latest">MCP</a></p>
+</aside>
+</section><section class="part"><div><h2 id="test-on-real-failures"><a class="anchor" href="#test-on-real-failures">Test on real failures</a></h2><p>Begin with 20 to 50 cases taken from things that went wrong. Judge the final state, not the path or the tone. Run each several times, since one pass proves little. Keep cases that should be refused.</p>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> before changing a prompt or model in production. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals</a></p>
+</aside>
+</section><section class="part"><div><h2 id="show-the-person-what-is-going-on"><a class="anchor" href="#show-the-person-what-is-going-on">Show the person what is going on</a></h2><p>Stream, allow Stop, keep what they typed, show sources, mark uncertainty, and ask before anything that cannot be undone. See <a href="../interface/states.html">states</a>.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong></p>
+</aside>
+</section><section class="part"><div><h2 id="instructions-for-coding-agents-only-what-they-cannot-see"><a class="anchor" href="#instructions-for-coding-agents-only-what-they-cannot-see">Instructions for coding agents: only what they cannot see</a></h2><p>Commands that are not obvious, conventions that differ from the usual, and things that must not be touched. Leave out the project overview and what the linter already enforces.</p>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> One study of <code>AGENTS.md</code> files found no general gain in success and over 20% more cost, with agents following unusual conventions well: <a href="https://arxiv.org/abs/2602.11988">arXiv 2602.11988</a></p>
+</aside>
+</section><section class="part"><div><h2 id="where-instructions-live"><a class="anchor" href="#where-instructions-live">Where instructions live</a></h2><ul>
+<li><code>AGENTS.md</code> at the root: read by Codex, Cursor, Copilot, Gemini CLI, and by Claude Code when there is no <code>CLAUDE.md</code>. The nearest file wins.</li>
+<li>A skill, <code>SKILL.md</code> with a name and a description: only the description is loaded until it is needed. Keep the body under 500 lines and link one level deep.</li>
+<li>A check in CI or a hook for anything that must always hold. An instruction can be forgotten and a check cannot.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="should">Should.</strong> <a href="https://agents.md/">AGENTS.md</a>, <a href="https://agentskills.io/specification">Agent Skills</a></p><p class="check"><strong>Check:</strong> try one task that should trigger it and one that should not.</p>
+</aside>
+</section>
+<p class="next">Next: <a href="../engineering/security.html">Security and privacy</a></p>
+</article>
+</div>
+
+</main>
+<footer class="foot">
+<p>Hashiya 2.0. 238 rules in 40 files, written as plain Markdown.</p>
+<p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
+</footer>
+</body>
+</html>
