@@ -1,0 +1,72 @@
+<section class="hero">
+<div class="intro">
+<h1>Interface and engineering conventions for coding agents</h1>
+<p>$files short files. An agent opens the few its task needs, builds, and checks the result against rules it can test.</p>
+<div class="command"><code id="install">npx skills add $repository</code><button type="button" class="copy" data-copy="install"><span>Copy</span><span>Copied</span></button></div>
+<p class="small">Works with Claude Code, Codex, Cursor and others that read skills. <a href="#install-ways">Other ways to install</a></p>
+</div>
+<figure class="sheet" aria-labelledby="sheet-caption">
+<div class="matn"><pre><code><span class="line" data-note="1">&lt;div onClick={pay}&gt;<sup>1</sup></span>
+<span class="line" data-note="2">  Pay 1.50 OMR<sup>2</sup></span>
+<span class="line">&lt;/div&gt;</span>
+<span class="line"> </span>
+<span class="line">async function pay() {</span>
+<span class="line">  setBusy(true)</span>
+<span class="line" data-note="3">  await fetch('/orders', {<sup>3</sup></span>
+<span class="line" data-note="4">    method: 'POST', body })<sup>4</sup></span>
+<span class="line" data-note="5">  setBusy(false)<sup>5</sup></span>
+<span class="line">}</span></code></pre></div>
+<ol class="notes">
+<li data-note="1"><a href="components/button.html"><b>A div takes no keyboard.</b> Use a button.</a></li>
+<li data-note="2"><a href="interface/arabic.html#let-intl-format-numbers-money-and-dates"><b>Rials have three decimals:</b> 1.500</a></li>
+<li data-note="3"><a href="engineering/reliability.html#give-every-call-a-timeout"><b>fetch sets no time limit.</b> Give it one.</a></li>
+<li data-note="4"><a href="engineering/reliability.html#make-repeats-harmless"><b>Pressed twice, paid twice.</b> Send a key.</a></li>
+<li data-note="5"><a href="interface/states.html#never-lose-what-someone-typed"><b>If fetch throws,</b> this never runs.</a></li>
+</ol>
+<figcaption id="sheet-caption">Code an agent might write, with five notes from the library.</figcaption>
+</figure>
+</section>
+
+<section class="wrap" id="files">
+<div class="files-head">
+<h2>Find a rule</h2>
+<search><label for="q">Search $files files and $rules rules</label>
+<input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"></search>
+<p id="count" role="status"></p>
+</div>
+<div class="library">$library</div>
+</section>
+
+<section class="wrap anatomy">
+<h2>How a rule is written</h2>
+<p>The rule says what to do and why. The margin says how binding it is, where it comes from and how to test it.</p>
+<div class="part sample"><div>
+<h3>Focus is always visible, and always somewhere</h3>
+<p>When the focused element disappears, move focus to a sensible neighbour. If you do nothing, it falls to the top of the page.</p>
+</div>
+<aside class="gloss"><p><strong class="must">Must.</strong> <a href="https://www.w3.org/TR/WCAG22/#focus-visible">WCAG 2.4.7</a></p><p class="check"><strong>Check:</strong> log <code>document.activeElement</code> after each close, delete and page change. It is never <code>BODY</code>.</p></aside></div>
+<dl class="levels">
+<div><dt><strong class="must">Must</strong></dt><dd>Breaking it is a defect: a standard, lost data, or someone shut out.</dd></div>
+<div><dt><strong class="should">Should</strong></dt><dd>A strong default. Leave it when you can say why.</dd></div>
+<div><dt><strong class="tune">Tune</strong></dt><dd>A starting number, such as a duration. Adjust it by looking.</dd></div>
+</dl>
+</section>
+
+<section class="wrap" id="install-ways">
+<h2>Give it to an agent</h2>
+<div class="ways">
+<div><h3>As a skill</h3><p>The agent sees one short description and opens files when a task matches.</p>
+<pre tabindex="0"><code>npx skills add $repository</code></pre></div>
+<div><h3>By hand</h3><p>Copy the folder into the project, or into your home folder to use it everywhere.</p>
+<pre tabindex="0"><code>git clone --depth 1 $github
+cp -r */skills/hashiya .claude/skills/</code></pre></div>
+<div><h3>Without skills</h3><p>For a tool that reads only <code>AGENTS.md</code>, keep the folder in the project and add one line.</p>
+<pre tabindex="0"><code>Before building UI, APIs or data code, find the
+matching file in docs/hashiya/SKILL.md.</code></pre></div>
+</div>
+</section>
+
+<section class="wrap name">
+<h2>Where the name comes from</h2>
+<p><span lang="ar" dir="rtl">حاشية</span>, <i>hashiya</i>, is Arabic for a margin, and for the notes scholars wrote there. The main text kept its place in the centre of the page. Corrections and explanations gathered around it, often at a slant so that nobody mistook one for the other.</p>
+</section>
