@@ -1,18 +1,19 @@
-<!doctype html><title>checking</title><pre id=o>running</pre><iframe id=f style="height:800px"></iframe>
+<!doctype html><title>checking</title><pre id=o>running</pre>
 <script type=module>
 const base=new URL(new URLSearchParams(location.search).get('dark')?'dark/':'./',location.href)
 const home=new DOMParser().parseFromString(await(await fetch(base+'index.html')).text(),'text/html')
 const pages=['index.html',...new Set([...home.querySelectorAll('.file .name')].map(a=>a.getAttribute('href')))]
-const f=document.getElementById('f'),out=[];const links=new Set
-for(const w of [320,1280]){f.style.width=w+'px'
- for(const p of pages){f.src=base+p;await new Promise(r=>f.onload=r);const d=f.contentDocument;await d.fonts.ready
+const out=[];const links=new Set
+async function run(w,list){const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:800px`;f.setAttribute('aria-hidden',true);document.body.append(f)
+ for(const p of list){await new Promise(r=>{f.onload=r;f.src=base+p});const d=f.contentDocument;await d.fonts.ready
   const over=d.documentElement.scrollWidth-d.documentElement.clientWidth
-  if(over>0){const bad=[...d.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>w+1&&!e.closest('.scroll,pre')).slice(0,3).map(e=>e.tagName+'.'+e.className);out.push(`${w} ${p} overflow ${over} ${bad}`)}
-  const s=d.createElement('script');s.src=new URL('axe.min.js',location.href);d.head.append(s);await new Promise(r=>s.onload=r)
+  if(over>0)out.push(`${w} ${p} overflow ${over}`)
+  const s=d.createElement('script');s.src=new URL('axe.min.js',location.href);await new Promise(r=>{s.onload=r;d.head.append(s)})
   const r=await f.contentWindow.axe.run(d,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']})
-  for(const v of r.violations)out.push(`${w} ${p} ${v.id} x${v.nodes.length} ${v.nodes[0].target} ${v.nodes[0].failureSummary.slice(0,160)}`)
+  for(const v of r.violations)out.push(`${w} ${p} ${v.id} x${v.nodes.length} ${v.nodes[0].target}`)
   if(w==1280)for(const a of d.querySelectorAll('a[href]'))if(a.href.startsWith(base))links.add(a.href)
- }}
+ }f.remove()}
+const half=k=>pages.filter((_,i)=>i%3==k);await Promise.all([0,1,2].flatMap(k=>[run(320,half(k)),run(1280,half(k))]))
 let bad=0;const docs={};for(const l of links){const[u,h]=l.split('#');docs[u]??=await fetch(u).then(async r=>r.ok?new DOMParser().parseFromString(await r.text(),'text/html'):null);if(!docs[u]||(h&&!docs[u].getElementById(decodeURIComponent(h)))){bad++;out.push('BROKEN '+l)}}
 document.getElementById('o').textContent=`DONE ${pages.length} pages x2, ${links.size} links, ${bad} broken\n`+out.join('\n');document.title='done'
 </script>
