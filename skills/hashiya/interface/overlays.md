@@ -28,7 +28,7 @@ The innermost open layer closes and focus returns to what opened it. Native popo
 
 ### Decide who owns the page
 
-| | Page behind | Focus | Click outside |
+| Overlay | Page behind | Focus | Click outside |
 |---|---|---|---|
 | Modal dialog | Inert, scroll locked | Stays inside | Closes if nothing would be lost |
 | Menu, popover | Usable | Moves in, may leave | Closes |

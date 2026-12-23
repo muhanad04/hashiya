@@ -30,7 +30,7 @@ A modal window, including confirmations, drawers and bottom sheets. The page beh
 | Something that cannot be undone | The safe button |
 | Long text | The heading, given `tabindex="-1"` |
 
-Set it with `autofocus`. Tab stays inside. On close, focus returns to the opener.
+Set it with `autofocus`. On a phone, focus in a text field opens the keyboard over half the dialog, so when there is something to read first, focus the heading. Tab stays inside. On close, focus returns to the opener.
 
 ## Keyboard
 

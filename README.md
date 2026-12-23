@@ -5,7 +5,7 @@
 </picture>
 </p>
 
-Coding agents make convincing screens and forget what happens between them: the second click, the failed request, the closed dialog that drops the keyboard focus. Hashiya is a set of short files that say what goes wrong, how to do it right, and how to check. An agent opens the one or two that match its task.
+Coding agents make convincing screens and forget what happens between them: the second click, the failed request, the closed dialog that drops the keyboard focus. Hashiya is a set of short files that say what goes wrong, how to do it right, and how to check. An agent opens the few that match its task.
 
 [Read it on the web](https://muhanad04.github.io/hashiya/) · [Start at SKILL.md](skills/hashiya/SKILL.md)
 

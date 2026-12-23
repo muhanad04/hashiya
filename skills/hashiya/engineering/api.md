@@ -53,7 +53,7 @@ Polling every 10 to 30 seconds is enough for most dashboards. Server-sent events
 
 ### Limit how often
 
-Per user or key, and stricter on login, search and anything that costs money. Answer 429 with `Retry-After`.
+Per user or key, and stricter on login, search and anything that costs money or sends a message. An open endpoint that texts any number is billed to you. Answer 429 with `Retry-After`.
 
 > **Must** on public endpoints.
 

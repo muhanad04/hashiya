@@ -34,11 +34,11 @@ Use a table when people compare across rows. A list of things to open is a list.
 
 ## Large tables
 
-Page on the server, with [keyset pagination](../engineering/data.md) when the data moves. Rendering only visible rows breaks find in page and screen reader counts. If you do it, set `aria-rowcount` and `aria-rowindex`, and offer a search and an export.
+Up to a few hundred rows, load them once and filter in the browser. Beyond that, filter and page on the server, with [keyset pagination](../engineering/data.md) when the data moves. Rendering only visible rows breaks find in page and screen reader counts. If you do it, set `aria-rowcount` and `aria-rowindex`, and offer a search and an export.
 
 ## Small screens
 
-Decide per table: keep the two or three columns that matter and open the rest, or let it scroll sideways with the naming column fixed. Do not shrink the text.
+Decide per table: keep the two or three columns that matter and open the rest, or let it scroll sideways with the naming column fixed. Do not shrink the text. If CSS turns rows into cards with `display: grid` or `block`, some browsers stop announcing a table. Put `role="table"`, `row`, `columnheader` and `cell` back.
 
 ## Accept when
 
@@ -50,4 +50,4 @@ Decide per table: keep the two or three columns that matter and open the rest, o
 
 ## Sources
 
-[APG: Table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) · [APG: Sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) · [WCAG 1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow) · [WCAG 2.4.11 Focus not obscured](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum) · [TanStack Table](https://tanstack.com/table/latest)
+[APG: Table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) · [APG: Sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) · [WCAG 1.4.10 Reflow](https://www.w3.org/TR/WCAG22/#reflow) · [WCAG 2.4.11 Focus not obscured](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum) · [MDN: display and tables](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display#tables) · [TanStack Table](https://tanstack.com/table/latest)

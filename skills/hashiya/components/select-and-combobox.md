@@ -17,7 +17,7 @@ The counts are starting points, not limits.
 ## Build on
 
 - **Select:** the native element. It brings type-ahead, the phone's own picker, form submission and screen reader support. Styling the open list with `appearance: base-select` works in Chrome, Edge and Safari 27, not yet in Firefox, so treat it as an enhancement.
-- **Combobox:** a library. Base UI, React Aria, Downshift or Ariakit. This is the hardest common control to get right by hand.
+- **Combobox:** a library. Base UI, React Aria, Downshift or Ariakit. This is the hardest common control to get right by hand. Then compare it with the keyboard table below. Downshift, for one, moves the list on Home and End and picks the active option on Tab, so turn both off.
 
 ## Semantics
 
@@ -28,7 +28,7 @@ The input has `role="combobox"`, `aria-expanded`, `aria-controls` and `aria-auto
 | Key | Effect |
 |---|---|
 | Down, Up | Open, then move the active option |
-| Enter | Accept the active option. Submit the form only when the list is closed |
+| Enter | Accept the active option. With none active, do nothing, unless the field is a search that submits |
 | Escape | Close the list. A second press may clear the text |
 | Home, End, Left, Right | Move the text cursor, not the list |
 | Tab | Leave, keeping the committed value |
@@ -41,7 +41,12 @@ The input has `role="combobox"`, `aria-expanded`, `aria-controls` and `aria-auto
 
 ## Remote options
 
-Debounce by about 200 ms, abort the previous request, and ignore any response that is not for the current text. Keep old results visible while loading. Tell apart "type to search", "no match for 'xyz'" and "could not load, try again". Announce the result count in a `role="status"` element.
+Debounce by about 200 ms, abort the previous request, and ignore any response that is not for the current text. What to show while the next answer loads depends on the cost of a wrong pick:
+
+- **High**, such as a customer, a payee or a recipient: clear the list as soon as the text changes.
+- **Low**, such as a tag or a search suggestion: keep the old options, dimmed, and accept no pick until the answer arrives.
+
+Tell apart "type to search", "no match for 'xyz'" and "could not load, try again". Announce the result count in a `role="status"` element.
 
 ## Pointer and touch
 

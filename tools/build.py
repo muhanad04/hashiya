@@ -110,11 +110,25 @@ def check(pages):
 
 # --- pages ----------------------------------------------------------------
 
-def render(text):
-    """Markdown to HTML, with .md links pointing at the built pages."""
-    html = md.render(text)
-    html = re.sub(r'href="(?!https?:)([^"#]+)\.md(#[^"]*)?"', lambda m: f'href="{m[1]}.html{m[2] or ""}"', html)
-    html = html.replace('<table>', '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>')
+def to_pages(html):
+    """Point links between Markdown files at the built pages."""
+    return re.sub(r'href="(?!https?:)([^"#]+)\.md(#[^"]*)?"', lambda m: f'href="{m[1]}.html{m[2] or ""}"', html)
+
+
+def summary(lead, limit=130):
+    """The first sentences of a lead, without the ones that only point elsewhere."""
+    kept = ''
+    for sentence in re.split(r'(?<=[.!?]) ', lead):
+        if '](' in sentence or (kept and len(kept) + len(sentence) > limit):
+            break
+        kept = f'{kept} {sentence}'.strip()
+    return kept
+
+
+def render(text, label='Table'):
+    """Markdown to HTML for the site. A wide table scrolls in a region named after its heading."""
+    html = to_pages(md.render(text))
+    html = html.replace('<table>', f'<div class="scroll" tabindex="0" role="region" aria-label="{escape(label, quote=True)}"><table>')
     html = html.replace('</table>', '</table></div>').replace('<pre>', '<pre tabindex="0">')
     return re.sub(r'<li>\[ \] ', '<li>', html)
 
@@ -149,7 +163,7 @@ def body(page):
         quote = re.search(r'(^>.*(?:\n>.*)*)', text, re.M)
         note = gloss(render(quote[1])) if quote else ''
         text = text.replace(quote[1], '') if quote else text
-        out.append(f'<section class="part"><div>{heading(level, title)}{render(text)}</div>{note}</section>')
+        out.append(f'<section class="part"><div>{heading(level, title)}{render(text, title)}</div>{note}</section>')
     if accept:
         return f'<div class="with-accept"><div>{"".join(out)}</div>{accept}</div>'
     return ''.join(out)
@@ -173,7 +187,7 @@ def library(pages):
             rules = ''.join(f'<li hidden><a href="{p.key}.html#{slug(r)}">{md.renderInline(r)}</a></li>'
                             for r in (p.rules or p.headings))
             items.append(f'<li class="file"><a class="name" href="{p.key}.html">{escape(p.title)}</a>'
-                         f'<p>{md.renderInline(p.lead)}</p><ul class="hits">{rules}</ul></li>')
+                         f'<p>{md.renderInline(summary(p.lead))}</p><ul class="hits">{rules}</ul></li>')
         out.append(f'<section class="group"><h3>{name}</h3><ul>{"".join(items)}</ul></section>')
     return ''.join(out)
 
@@ -203,13 +217,13 @@ def build(pages, out):
     home = Template((SITE / 'home.html').read_text(encoding='utf-8')).substitute(shared, library=library(pages))
     write(out / 'index.html', template.substitute(
         shared, base='', page='home', title='Hashiya: conventions for coding agents', main=home, nav='',
-        description='Short, testable interface and engineering conventions that coding agents open one file at a time.'))
+        description='Short, testable interface and engineering conventions that coding agents open when a task needs them.'))
 
     for i, page in enumerate(pages):
         base = '../' * page.depth
         after = pages[(i + 1) % len(pages)]
         article = Template((SITE / 'article.html').read_text(encoding='utf-8')).substitute(
-            shared, base=base, title=escape(page.title), lead=md.renderInline(page.lead), body=body(page),
+            shared, base=base, title=escape(page.title), lead=to_pages(md.renderInline(page.lead)), body=body(page),
             group=GROUPS[page.group], markdown=f'{page.path.name}', nav=nav(pages, page, base),
             next=f'{base}{after.key}.html', next_title=escape(after.title))
         plain = re.sub(r'[`*\[\]]|\(\S+\.md\)', '', page.lead).split('. ')[0]

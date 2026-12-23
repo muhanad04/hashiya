@@ -43,7 +43,7 @@ Add the new form beside the old, move callers over, then remove the old one. Ass
 
 ### Before adding a dependency
 
-Released in the last year, a licence you can use, no open critical advisory, a sane number of its own dependencies, the exact right name, and small enough for where it runs. Pin it through the lockfile. Do not install a package only because a model or a web page named it: made-up names get registered by attackers.
+Released in the last year, a licence you can use, no open critical advisory, a sane number of its own dependencies, the exact right name, and small enough for where it runs. Pin it through the lockfile. Name each new one in your report, with what it replaced. Do not install a package only because a model or a web page named it: made-up names get registered by attackers.
 
 > **Must.** [OpenSSF: Evaluating open source](https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software)
 
