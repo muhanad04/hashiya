@@ -48,11 +48,11 @@ class Script {
     this.at = point(1)
   }
 
-  show(time) {
+  show(time, rest) {
     this.timeline.seek(time)
     const now = this.moves.findLast(move => move.start <= time)
-    const drawing = now && time < this.moves.at(-1).end
-    this.pen.style.visibility = drawing && time > 0 ? 'visible' : 'hidden'
+    const drawing = now && time > 0 && time !== rest && time < this.moves.at(-1).end
+    this.pen.style.visibility = drawing ? 'visible' : 'hidden'
     if (!drawing) return
     const { x, y, turn } = now.point(clamp((time - now.start) / (now.end - now.start), 0, 1))
     this.pen.style.transform = `translate(${x}px, ${y}px) rotate(${this.tilt + turn * .5}deg)`
@@ -152,7 +152,7 @@ async function startSheet() {
 
   function show(time) {
     head.time = time
-    scene.script.show(time)
+    scene.script.show(time, scene.written)
     const corrected = time > scene.written
     sheet.classList.toggle('corrected', corrected)
     apply.textContent = corrected ? 'Take them back' : 'Apply the notes'
@@ -334,9 +334,23 @@ function mirror() {
   start(pair, () => pair.stages.forEach(stage => stage.querySelector('.side').classList.toggle('open')), [400, 1700])
 }
 
+// --- the test: each point travels from the score without to the score with ---
+
+function results() {
+  if (still.matches) return
+  const table = document.querySelector('.results table')
+  const rows = [...table.querySelectorAll('.plot')]
+  whenSeen(table, .5, () => rows.forEach((row, i) => {
+    const time = { duration: 700, delay: i * 70, easing: 'cubic-bezier(.2, 0, .38, .9)', fill: 'backwards' }
+    row.querySelector('.with').animate({ insetInlineStart: [row.style.getPropertyValue('--from'), row.style.getPropertyValue('--to')] }, time)
+    row.querySelector('.gain').animate({ scale: ['0 1', '1 1'] }, time)
+  }))
+}
+
 startSheet()
 startName()
 interrupt()
 latest()
 bold()
 mirror()
+results()
