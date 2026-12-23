@@ -36,7 +36,8 @@
 <p>Run this before saying it is done. It takes less time than the message that follows a missed bug.</p>
 <p class="tools"><button type="button" class="copy" data-copy-from="review.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="review.md">Open the file</a></p>
 </header>
-<section class="part"><div><h2 id="1-search-the-diff"><a class="anchor" href="#1-search-the-diff">1. Search the diff</a></h2><p>No output is good. Explain or fix each hit. Replace <code>src</code> with the files you changed.</p>
+<section class="part"><p>Reviewing someone else's code: run the same checks, then list what you found, the blocking items of part 3 first. One problem per item, with the file and line, what happens to a person because of it, and the fix.</p>
+</section><section class="part"><div><h2 id="1-search-the-diff"><a class="anchor" href="#1-search-the-diff">1. Search the diff</a></h2><p>No output is good. Explain or fix each hit. Replace <code>src</code> with the files you changed.</p>
 <pre tabindex="0"><code class="language-sh">rg -n 'transition(-property)?:\s*all|transition-all' src            # names every property
 rg -n 'outline:\s*(none|0)|outline-none' src                        # needs a visible replacement
 rg -n 'user-scalable=no|maximum-scale=1' .                          # blocks zoom
@@ -50,6 +51,7 @@ rg -n 'catch\s*(\([^)]*\))?\s*\{\s*\}' src                          # swallowed 
 rg -n 'OFFSET|parseFloat\(|toFixed\(2\)' src                        # paging, money
 rg -n 'fetch\(|axios\.' src                                     # time limit? cancelled?
 rg -n '(signature|hmac|token).*===' src                             # compare in constant time
+rg -n '\.connect\(\)' src                                         # released in a finally?
 rg -n 'REFERENCES' --glob '*.sql'                                   # is that column indexed?
 rg -n 'TODO|FIXME|console\.log|lorem' src
 </code></pre>

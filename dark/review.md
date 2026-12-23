@@ -2,6 +2,8 @@
 
 Run this before saying it is done. It takes less time than the message that follows a missed bug.
 
+Reviewing someone else's code: run the same checks, then list what you found, the blocking items of part 3 first. One problem per item, with the file and line, what happens to a person because of it, and the fix.
+
 ## 1. Search the diff
 
 No output is good. Explain or fix each hit. Replace `src` with the files you changed.
@@ -20,6 +22,7 @@ rg -n 'catch\s*(\([^)]*\))?\s*\{\s*\}' src                          # swallowed 
 rg -n 'OFFSET|parseFloat\(|toFixed\(2\)' src                        # paging, money
 rg -n 'fetch\(|axios\.' src                                     # time limit? cancelled?
 rg -n '(signature|hmac|token).*===' src                             # compare in constant time
+rg -n '\.connect\(\)' src                                         # released in a finally?
 rg -n 'REFERENCES' --glob '*.sql'                                   # is that column indexed?
 rg -n 'TODO|FIXME|console\.log|lorem' src
 ```

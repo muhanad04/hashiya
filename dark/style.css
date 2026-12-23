@@ -3,6 +3,9 @@
 @font-face { font-family: 'Atkinson'; src: url(fonts/atkinson-next-latin.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: 'Atkinson Mono'; src: url(fonts/atkinson-mono-latin.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
 
+/* Same widths as Markazi, so text does not move when the font arrives */
+@font-face { font-family: 'Markazi fallback'; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'); size-adjust: 81%; }
+
 :root {
   color-scheme: light dark;
   --field: light-dark(#F0A3A0, #4B0F1D);
@@ -15,7 +18,7 @@
   --rule: light-dark(#EFE4E2, #382A2C);
   --control: light-dark(#8A6F70, #A08A89);
 
-  --display: 'Markazi', 'Markazi Text', Georgia, serif;
+  --display: 'Markazi', 'Markazi fallback', serif;
   --text: 'Atkinson', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --mono: 'Atkinson Mono', ui-monospace, Consolas, monospace;
 
@@ -81,6 +84,7 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 .intro a { text-decoration-color: currentcolor; }
 .intro a:hover { color: inherit; text-decoration-thickness: 3px; }
 .command { display: flex; flex-wrap: wrap; background: var(--page); max-inline-size: max-content; }
+.command .copy { flex: 1 0 auto; }
 .command code { flex: 1 1 auto; background: none; padding: .7rem var(--s4); overflow-wrap: anywhere; }
 
 .sheet { position: relative; background: var(--page); min-block-size: 42rem; box-shadow: -.75rem .75rem 0 var(--field-deep); clip-path: inset(0 0 0 -1rem); }

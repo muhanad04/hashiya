@@ -23,6 +23,7 @@ In the files, **Must** marks a defect if broken, **Should** a default you may le
 | A list people filter, edit and delete from | [table](components/table.md), [states](interface/states.md), [forms](interface/forms.md), [dialog](components/dialog.md), [layout](interface/layout.md) |
 | A new page from nothing | [direction](interface/direction.md), [visual](interface/visual.md), [layout](interface/layout.md), [writing](interface/writing.md) |
 | An endpoint that takes orders or money | [api](engineering/api.md), [reliability](engineering/reliability.md), [data](engineering/data.md), [security](engineering/security.md) |
+| A review of a whole feature | [review](review.md) first, then only the files for parts it contains |
 | A bug in code you did not write | [change](engineering/change.md), and the file for the part that is broken |
 
 | Building | Open |

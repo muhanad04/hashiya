@@ -50,6 +50,7 @@ Problems that look small and are not. Use what the project already has. If it ha
 | Migrations in Python | `alembic` | |
 | Sign-in | `better-auth`, or the framework's own | |
 | Passkeys, tokens | `@simplewebauthn/server`, `jose` | |
+| Rate limits in Express | `express-rate-limit` | Counts per process until you give it a shared store |
 | Security headers | `helmet` | |
 | Logs | `pino`; `structlog` in Python | |
 | Images | `sharp` | |
@@ -63,7 +64,7 @@ Problems that look small and are not. Use what the project already has. If it ha
 | Unit tests | `vitest`, `pytest` |
 | Generated cases | `fast-check`, `hypothesis` |
 | Fake network | `msw` |
-| Real database in tests | `testcontainers` |
+| Real database in tests | `testcontainers`, or `@electric-sql/pglite` where Docker is not available |
 | Known problems in packages | OSV-Scanner |
 | Leaked secrets | Gitleaks |
 
