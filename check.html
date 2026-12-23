@@ -6,10 +6,10 @@ const pages=['index.html',...new Set([...home.querySelectorAll('.file .name')].m
 const out=[];const links=new Set
 async function run(w,list){const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:800px`;f.setAttribute('aria-hidden',true);document.body.append(f)
  for(const p of list){await new Promise(r=>{f.onload=r;f.src=base+p});const d=f.contentDocument;await d.fonts.ready;await new Promise(r=>setTimeout(r,500))
-  const over=d.documentElement.scrollWidth-d.documentElement.clientWidth
-  if(over>0)out.push(`${w} ${p} overflow ${over}`)
   const s=d.createElement('script');s.src=new URL('axe.min.js',location.href);await new Promise(r=>{s.onload=r;d.head.append(s)})
   const r=await f.contentWindow.axe.run(d,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']})
+  const over=d.documentElement.scrollWidth-d.documentElement.clientWidth
+  if(over>0)out.push(`${w} ${p} overflow ${over}`)
   for(const v of r.violations)out.push(`${w} ${p} ${v.id} x${v.nodes.length} ${v.nodes[0].target}`)
   if(w==1280)for(const a of d.querySelectorAll('a[href]'))if(a.href.startsWith(base))links.add(a.href)
  }f.remove()}
