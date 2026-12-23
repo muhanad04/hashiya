@@ -161,7 +161,7 @@ code, pre { font-family: var(--mono); font-size: .92em; }
   .controls input { flex: 1 0 100%; order: 1; }
   .sheet .notes { order: 1; }
   .sheet figcaption { order: 2; }
-  .matn pre { font-size: clamp(.68rem, 3.05vw, 1.01rem); padding-inline: var(--s3); }
+  .matn pre { font-size: clamp(.55rem, 2.95vw, 1rem); padding-inline: var(--s3); }
   .matn pre::before { inset-inline: var(--s3); }
   .notes { display: grid; gap: var(--s3); padding-inline-start: 1.4rem; }
   .notes li { position: relative; rotate: none; inset: auto !important; inline-size: auto !important; font-size: 1.4rem; line-height: 1.15; }
