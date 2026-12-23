@@ -5,7 +5,7 @@ const home=new DOMParser().parseFromString(await(await fetch(base+'index.html'))
 const pages=['index.html',...new Set([...home.querySelectorAll('.file .name')].map(a=>a.getAttribute('href')))]
 const out=[];const links=new Set
 async function run(w,list){const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:800px`;f.setAttribute('aria-hidden',true);document.body.append(f)
- for(const p of list){await new Promise(r=>{f.onload=r;f.src=base+p});const d=f.contentDocument;await d.fonts.ready
+ for(const p of list){await new Promise(r=>{f.onload=r;f.src=base+p});const d=f.contentDocument;await d.fonts.ready;await new Promise(r=>setTimeout(r,500))
   const over=d.documentElement.scrollWidth-d.documentElement.clientWidth
   if(over>0)out.push(`${w} ${p} overflow ${over}`)
   const s=d.createElement('script');s.src=new URL('axe.min.js',location.href);await new Promise(r=>{s.onload=r;d.head.append(s)})
