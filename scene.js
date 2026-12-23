@@ -218,7 +218,7 @@ async function startSheet() {
 // --- the name --------------------------------------------------------------
 
 function startName() {
-  const box = document.querySelector('.written'), word = box.querySelector('.word'), again = document.querySelector('.name .act')
+  const box = document.querySelector('.written'), word = box.querySelector('.word'), again = document.querySelector('.origin .act')
   if (still.matches) return
   const letters = word.querySelector('.word > path')
   let running
