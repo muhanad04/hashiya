@@ -36,7 +36,7 @@
 <p>Run this before saying it is done. It takes less time than the message that follows a missed bug.</p>
 <p class="tools"><button type="button" class="copy" data-copy-from="review.md"><span>Copy as Markdown</span><span>Copied</span></button> <a href="review.md">Open the file</a></p>
 </header>
-<section class="part"><div><h2 id="1-search-the-diff"><a class="anchor" href="#1-search-the-diff">1. Search the diff</a></h2><p>No output is good. Explain or fix each hit. Scope the paths to what you changed.</p>
+<section class="part"><div><h2 id="1-search-the-diff"><a class="anchor" href="#1-search-the-diff">1. Search the diff</a></h2><p>No output is good. Explain or fix each hit. Replace <code>src</code> with the files you changed.</p>
 <pre tabindex="0"><code class="language-sh">rg -n 'transition(-property)?:\s*all|transition-all' src            # names every property
 rg -n 'outline:\s*(none|0)|outline-none' src                        # needs a visible replacement
 rg -n 'user-scalable=no|maximum-scale=1' .                          # blocks zoom
@@ -48,9 +48,12 @@ rg -n 'type=&quot;number&quot;' src                                           # 
 rg -n 'innerHTML|dangerouslySetInnerHTML|v-html' src                # escaped?
 rg -n 'catch\s*(\([^)]*\))?\s*\{\s*\}' src                          # swallowed error
 rg -n 'OFFSET|parseFloat\(|toFixed\(2\)' src                        # paging, money
+rg -n 'fetch\(|axios\.' src                                     # time limit? cancelled?
+rg -n '(signature|hmac|token).*===' src                             # compare in constant time
+rg -n 'REFERENCES' --glob '*.sql'                                   # is that column indexed?
 rg -n 'TODO|FIXME|console\.log|lorem' src
 </code></pre>
-</div></section><section class="part"><div><h2 id="2-use-it"><a class="anchor" href="#2-use-it">2. Use it</a></h2><p>Open the real page or call the real endpoint.</p>
+</div></section><section class="part"><div><h2 id="2-use-it"><a class="anchor" href="#2-use-it">2. Use it</a></h2><p>Open the real page or call the real endpoint. Without a browser, run the logic and axe in jsdom, and report that nobody has seen the page yet.</p>
 <ul>
 <li>Finish the main task with the keyboard only.</li>
 <li>Do it again at 320, 390, 768 and 1440 px, and at 200% zoom.</li>

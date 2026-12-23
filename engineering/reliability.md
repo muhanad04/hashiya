@@ -42,14 +42,25 @@ Create a key on the client once per **intention**, when the form opens, not once
 2. Do the work, store the response beside the key, commit.
 3. If the key was already there with the same hash, return the stored response. With a different hash, answer 422.
 
-If the work calls another service, it cannot share your transaction. Commit the key as "running" first, answer 409 to duplicates, pass your key on to that service, and have a job that finishes or expires stuck ones.
+If the work calls another service, it cannot share your transaction:
+
+1. Commit the row as **pending**, with a key of its own for that service. Then call, outside any transaction.
+2. A timeout means **unknown**, never failed. The row stays pending.
+3. A repeat finds the pending row and calls again with the same stored key, which finishes the first attempt instead of adding a second. Stop when the service may have forgotten the key. Stripe may drop it after 24 hours.
+4. A job settles what stays pending, by asking the service.
 
 > **Must** for payments, orders, sending and anything that creates. The header is an [IETF draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) (version 09, November 2026), not yet a standard. [Stripe](https://docs.stripe.com/api/idempotent_requests) shows a working contract.
 > **Check:** drop the response after the server commits, then retry. One row, same answer.
 
 ### Expect every message twice
 
-Queues and webhooks deliver at least once, and not always in order. Record the message ID with a unique constraint in the same transaction as its effect. Verify a webhook's signature, answer quickly, and do the work afterwards. Fetch the current state instead of trusting the order.
+Queues and webhooks deliver at least once, and not always in order. Record the message ID with a unique constraint in the same transaction as its effect. Fetch the current state instead of trusting the order, and let a status only move forward, checked in the `UPDATE` itself.
+
+For a webhook:
+
+- Check the signature over the **raw bytes**, before any JSON parser, with a constant-time comparison such as `timingSafeEqual`.
+- It can arrive before your own call to the service has returned. Keep a message that matches nothing yet, or answer with an error so that it is sent again.
+- Answer quickly and do long work afterwards.
 
 > **Must.**
 > **Check:** send the same webhook twice, and an older one after a newer one.

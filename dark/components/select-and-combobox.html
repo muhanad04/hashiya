@@ -69,7 +69,7 @@
 <p>The counts are starting points, not limits.</p>
 </div></section><section class="part"><div><h2 id="build-on"><a class="anchor" href="#build-on">Build on</a></h2><ul>
 <li><strong>Select:</strong> the native element. It brings type-ahead, the phone's own picker, form submission and screen reader support. Styling the open list with <code>appearance: base-select</code> works in Chrome, Edge and Safari 27, not yet in Firefox, so treat it as an enhancement.</li>
-<li><strong>Combobox:</strong> a library. Base UI, React Aria, Downshift or Ariakit. This is the hardest common control to get right by hand.</li>
+<li><strong>Combobox:</strong> a library. Base UI, React Aria, Downshift or Ariakit. This is the hardest common control to get right by hand. Then compare it with the keyboard table below. Downshift, for one, moves the list on Home and End and picks the active option on Tab, so turn both off.</li>
 </ul>
 </div></section><section class="part"><div><h2 id="semantics"><a class="anchor" href="#semantics">Semantics</a></h2><p>The input has <code>role=&quot;combobox&quot;</code>, <code>aria-expanded</code>, <code>aria-controls</code> and <code>aria-autocomplete</code>. The popup is <code>role=&quot;listbox&quot;</code> with <code>role=&quot;option&quot;</code> children. DOM focus stays in the input and <code>aria-activedescendant</code> names the active option.</p>
 </div></section><section class="part"><div><h2 id="keyboard"><a class="anchor" href="#keyboard">Keyboard</a></h2><div class="scroll" tabindex="0" role="region" aria-label="Keyboard"><table>
@@ -86,7 +86,7 @@
 </tr>
 <tr>
 <td>Enter</td>
-<td>Accept the active option. Submit the form only when the list is closed</td>
+<td>Accept the active option. With none active, do nothing, unless the field is a search that submits</td>
 </tr>
 <tr>
 <td>Escape</td>
@@ -107,7 +107,12 @@
 <li><strong>Matching:</strong> ignore case and accents. For Arabic, also apply the <a href="../interface/arabic.html">search folding rules</a>.</li>
 <li><strong>Leaving with unmatched text:</strong> if only listed values are allowed, return to the last valid value and say so. Never keep text that looks chosen but is not.</li>
 </ul>
-</div></section><section class="part"><div><h2 id="remote-options"><a class="anchor" href="#remote-options">Remote options</a></h2><p>Debounce by about 200 ms, abort the previous request, and ignore any response that is not for the current text. Keep old results visible while loading. Tell apart &quot;type to search&quot;, &quot;no match for 'xyz'&quot; and &quot;could not load, try again&quot;. Announce the result count in a <code>role=&quot;status&quot;</code> element.</p>
+</div></section><section class="part"><div><h2 id="remote-options"><a class="anchor" href="#remote-options">Remote options</a></h2><p>Debounce by about 200 ms, abort the previous request, and ignore any response that is not for the current text. What to show while the next answer loads depends on the cost of a wrong pick:</p>
+<ul>
+<li><strong>High</strong>, such as a customer, a payee or a recipient: clear the list as soon as the text changes.</li>
+<li><strong>Low</strong>, such as a tag or a search suggestion: keep the old options, dimmed, and accept no pick until the answer arrives.</li>
+</ul>
+<p>Tell apart &quot;type to search&quot;, &quot;no match for 'xyz'&quot; and &quot;could not load, try again&quot;. Announce the result count in a <code>role=&quot;status&quot;</code> element.</p>
 </div></section><section class="part"><div><h2 id="pointer-and-touch"><a class="anchor" href="#pointer-and-touch">Pointer and touch</a></h2><p>Use <code>pointerdown</code> with <code>preventDefault()</code> on options, or the input blurs before the click lands. Highlight on pointer move rather than enter, so a list that opens under a still pointer does not steal the active option.</p>
 </div></section><section class="part"><div><h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2><p><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">APG: Combobox</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/">APG: Listbox</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select">MDN: Customizable select</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing">MDN: isComposing</a></p>
 </div></section></div><aside class="gloss accept"><h2 id="accept-when"><a class="anchor" href="#accept-when">Accept when</a></h2><ul>

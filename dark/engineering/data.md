@@ -48,7 +48,7 @@ Most `ALTER TABLE` forms take an exclusive lock, so set `lock_timeout` and use `
 
 ### Index for the questions you ask
 
-Match the `WHERE` and then the `ORDER BY`. Column order matters. PostgreSQL does not index foreign keys by itself. Each index slows writes, so remove unused ones. Read the plan on real amounts of data.
+Match the `WHERE` and then the `ORDER BY`. Column order matters. PostgreSQL does not index the referencing side of a foreign key, so add that index where you join on it or delete parents. Each index slows writes, so remove unused ones. Read the plan on real amounts of data.
 
 > **Should.** [Use The Index, Luke](https://use-the-index-luke.com/), [PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html). `EXPLAIN ANALYZE` really runs the statement.
 
@@ -61,7 +61,7 @@ A list of 50 orders that loads each customer separately makes 51 queries. Join, 
 
 ### Page by position in the order, not by number
 
-`WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 25`. `OFFSET` reads and throws away everything before it, and repeats or skips rows when data changes. Its price is that you cannot jump to page 40.
+`WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 25`. `OFFSET` reads and throws away everything before it, and repeats or skips rows when data changes. Its price is that you cannot jump to page 40. A cursor must carry the full value: `timestamptz` keeps microseconds and a JavaScript `Date` only milliseconds, so rows get skipped. Store `timestamptz(3)` or send the text.
 
 > **Should.** [No offset](https://use-the-index-luke.com/no-offset). For small admin lists, `OFFSET` is fine.
 

@@ -16,7 +16,7 @@ Native `<input>` and `<textarea>` with a real `<label for>`.
 
 - The label is always visible. A placeholder disappears on the first key, so it cannot be the label, the hint or the format.
 - `aria-describedby` lists the hint first, then the error. `aria-invalid="true"` appears only once there is an error.
-- `autocomplete` carries the right token: `name`, `email`, `tel`, `street-address`, `one-time-code`, `current-password`, `new-password`.
+- `autocomplete` carries the right token: `name`, `email`, `tel`, `street-address`, `one-time-code`, `current-password`, `new-password`. When staff type someone else's details, use `off`, or the browser offers their own.
 
 ## Pick the right keyboard
 

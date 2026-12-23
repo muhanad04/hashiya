@@ -9,6 +9,7 @@ Most toasts can be deleted.
 | What happened | Show it |
 |---|---|
 | The result is visible, such as a new row | Nowhere else |
+| The changed row left the view because of a filter | Toast that names it, with a way to see it |
 | A field is wrong | Beside the field |
 | An action failed | Beside the action, staying until dealt with |
 | Something finished in the background | Toast, plus a place to find it later |

@@ -1,6 +1,6 @@
 ---
 name: hashiya
-description: Short, testable conventions for building or reviewing web interfaces and the software behind them. Use when writing, changing or reviewing a button, form, dialog, menu, select, combobox, table, tabs, toast or drag; layout, typography, colour, motion or visual direction; loading, empty and error states; Arabic, RTL or OMR formatting; and also APIs, database schema and migrations, retries and idempotency, async races, authentication and permissions, tests, slow code, deploys, simulations, or LLM features. Open one or two files per task.
+description: Short, testable conventions for building or reviewing web interfaces and the software behind them. Use when writing, changing or reviewing a button, form, dialog, menu, select, combobox, table, tabs, toast or drag; layout, typography, colour, motion or visual direction; loading, empty and error states; Arabic, RTL or OMR formatting; and also APIs, database schema and migrations, retries and idempotency, async races, authentication and permissions, tests, slow code, deploys, simulations, or LLM features. Open only the files a task needs.
 ---
 
 # Hashiya
@@ -10,13 +10,20 @@ A hashiya (حاشية) is the note written in the margin of a manuscript. These 
 ## Use it like this
 
 1. The person's request and the project's own conventions come first. These files fill the gaps.
-2. Find the task below and open **one or two** files. Do not read them all.
+2. Find the task below and open only what it needs: usually one file for a control, two for a fix, four to six for a whole page or service. Do not read them all.
 3. Build. Choose from [libraries.md](libraries.md) before writing something common by hand.
 4. Check with the "Accept when" list or the **Check** lines, then with [review.md](review.md).
 
 In the files, **Must** marks a defect if broken, **Should** a default you may leave for a reason you can state, and **Tune** a starting number.
 
 ## Find the file
+
+| Whole piece | Open |
+|---|---|
+| A list people filter, edit and delete from | [table](components/table.md), [states](interface/states.md), [forms](interface/forms.md), [dialog](components/dialog.md), [layout](interface/layout.md) |
+| A new page from nothing | [direction](interface/direction.md), [visual](interface/visual.md), [layout](interface/layout.md), [writing](interface/writing.md) |
+| An endpoint that takes orders or money | [api](engineering/api.md), [reliability](engineering/reliability.md), [data](engineering/data.md), [security](engineering/security.md) |
+| A bug in code you did not write | [change](engineering/change.md), and the file for the part that is broken |
 
 | Building | Open |
 |---|---|

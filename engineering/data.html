@@ -69,7 +69,7 @@
 </div><aside class="gloss">
 <p><strong class="must">Must</strong> on live systems. <a href="https://www.postgresql.org/docs/current/sql-altertable.html">PostgreSQL: ALTER TABLE</a></p><p class="check"><strong>Check:</strong> run the previous release against the new schema.</p>
 </aside>
-</section><section class="part"><div><h2 id="index-for-the-questions-you-ask"><a class="anchor" href="#index-for-the-questions-you-ask">Index for the questions you ask</a></h2><p>Match the <code>WHERE</code> and then the <code>ORDER BY</code>. Column order matters. PostgreSQL does not index foreign keys by itself. Each index slows writes, so remove unused ones. Read the plan on real amounts of data.</p>
+</section><section class="part"><div><h2 id="index-for-the-questions-you-ask"><a class="anchor" href="#index-for-the-questions-you-ask">Index for the questions you ask</a></h2><p>Match the <code>WHERE</code> and then the <code>ORDER BY</code>. Column order matters. PostgreSQL does not index the referencing side of a foreign key, so add that index where you join on it or delete parents. Each index slows writes, so remove unused ones. Read the plan on real amounts of data.</p>
 </div><aside class="gloss">
 <p><strong class="should">Should.</strong> <a href="https://use-the-index-luke.com/">Use The Index, Luke</a>, <a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL: Using EXPLAIN</a>. <code>EXPLAIN ANALYZE</code> really runs the statement.</p>
 </aside>
@@ -77,7 +77,7 @@
 </div><aside class="gloss">
 <p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> log the queries for one page. The count does not grow with the rows.</p>
 </aside>
-</section><section class="part"><div><h2 id="page-by-position-in-the-order-not-by-number"><a class="anchor" href="#page-by-position-in-the-order-not-by-number">Page by position in the order, not by number</a></h2><p><code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 25</code>. <code>OFFSET</code> reads and throws away everything before it, and repeats or skips rows when data changes. Its price is that you cannot jump to page 40.</p>
+</section><section class="part"><div><h2 id="page-by-position-in-the-order-not-by-number"><a class="anchor" href="#page-by-position-in-the-order-not-by-number">Page by position in the order, not by number</a></h2><p><code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 25</code>. <code>OFFSET</code> reads and throws away everything before it, and repeats or skips rows when data changes. Its price is that you cannot jump to page 40. A cursor must carry the full value: <code>timestamptz</code> keeps microseconds and a JavaScript <code>Date</code> only milliseconds, so rows get skipped. Store <code>timestamptz(3)</code> or send the text.</p>
 </div><aside class="gloss">
 <p><strong class="should">Should.</strong> <a href="https://use-the-index-luke.com/no-offset">No offset</a>. For small admin lists, <code>OFFSET</code> is fine.</p>
 </aside>

@@ -4,7 +4,7 @@ Run this before saying it is done. It takes less time than the message that foll
 
 ## 1. Search the diff
 
-No output is good. Explain or fix each hit. Scope the paths to what you changed.
+No output is good. Explain or fix each hit. Replace `src` with the files you changed.
 
 ```sh
 rg -n 'transition(-property)?:\s*all|transition-all' src            # names every property
@@ -18,12 +18,15 @@ rg -n 'type="number"' src                                           # see text-f
 rg -n 'innerHTML|dangerouslySetInnerHTML|v-html' src                # escaped?
 rg -n 'catch\s*(\([^)]*\))?\s*\{\s*\}' src                          # swallowed error
 rg -n 'OFFSET|parseFloat\(|toFixed\(2\)' src                        # paging, money
+rg -n 'fetch\(|axios\.' src                                     # time limit? cancelled?
+rg -n '(signature|hmac|token).*===' src                             # compare in constant time
+rg -n 'REFERENCES' --glob '*.sql'                                   # is that column indexed?
 rg -n 'TODO|FIXME|console\.log|lorem' src
 ```
 
 ## 2. Use it
 
-Open the real page or call the real endpoint.
+Open the real page or call the real endpoint. Without a browser, run the logic and axe in jsdom, and report that nobody has seen the page yet.
 
 - [ ] Finish the main task with the keyboard only.
 - [ ] Do it again at 320, 390, 768 and 1440 px, and at 200% zoom.
