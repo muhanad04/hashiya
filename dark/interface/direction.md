@@ -6,7 +6,7 @@ How to make a page that belongs to one subject and to nobody else. Read this whe
 
 List what a customer would ask on the phone: what it costs, how long it takes, when it is open, where it is, who does it, how to begin. Those facts are the design material. A page with a mood and no prices is a poster.
 
-Ask for what is missing. If nobody answers, write a visible gap such as "[price]" and list the gaps for the owner. Never invent a brand, a number, a review or an address.
+Ask for what is missing. If nobody answers, leave that line out of the page and list it for the owner. Visitors must never read "[phone number]". Never invent a brand, a number, a review, an address or a promise such as a finishing date.
 
 > **Must.**
 > **Check:** a stranger can say what it costs, when to come and what to do next, from the first two screens.

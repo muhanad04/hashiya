@@ -40,9 +40,11 @@
 <ul>
 <li>Bad job (400, 404, 422): mark it failed with the reason, at once.</li>
 <li>Bad day (401, 403, 429, 5xx, no connection): do <strong>not</strong> count an attempt. Pause the whole queue, try one job every minute or so, and go on when it works. Tell a person if the key was refused.</li>
+<li><strong>The trap in this:</strong> a single job that always times out looks like a bad day for ever and holds up everything behind it. If other jobs succeed, it is the job. Count its attempts after all, try a different job next, and give every job a last date.</li>
+<li>What cannot be read, matched or understood is a result too. It goes on a list that a person sees, never to a quiet status such as <code>ignored</code>.</li>
 </ul>
 </div><aside class="gloss">
-<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> let the provider answer 401 for a day. Afterwards every job is still waiting, and one alarm was sent.</p>
+<p><strong class="must">Must.</strong></p><p class="check"><strong>Check:</strong> let the provider answer 401 for a day. Afterwards every job is still waiting, and one alarm was sent. Then let <strong>one</strong> job time out every time. The others still finish.</p>
 </aside>
 </section><section class="part"><div><h2 id="failed-jobs-have-a-way-back"><a class="anchor" href="#failed-jobs-have-a-way-back">Failed jobs have a way back</a></h2><p>Keep the job, its last error with the cause (<code>error.cause</code> holds the network reason in Node), and a command that puts selected ones back. An alarm says that the list is not empty.</p>
 </div><aside class="gloss">
@@ -90,7 +92,7 @@
 
 </main>
 <footer class="foot">
-<p>Hashiya 2.0. 259 rules in 44 files, written as plain Markdown.</p>
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
 <p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
 </footer>
 </body>

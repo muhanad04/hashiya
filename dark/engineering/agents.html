@@ -44,6 +44,15 @@
 </div><aside class="gloss">
 <p><strong class="must">Must.</strong> <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM applications</a></p><p class="check"><strong>Check:</strong> feed your parser an empty reply, half a JSON object and an unknown enum value.</p>
 </aside>
+</section><section class="part"><div><h2 id="a-value-read-from-a-document-is-a-claim"><a class="anchor" href="#a-value-read-from-a-document-is-a-claim">A value read from a document is a claim</a></h2><ul>
+<li>Ask for each value <strong>as written</strong>, and turn it into a number or date in code. <code>1.234,56</code>, <code>1,234.567</code> and <code>١٬٢٣٤٫٥٦٧</code> are all real, and <code>03/04/2026</code> is two different days.</li>
+<li>A value that is not there stays empty and goes to a person. A default currency, a due date in 30 days or &quot;probably March&quot; looks exactly like a fact later on.</li>
+<li>Check it against the document: the text occurs in it, and the lines add up to the total.</li>
+<li>Keep the original, the model's answer and which version of the prompt read it, so that somebody can explain the record next year.</li>
+</ul>
+</div><aside class="gloss">
+<p><strong class="must">Must</strong> where the value becomes a record.</p><p class="check"><strong>Check:</strong> give it an invoice with no currency and no due date. Both reach a person, empty.</p>
+</aside>
 </section><section class="part"><div><h2 id="do-not-combine-three-things"><a class="anchor" href="#do-not-combine-three-things">Do not combine three things</a></h2><p>Private data, content from outside, and a way to send things out. With all three, a sentence in an email or web page can make the agent leak the data. Remove one, or have a person confirm the sending step. Filters that catch most attacks are not enough.</p>
 </div><aside class="gloss">
 <p><strong class="must">Must.</strong> <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a></p>
@@ -102,7 +111,7 @@
 
 </main>
 <footer class="foot">
-<p>Hashiya 2.0. 259 rules in 44 files, written as plain Markdown.</p>
+<p>Hashiya 2.0. 260 rules in 44 files, written as plain Markdown.</p>
 <p><a href="https://github.com/muhanad04/hashiya">Repository</a> <a href="https://github.com/muhanad04/hashiya/blob/main/AGENTS.md">How to change a rule</a></p>
 </footer>
 </body>

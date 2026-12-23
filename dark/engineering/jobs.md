@@ -8,9 +8,11 @@ A wrong address fails for ever, and only that job should stop. A provider that i
 
 - Bad job (400, 404, 422): mark it failed with the reason, at once.
 - Bad day (401, 403, 429, 5xx, no connection): do **not** count an attempt. Pause the whole queue, try one job every minute or so, and go on when it works. Tell a person if the key was refused.
+- **The trap in this:** a single job that always times out looks like a bad day for ever and holds up everything behind it. If other jobs succeed, it is the job. Count its attempts after all, try a different job next, and give every job a last date.
+- What cannot be read, matched or understood is a result too. It goes on a list that a person sees, never to a quiet status such as `ignored`.
 
 > **Must.**
-> **Check:** let the provider answer 401 for a day. Afterwards every job is still waiting, and one alarm was sent.
+> **Check:** let the provider answer 401 for a day. Afterwards every job is still waiting, and one alarm was sent. Then let **one** job time out every time. The others still finish.
 
 ### Failed jobs have a way back
 

@@ -15,6 +15,16 @@ Ask for a schema, validate it, and handle refusal, cut-off text and valid-lookin
 > **Must.** [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
 > **Check:** feed your parser an empty reply, half a JSON object and an unknown enum value.
 
+### A value read from a document is a claim
+
+- Ask for each value **as written**, and turn it into a number or date in code. `1.234,56`, `1,234.567` and `١٬٢٣٤٫٥٦٧` are all real, and `03/04/2026` is two different days.
+- A value that is not there stays empty and goes to a person. A default currency, a due date in 30 days or "probably March" looks exactly like a fact later on.
+- Check it against the document: the text occurs in it, and the lines add up to the total.
+- Keep the original, the model's answer and which version of the prompt read it, so that somebody can explain the record next year.
+
+> **Must** where the value becomes a record.
+> **Check:** give it an invoice with no currency and no due date. Both reach a person, empty.
+
 ### Do not combine three things
 
 Private data, content from outside, and a way to send things out. With all three, a sentence in an email or web page can make the agent leak the data. Remove one, or have a person confirm the sending step. Filters that catch most attacks are not enough.
