@@ -7,6 +7,7 @@
 
 import argparse
 from html import escape
+import json
 import os
 from pathlib import Path
 import re
@@ -192,6 +193,23 @@ def library(pages):
     return ''.join(out)
 
 
+def results():
+    """Rows for the newest test in evals/: points without and with the library, three runs together."""
+    scores = json.loads(max((ROOT / 'evals').glob('results-*.json')).read_text(encoding='utf-8'))
+    jobs = {job.replace('-', ' ').capitalize(): [sum(map(sum, sides[side])) for side in ('without', 'with')]
+            for job, sides in scores.items()}
+    whole = len(next(iter(scores.values()))['with']) * 20
+    total = [sum(pair[i] for pair in jobs.values()) / len(jobs) for i in (0, 1)]
+    rows = []
+    for job, (before, after) in [*jobs.items(), ('Average', total)]:
+        low = whole / 2  # the plot starts at half the points, and its heading says so
+        place = [f'{max(0, (value - low) / (whole - low)):.1%}' for value in (before, after)]
+        rows.append(f'<tr><th scope="row">{job}</th><td>{before:g}</td>'
+                    f'<td><div class="plot" style="--from:{place[0]};--to:{place[1]}" aria-hidden="true">'
+                    f'<i class="gain"></i><i class="without"></i><i class="with"></i></div></td><td>{after:g}</td></tr>')
+    return '\n'.join(rows)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding='utf-8')
@@ -214,7 +232,8 @@ def build(pages, out):
     )
     template = Template((SITE / 'page.html').read_text(encoding='utf-8'))
 
-    home = Template((SITE / 'home.html').read_text(encoding='utf-8')).substitute(shared, library=library(pages))
+    home = Template((SITE / 'home.html').read_text(encoding='utf-8')).substitute(
+        shared, library=library(pages), results=results(), word=(SITE / 'word.svg').read_text(encoding='utf-8').strip())
     write(out / 'index.html', template.substitute(
         shared, base='', page='home', title='Hashiya: conventions for coding agents', main=home, nav='',
         description='Short, testable interface and engineering conventions that coding agents open when a task needs them.'))
@@ -233,7 +252,8 @@ def build(pages, out):
 
     copytree(SKILL, out, dirs_exist_ok=True)  # the Markdown sits beside each page
     copytree(SITE / 'fonts', out / 'fonts')
-    for file in ('style.css', 'app.js'):
+    copytree(SITE / 'vendor', out / 'vendor')
+    for file in ('style.css', 'app.js', 'scene.js'):
         copyfile(SITE / file, out / file)
     copyfile(ROOT / 'brand/mark.svg', out / 'mark.svg')
     copyfile(ROOT / 'brand/social.png', out / 'social.png')

@@ -28,6 +28,12 @@ Browser support in `interface/platform.md` comes from the `web-features` package
 
 Raise the minor number in `VERSION` once per change that readers would notice.
 
-## Pictures
+## Pictures and movement
 
-`brand/` is drawn by `tools/draw_brand.py`. Change the script, not the files.
+- `brand/` and `site/word.svg` are drawn by `tools/draw_brand.py`. Change the script, not the files.
+- `site/home.html` holds the finished page. `site/scene.js` hides it and plays it back, so the page must look complete without the script. It obeys `interface/motion.md`: look at it with reduced motion and with scripts off after any change. In the console, `sheet.show(.4)` shows one moment of the writing.
+- `site/vendor/anime-timeline.js` is part of anime.js 5.1.0 (MIT), made with esbuild from `export { createTimeline } from 'animejs/timeline'` and `export { animate } from 'animejs/animation'`, with `--bundle --format=esm --minify`.
+
+## Testing the library
+
+`evals/` has jobs, checklists and scores. Test again after changing many rules, on jobs that nobody used to write them, and put a new `results-DATE.json` beside the old one. The site reads the newest.

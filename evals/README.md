@@ -1,6 +1,6 @@
 # Tests of the library
 
-Six jobs, each with a checklist of 20 things that hurt a user or an operator when they are missing. Someone who had not seen the library wrote the jobs and the checklists, and the library's rules were finished before anyone here read a checklist.
+Six jobs, each with a checklist of 20 things that hurt a user or an operator when they are missing. Someone who had not seen the library wrote the jobs and the checklists, and the rules were finished before their author read a checklist. The author had seen the six jobs by then, not the lists.
 
 | Job | Without | With |
 |---|---|---|
@@ -17,7 +17,7 @@ Each number adds up three runs of one job, 60 points at most. Every score is in 
 ## How it was run
 
 - One strong model, December 2026. Three agents did all six jobs with only their own knowledge, and three did them with `skills/hashiya` beside them. Nothing else differed.
-- One reviewer per job scored all six answers, in a shuffled order and without being told where they came from.
+- One reviewer per job, also an agent, scored all six answers, in a shuffled order and without being told where they came from.
 - The jobs were scored from the code. Nobody used the pages or ran the servers for this.
 
 ## What it does not show

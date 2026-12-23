@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="brand/readme-dark.svg">
-<img src="brand/readme-light.svg" width="1280" alt="Hashiya: interface and engineering conventions for coding agents, each with a way to check it. A manuscript page shows code in the centre with five correcting notes in its margin.">
+<img src="brand/readme-light.svg" width="1280" alt="Hashiya: interface and engineering conventions for coding agents, each with a way to check it. A pen writes code in the centre of a manuscript page and five correcting notes in its margin.">
 </picture>
 </p>
 
@@ -25,9 +25,9 @@ Then ask for work as usual. To aim it yourself: "Build the invoice dialog. Use h
 
 | Folder | Covers |
 |---|---|
-| [components](skills/hashiya/components) | Button, text field, select and combobox, checkbox and switch, dialog, menu, popover and tooltip, tabs, disclosure, table, toast, drag. Each has when to use it, what to build on, states, keyboard, touch, motion, edge cases and a list to accept it by |
-| [interface](skills/hashiya/interface) | States and recovery, forms, layout, type and colour, visual direction, motion, input, layers, Arabic and right-to-left, browser speed, wording, and what browsers can do now |
-| [engineering](skills/hashiya/engineering) | Changing existing code, design, async, reliability, data, APIs, security, testing, performance, operations, simulation, and features built on models |
+| [components](skills/hashiya/components) | Button, text field, select and combobox, checkbox and switch, dialog, menu, popover and tooltip, tabs, disclosure, table, date and slot, file upload, toast, drag. Each has when to use it, what to build on, states, keyboard, touch, motion, edge cases and a list to accept it by |
+| [interface](skills/hashiya/interface) | States and recovery, forms, layout, type and colour, visual direction, motion, input, layers, Arabic and right-to-left, browser speed, wording, what browsers can do now, and working code for the newest parts |
+| [engineering](skills/hashiya/engineering) | Changing existing code, design, async, reliability, background jobs, data, APIs, security, testing, performance, operations, simulation, and features built on models |
 | Across everything | [Laws and their limits](skills/hashiya/laws.md), [libraries to use before writing your own](skills/hashiya/libraries.md), [how to check your work](skills/hashiya/review.md), [further reading](skills/hashiya/resources.md) |
 
 A rule looks like this:
@@ -43,16 +43,19 @@ A rule looks like this:
 
 ## What it changed in a test
 
-In December 2026, one strong model did four tasks twice, once with Hashiya and once with nothing. Each result was marked against a checklist written beforehand.
+In December 2026, one strong model did six jobs that the rules were not written for: three times with nothing, and three times with Hashiya beside it. Another agent, not told which was which, scored each answer on 20 points. The list of points came from an agent that had not seen the library.
 
-| Task | With | Without |
+| Job, three runs each | Without, of 60 | With, of 60 |
 |---|---|---|
-| An orders page in Arabic and English | 20 of 20 | 19 of 20 |
-| An ordering service with payments | 17 of 19 | 16 of 19 |
-| A race in a search box, plus keyboard use | 17 of 19 | 15 of 19 |
-| A review of code with 39 planted problems | 39 of 39 | 38 of 39 |
+| A clinic's booking page | 45 | 58 |
+| A front desk's shared list | 51 | 56 |
+| A page for a clock repair shop | 39 | 46 |
+| Nightly card charges | 56 | 55 |
+| Sharing a document by link and email | 42 | 52 |
+| Reading supplier invoices from email | 40 | 42 |
+| **All, of 360** | **273 (76%)** | **309 (86%)** |
 
-So a strong model already knows most of this, and the gain is small: a column that aligns in Arabic too, a "no match" message, Escape, the result count read aloud, random waits between retries. It cost about a quarter more tokens. One run per task, with a checklist by the author of the rules, is a hint and not proof. The gaps those runs found are now in the files.
+The gain is clear on pages and on sharing, and there is none on charges, where the model alone was already good. It costs about a third more tokens and a quarter more time. Three runs per side is still a small test. The jobs, the lists, every score and the limits are in [evals](evals/README.md).
 
 ## The name
 
