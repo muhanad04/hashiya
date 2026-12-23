@@ -219,7 +219,7 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 @media (min-width: 62rem) { .demo { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } }
 @media (max-width: 34rem) {
   .side { padding: var(--s3); font-size: 1.15rem; }
-  .plot-head span { position: absolute; clip-path: inset(50%); }
+  .plot-head span { position: absolute; inline-size: 1px; overflow: hidden; clip-path: inset(50%); }
   .plot-head { min-inline-size: 4rem; }
   .results table { font-size: .9rem; }
   .results :is(th, td) { padding-inline-end: var(--s2); }
