@@ -31,7 +31,7 @@ class Script {
   travel(to, wait = 0) {
     const from = this.at ?? { ...to, x: to.x + 160, y: to.y + 120 }
     const far = Math.hypot(to.x - from.x, to.y - from.y)
-    const time = clamp(70 + far * .55, 80, 330)
+    const time = clamp(60 + far * .42, 70, 250)
     this.moves.push({ start: this.time, end: this.time + time, point: u => {
       const eased = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2
       const mix = key => from[key] + (to[key] - from[key]) * eased
@@ -96,7 +96,7 @@ function writeSheet() {
     }
     const indent = ink.textContent.search(/\S/) / ink.textContent.length
     script.travel(onSheet(ink, wide * indent, base))
-    const time = clamp(ink.textContent.trim().length * pace, 60, 460)
+    const time = clamp(ink.textContent.trim().length * pace, 50, 400)
     timeline.add(ink, { '--w': [`${wide * indent}px`, `${wide + 40}px`], duration: time * (wide * (1 - indent) + 40) / (wide * (1 - indent)) }, script.time)
     script.stroke(time, u => place(indent + (1 - indent) * u), colour ?? 'var(--ink)')
   }
@@ -106,7 +106,7 @@ function writeSheet() {
   script.time = 260
 
   // 2. The text, in black.
-  for (const line of lines) write(line.querySelector('.old .ink, .same .ink'), 13)
+  for (const line of lines) write(line.querySelector('.old .ink, .same .ink'), 9)
 
   // 3. The frame, while the pen moves on.
   timeline.add(frame[0], { '--d': [1, 0], duration: 1000, ease: 'inOut(2)' }, script.time - 200)
@@ -119,7 +119,7 @@ function writeSheet() {
     timeline.add(number, { opacity: [0, 1], scale: [.3, 1], duration: 160, ease: 'out(3)' }, script.time)
     script.stroke(110, u => onSheet(number, 4 + 5 * u, number.offsetHeight * (.35 + .45 * u)), 'var(--rubric)')
     timeline.add(note, { '--n': [0, 1], duration: 120 }, script.time + 120)
-    for (const ink of note.querySelectorAll('.ink')) write(ink, 14, ink.matches('.ink:first-child') ? 'var(--rubric)' : 'var(--ink)')
+    for (const ink of note.querySelectorAll('.ink')) write(ink, 11, ink.matches('.ink:first-child') ? 'var(--rubric)' : 'var(--ink)')
   }
   script.travel({ x: script.at.x + 220, y: script.at.y + 60, turn: 0 }, 60)
   const written = script.time
@@ -128,10 +128,12 @@ function writeSheet() {
   script.at = { x: matn.offsetLeft + matn.offsetWidth + 60, y: matn.offsetTop + 30, turn: 0 }
   for (const line of lines.filter(line => line.querySelector('.new'))) {
     const old = line.querySelector('.old'), better = line.querySelector('.new')
-    const wide = old.offsetWidth, middle = old.offsetHeight * .52
-    script.travel(onSheet(old, 0, middle))
+    const ink = old.firstElementChild, wide = ink.offsetWidth, middle = old.offsetHeight * .52
+    const indent = ink.textContent.search(/\S/) / ink.textContent.length
+    old.style.setProperty('--indent', `${wide * indent}px`)
+    script.travel(onSheet(old, wide * indent, middle))
     timeline.add(old, { '--strike': [0, 1], duration: 110 }, script.time)
-    script.stroke(110, u => onSheet(old, wide * u, middle), 'var(--rubric)')
+    script.stroke(110, u => onSheet(old, wide * (indent + (1 - indent) * u), middle), 'var(--rubric)')
     timeline.add(old, { opacity: [1, 0], duration: 110 }, script.time)
     write(better.querySelector('.ink'), 9, 'var(--rubric)')
     const number = better.querySelector('sup')
@@ -210,7 +212,7 @@ async function startSheet() {
   if (still.matches || back) { show(scene.written); halt() }
   else whenSeen(sheet, .3, () => { if (!running && head.time === 0) run(scene.written) })
   still.addEventListener('change', () => { show(scene.written); halt() })
-  sheet.show = share => { halt(); show(share * scene.whole) } // for looking at one moment: sheet.show(.4)
+  sheet.show = share => { halt(); show(share * scene.whole); halt() } // for looking at one moment: sheet.show(.4)
 }
 
 // --- the name --------------------------------------------------------------
