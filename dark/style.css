@@ -28,7 +28,7 @@
 html { scroll-padding-block-start: var(--s6); scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--text); overflow-wrap: break-word; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; }
-h1 { font-size: var(--h1); }
+h1 { font-size: var(--h1); line-height: .98; }
 h2 { font-size: var(--h2); }
 h3 { font-size: var(--h3); }
 p, ul, ol, dl, pre, figure { margin: 0; }
@@ -85,7 +85,7 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 .sheet { position: relative; background: var(--page); min-block-size: 42rem; box-shadow: -.75rem .75rem 0 var(--field-deep); clip-path: inset(0 0 0 -1rem); }
 .matn { position: absolute; inset-block-start: 11.5rem; inset-inline-start: 13.5rem; inline-size: 27.5rem; border: 2.5px solid var(--rubric); outline: 1px solid var(--ink); outline-offset: 5px; }
 .matn pre { padding: var(--s3) var(--s4); font-size: 1.12rem; line-height: 2.06rem; background: repeating-linear-gradient(transparent 0 calc(2.06rem - 1px), var(--rule) calc(2.06rem - 1px) 2.06rem) content-box; }
-.line { display: inline-block; min-inline-size: 100%; }
+.line { display: inline-block; min-inline-size: 100%; block-size: 2.06rem; vertical-align: top; }
 .line sup, .notes li::before { font: 700 1.1rem/1 var(--display); color: var(--rubric); }
 .line sup { margin-inline-start: .3em; vertical-align: .5em; line-height: 0; }
 .notes { list-style: none; padding: 0; counter-reset: note; }
@@ -93,11 +93,11 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 .notes li::before { content: counter(note); position: absolute; inset-inline-start: -.8em; inset-block-start: 0; }
 .notes a { text-decoration: none; display: block; }
 .notes b { font-weight: 600; color: var(--rubric); }
-.notes li:nth-child(1) { inset: 13.4rem auto auto 2.8rem; inline-size: 9.5rem; }
+.notes li:nth-child(1) { inset: 13.4rem auto auto 3.5rem; inline-size: 9.5rem; }
 .notes li:nth-child(2) { inset: 5rem auto auto 16.4rem; }
-.notes li:nth-child(3) { inset: 22.9rem auto auto 2.8rem; inline-size: 9rem; }
+.notes li:nth-child(3) { inset: 22.9rem auto auto 3.5rem; inline-size: 9rem; }
 .notes li:nth-child(4) { inset: 5.2rem auto auto 29.5rem; }
-.notes li:nth-child(5) { inset: 33.6rem auto auto 2.8rem; inline-size: 9.5rem; }
+.notes li:nth-child(5) { inset: 33.6rem auto auto 3.5rem; inline-size: 9.5rem; }
 .sheet figcaption { position: absolute; inset-block-end: var(--s4); inset-inline-start: 13.5rem; font-size: var(--small); color: var(--muted); }
 .sheet .lit { background: var(--tint); }
 .notes .lit a { text-decoration: underline; text-decoration-color: var(--rubric); text-decoration-thickness: 1.5px; }
@@ -125,6 +125,8 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 .library { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: var(--s6); margin-block-start: var(--s4); align-items: start; }
 .library ul { list-style: none; padding: 0; }
 .group > h3 { padding-block-end: var(--s2); border-block-end: 2.5px solid var(--rubric); }
+.group:last-child { grid-column: 1 / -1; }
+.group:last-child > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); column-gap: var(--s6); }
 .file { padding-block: var(--s3); border-block-end: 1px solid var(--rule); }
 .file .name { font-weight: 650; }
 .file p { color: var(--muted); font-size: var(--small); line-height: 1.5; }
@@ -197,8 +199,14 @@ article .part p, article .part li { max-inline-size: 68ch; }
 .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--s4) var(--s6); margin-block-start: var(--s6); }
 .levels dt { font: 650 1.5rem/1.2 var(--display); }
 .levels dd { margin: 0; }
-.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s6); margin-block-start: var(--s4); }
-.ways > div { display: grid; gap: var(--s2); align-content: start; }
+.ways { margin-block-start: var(--s4); }
+.ways > div { display: grid; gap: var(--s2) var(--s6); padding-block: var(--s5); border-block-end: 1px solid var(--rule); }
+.ways p { max-inline-size: 46ch; }
+@media (min-width: 62rem) {
+  .ways > div { grid-template-columns: 1fr 1fr; align-items: center; }
+  .ways h3, .ways p { grid-column: 1; }
+  .ways pre { grid-area: 1 / 2 / 3; }
+}
 .name p { max-inline-size: 38ch; font: 460 1.7rem/1.25 var(--display); margin-block-start: var(--s3); }
 .name span { font-size: 1.1em; color: var(--rubric); }
 :lang(ar) { letter-spacing: 0; }
