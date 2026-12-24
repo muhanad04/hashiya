@@ -15,11 +15,49 @@ Ask for a schema, validate it, and handle refusal, cut-off text and valid-lookin
 > **Must.** [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
 > **Check:** feed your parser an empty reply, half a JSON object and an unknown enum value.
 
+### A value read from a document is a claim
+
+- Ask for each value **as written**, and turn it into a number or date in code. `1.234,56`, `1,234.567` and `١٬٢٣٤٫٥٦٧` are all real, and `03/04/2026` is two different days.
+- A value that is not there stays empty and goes to a person. A default currency, a due date in 30 days or "probably March" looks exactly like a fact later on.
+- Check it against the document: the text occurs in it, and the lines add up to the total.
+- Keep the original, the model's answer and which version of the prompt read it, so that somebody can explain the record next year.
+
+> **Must** where the value becomes a record.
+> **Check:** give it an invoice with no currency and no due date. Both reach a person, empty.
+
 ### Do not combine three things
 
 Private data, content from outside, and a way to send things out. With all three, a sentence in an email or web page can make the agent leak the data. Remove one, or have a person confirm the sending step. Filters that catch most attacks are not enough.
 
 > **Must.** [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+
+### What it may do is written in code, not in the prompt
+
+"Only refund damaged goods" in a prompt is a wish. The tool itself checks the order, the owner, the amount and the reason, and it knows which facts came from your database and which are only the sender's claim.
+
+- A claim that costs money ("it arrived broken") needs evidence, or a person who says yes.
+- Set limits per item, per person **and** for the whole day. One trick that works will be tried a thousand times.
+- Give a switch that turns the acting off and leaves the reading on.
+
+> **Must** for money, access, deletion and anything sent to a person.
+> **Check:** ask politely for a refund on an order that arrived fine. Then ask fifty times from fifty addresses.
+
+### Record each act before going on
+
+The model can fail **after** the refund went through. Save every tool call and its result as it happens, so that the next attempt knows what was done and tells the person, instead of starting again or handing over an empty story.
+
+> **Must.** The same rules as other [jobs](jobs.md).
+> **Check:** make the model call fail straight after a tool succeeded, then run it again.
+
+### Messages come as conversations, twice, and from robots
+
+- Give it the earlier messages. "10482" makes sense only after "what is your order number?".
+- The same message arrives twice. Remember its ID and answer once.
+- Do not answer automatic mail: any `Auto-Submitted` value other than `no`, an empty return path, mailing lists. Mark your own replies `Auto-Submitted: auto-replied`, or two robots talk all night.
+- Say that something was attached, even when it cannot be read.
+- Say that a program is answering, and how to reach a person.
+
+> **Must.** [RFC 3834, sections 2 and 3.1.7](https://www.rfc-editor.org/rfc/rfc3834)
 
 ### Tools are an interface for a reader who has only the description
 

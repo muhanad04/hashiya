@@ -69,10 +69,9 @@ People type ٩١٢٣ and 9123. Convert Arabic-Indic (U+0660 to U+0669) and Persi
 
 ### Use all six plural forms
 
-Arabic has zero, one, two, few, many and other. `count === 1 ? a : b` cannot express them. Use ICU messages or `Intl.PluralRules('ar')`.
+Zero, one, two, few, many and other, with ICU messages or `Intl.PluralRules('ar')`.
 
-> **Must.**
-> **Check:** 0, 1, 2, 3, 11 and 100 each read correctly.
+> **Must.** **Check:** 0, 1, 2, 3, 11 and 100 each read correctly.
 
 ### Fold letters for search, not for storage
 

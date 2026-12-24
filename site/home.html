@@ -5,26 +5,81 @@
 <div class="command"><code id="install">npx skills add $repository</code><button type="button" class="copy" data-copy="install"><span>Copy</span><span>Copied</span></button></div>
 <p class="small">Works with Claude Code, Codex, Cursor and others that read skills. <a href="#install-ways">Other ways to install</a></p>
 </div>
-<figure class="sheet" aria-labelledby="sheet-caption">
-<div class="matn"><pre><code><span class="line" data-note="1">&lt;div onClick={pay}&gt;<sup>1</sup></span>
-<span class="line" data-note="2">  Pay 1.50 OMR<sup>2</sup></span>
-<span class="line">&lt;/div&gt;</span>
-<span class="line"> </span>
-<span class="line">async function pay() {</span>
-<span class="line">  setBusy(true)</span>
-<span class="line" data-note="3">  await fetch('/orders', {<sup>3</sup></span>
-<span class="line" data-note="4">    method: 'POST', body })<sup>4</sup></span>
-<span class="line" data-note="5">  setBusy(false)<sup>5</sup></span>
-<span class="line">}</span></code></pre></div>
+<figure class="sheet" id="sheet" aria-labelledby="sheet-caption">
+<script>
+// The sheet below is finished. Hide its ink for a moment only if it is about to be written again.
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const sheet = document.getElementById('sheet')
+  sheet.classList.add('blank')
+  setTimeout(() => sheet.classList.remove('blank'), 4000)
+}
+</script>
+<div class="matn"><svg class="frame" aria-hidden="true"><rect pathLength="1"/><rect pathLength="1"/></svg><pre><code><span class="line" data-note="1"><span class="old"><span class="ink">&lt;div onClick={pay}&gt;</span><sup data-of="1">1</sup></span><span class="new"><span class="ink">&lt;<b>button</b> onClick={pay}&gt;</span><sup data-of="1">1</sup></span></span>
+<span class="line" data-note="2"><span class="old"><span class="ink">  Pay 1.50 OMR</span><sup data-of="2">2</sup></span><span class="new"><span class="ink">  Pay <b>1.500</b> OMR</span><sup data-of="2">2</sup></span></span>
+<span class="line"><span class="old"><span class="ink">&lt;/div&gt;</span></span><span class="new"><span class="ink">&lt;/<b>button</b>&gt;</span></span></span>
+<span class="line"><span class="same"><span class="ink">async function pay() {</span></span></span>
+<span class="line"><span class="same"><span class="ink">  setBusy(true)</span></span></span>
+<span class="line" data-note="3"><span class="old"><span class="ink">  await fetch('/orders', {</span><sup data-of="3">3</sup></span><span class="new"><span class="ink">  await fetch('/orders', { <b>...order,</b></span></span></span>
+<span class="line" data-note="3"><span class="old"><span class="ink">    method: 'POST',</span></span><span class="new"><span class="ink">    <b>signal: AbortSignal.timeout(8000),</b></span><sup data-of="3">3</sup></span></span>
+<span class="line" data-note="4"><span class="old"><span class="ink">    body })</span><sup data-of="4">4</sup></span><span class="new"><span class="ink">    <b>headers: { 'Idempotency-Key': key }</b></span><sup data-of="4">4</sup></span></span>
+<span class="line" data-note="5"><span class="old"><span class="ink">  setBusy(false)</span><sup data-of="5">5</sup></span><span class="new"><span class="ink">  })<b>.finally(() =&gt; setBusy(false))</b></span><sup data-of="5">5</sup></span></span>
+<span class="line"><span class="same"><span class="ink">}</span></span></span></code></pre></div>
 <ol class="notes">
-<li data-note="1"><a href="components/button.html"><b>A div takes no keyboard.</b> Use a button.</a></li>
-<li data-note="2"><a href="interface/arabic.html#let-intl-format-numbers-money-and-dates"><b>Rials have three decimals:</b> 1.500</a></li>
-<li data-note="3"><a href="engineering/reliability.html#give-every-call-a-timeout"><b>fetch sets no time limit.</b> Give it one.</a></li>
-<li data-note="4"><a href="engineering/reliability.html#make-repeats-harmless"><b>Pressed twice, paid twice.</b> Send a key.</a></li>
-<li data-note="5"><a href="interface/states.html#never-lose-what-someone-typed"><b>If fetch throws,</b> this never runs.</a></li>
+<li data-note="1"><a href="components/button.html"><span class="ink">A div takes no</span> <span class="ink">keyboard. Use</span> <span class="ink">a button.</span></a></li>
+<li data-note="2"><a href="interface/arabic.html#let-intl-format-numbers-money-and-dates"><span class="ink">Rials have three</span> <span class="ink">decimals: 1.500</span></a></li>
+<li data-note="3"><a href="engineering/reliability.html#give-every-call-a-timeout"><span class="ink">fetch sets no</span> <span class="ink">time limit.</span> <span class="ink">Give it one.</span></a></li>
+<li data-note="4"><a href="engineering/reliability.html#make-repeats-harmless"><span class="ink">Pressed twice, paid</span> <span class="ink">twice. Send a key.</span></a></li>
+<li data-note="5"><a href="interface/states.html#never-lose-what-someone-typed"><span class="ink">If fetch throws,</span> <span class="ink">this never runs.</span></a></li>
 </ol>
+<div class="controls" hidden>
+<button type="button" class="play">Pause</button>
+<input type="range" min="0" max="1000" value="0" aria-label="Moment in the writing">
+<button type="button" class="apply">Apply the notes</button>
+</div>
 <figcaption id="sheet-caption">Code an agent might write, with five notes from the library.</figcaption>
+<div class="air"><svg class="pen" viewBox="-6 -10 176 20" aria-hidden="true"><path class="reed" d="M0-1.2 1.6 2 18 3.2C24 4 28 4.4 34 4.4H166a2.4 4.4 0 0 0 0-8.8H40C30-4.4 26-1.6 18-1.4Z"/><path class="joints" d="M104-4.4v8.8M108-4.4v8.8M5 .7H26"/><path class="nib" d="M0-1.2 1.6 2 12 2.8 11-1.3Z"/></svg></div>
 </figure>
+</section>
+
+<section class="wrap demos">
+<h2>Four rules, broken and kept</h2>
+<p class="under">Both sides of a pair get the same press. Movement is slowed down so that you can follow it.</p>
+
+<div class="demo" data-demo="interrupt">
+<div><h3><a href="interface/motion.html#it-can-be-interrupted">A second press turns the movement around</a></h3>
+<p>A keyframe animation starts again from its beginning. A transition goes on from where it is. The line below each drawer is its position over time.</p>
+<button type="button" class="act" hidden>Open or close</button></div>
+<div class="pair">
+<figure><div class="stage"><div class="rail"><div class="drawer"></div></div><svg class="trace" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,84 60,84 70,66 84,44 84,6 95,18 106,40 106,84 116,66 130,40 130,6 141,18 160,58 175,84 300,84"/></svg></div><figcaption>Without: it jumps at every press</figcaption></figure>
+<figure><div class="stage"><div class="rail"><div class="drawer"></div></div><svg class="trace" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,84 60,84 70,66 84,44 95,52 106,60 118,46 130,38 141,50 160,74 175,84 300,84"/></svg></div><figcaption>With: one unbroken line</figcaption></figure>
+</div></div>
+
+<div class="demo" data-demo="latest">
+<div><h3><a href="engineering/async.html#only-the-latest-answer-counts">Only the latest answer counts</a></h3>
+<p>Someone types “mus”, then “muscat”. Two requests leave, and the first one comes back last.</p>
+<button type="button" class="act" hidden>Type it again</button></div>
+<div class="pair">
+<figure><div class="stage race"><p class="ask">muscat</p><div class="lane"><span>mus</span><i></i></div><div class="lane"><span>muscat</span><i></i></div><p class="answer">Musandam, Muscat, Mussanah</p></div><figcaption>Without: the answer to an old question</figcaption></figure>
+<figure><div class="stage race kept"><p class="ask">muscat</p><div class="lane"><span>mus</span><i></i></div><div class="lane"><span>muscat</span><i></i></div><p class="answer">Muscat</p></div><figcaption>With: the old request is stopped</figcaption></figure>
+</div></div>
+
+<div class="demo" data-demo="bold">
+<div><h3><a href="interface/layout.html#nothing-moves-unless-the-person-moved-it">Nothing moves unless the person moved it</a></h3>
+<p>The chosen tab turns bold, and bold letters are wider. An invisible bold copy in the same place keeps the room.</p>
+<button type="button" class="act" hidden>Next tab</button></div>
+<div class="pair">
+<figure><div class="stage"><div class="row"><span class="on">Orders</span><span>Clients</span><span>Stock</span></div></div><figcaption>Without: the neighbours leave their marks</figcaption></figure>
+<figure><div class="stage"><div class="row kept"><span class="on" data-label="Orders">Orders</span><span data-label="Clients">Clients</span><span data-label="Stock">Stock</span></div></div><figcaption>With: they stay</figcaption></figure>
+</div></div>
+
+<div class="demo" data-demo="mirror">
+<div><h3><a href="components/dialog.html#drawer">A drawer comes from its own side</a></h3>
+<p>In Arabic the drawer sits on the left. <code>translate</code> knows only left and right, so the value that is right in English sends it across the page.</p>
+<button type="button" class="act" hidden>Open or close</button></div>
+<div class="pair">
+<figure><div class="stage page" dir="rtl" lang="ar"><p>الطلبات</p><i></i><i></i><i></i><div class="side open">تصفية</div></div><figcaption>Without: it crosses the page</figcaption></figure>
+<figure><div class="stage page" dir="rtl" lang="ar"><p>الطلبات</p><i></i><i></i><i></i><div class="side open kept">تصفية</div></div><figcaption>With: it comes in from the edge</figcaption></figure>
+</div></div>
 </section>
 
 <section class="wrap" id="files">
@@ -52,6 +107,17 @@
 </dl>
 </section>
 
+<section class="wrap results">
+<div><h2>What it changed in a test</h2>
+<p>Six jobs that the rules were not written for, each done three times without the library and three times with it. Other agents scored every answer on 20 points, without knowing which was which.</p>
+<p>It costs about a third more tokens. <a href="$github/tree/main/evals">Jobs, lists, scores and limits</a></p></div>
+<div class="scroll" tabindex="0" role="region" aria-label="What it changed in a test"><table>
+<thead><tr><th scope="col">Job</th><th scope="col"><span class="key without">Without</span></th><th scope="col" class="plot-head"><span>Points, from 30 to 60</span></th><th scope="col"><span class="key with">With</span></th></tr></thead>
+<tbody>
+$results
+</tbody></table></div>
+</section>
+
 <section class="wrap" id="install-ways">
 <h2>Give it to an agent</h2>
 <div class="ways">
@@ -66,7 +132,12 @@ matching file in docs/hashiya/SKILL.md.</code></pre></div>
 </div>
 </section>
 
-<section class="wrap name">
-<h2>Where the name comes from</h2>
-<p><span lang="ar" dir="rtl">حاشية</span>, <i>hashiya</i>, is Arabic for a margin, and for the notes scholars wrote there. The main text kept its place in the centre of the page. Corrections and explanations gathered around it, often at a slant so that nobody mistook one for the other.</p>
+<section class="wrap origin">
+<div class="written">$word
+<div class="air"><svg class="pen" viewBox="-6 -10 176 20" aria-hidden="true"><path class="reed" d="M0-1.2 1.6 2 18 3.2C24 4 28 4.4 34 4.4H166a2.4 4.4 0 0 0 0-8.8H40C30-4.4 26-1.6 18-1.4Z"/><path class="joints" d="M104-4.4v8.8M108-4.4v8.8M5 .7H26"/><path class="nib" d="M0-1.2 1.6 2 12 2.8 11-1.3Z"/></svg></div>
+</div>
+<div><h2>Where the name comes from</h2>
+<p><i>Hashiya</i> is Arabic for a margin, and for the notes scholars wrote there. The main text kept its place in the centre of the page. Corrections and explanations gathered around it, often at a slant so that nobody mistook one for the other.</p>
+<button type="button" class="act" hidden>Write it again</button></div>
 </section>
+<script type="module" src="scene.js"></script>

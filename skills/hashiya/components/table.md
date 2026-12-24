@@ -32,6 +32,12 @@ Use a table when people compare across rows. A list of things to open is a list.
 - Page, sort and filters live in the URL.
 - An empty table and a table with no matches are [different states](../interface/states.md).
 
+## Export
+
+- For people who use Excel, write `.xlsx`. Excel splits a CSV by the computer's own regional setting, so commas land in one column on many European machines, and `12.500` may be read as twelve thousand five hundred.
+- For programs, write CSV through a library: UTF-8, ISO dates, plain numbers with a point. Cells that begin with `=`, `+`, `-` or `@` are run as formulas. Put an apostrophe before those that came from people.
+- Export what the filters show, and put the date, the filters and the unit in the file name or first rows.
+
 ## Large tables
 
 Up to a few hundred rows, load them once and filter in the browser. Beyond that, filter and page on the server, with [keyset pagination](../engineering/data.md) when the data moves. Rendering only visible rows breaks find in page and screen reader counts. If you do it, set `aria-rowcount` and `aria-rowindex`, and offer a search and an export.
